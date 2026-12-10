@@ -1,5 +1,6 @@
 import {Asset} from 'expo-asset';
 import {Directory,File,Paths} from 'expo-file-system';
+import {copyAsync} from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 
 export type ShareResult='handed_off'|'unavailable';
@@ -23,7 +24,9 @@ export async function shareBundledAsset(module:number,mimeType:string):Promise<S
   const directory=shareDirectory();directory.create({idempotent:true,intermediates:true});
   const extension=mimeType==='application/pdf'?'pdf':mimeType==='image/png'?'png':'jpg';
   const file=new File(directory,`SchoolFlow-synthetic-sample.${extension}`);
-  if(file.exists)file.delete();new File(asset.localUri).copy(file);
+  // Standalone Android images resolve to a drawable name, not a file:// URI.
+  // The supported legacy copier opens bundled raw/drawable resources as well as files.
+  if(file.exists)file.delete();await copyAsync({from:asset.localUri,to:file.uri});
   await Sharing.shareAsync(file.uri,{mimeType,dialogTitle:'同梱の合成サンプルを開く'});
   return 'handed_off';
 }

@@ -579,6 +579,7 @@ function SchoolFlowMobile() {
           {existing ? "このサンプルを新しく試す" : "このサンプルで候補を確認"}
         </Button>
         <Button
+          testID="sample-share"
           tone="text"
           disabled={busy}
           onPress={() => {

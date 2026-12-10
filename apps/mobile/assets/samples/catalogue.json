@@ -82,12 +82,12 @@
       "title": "遠足のお知らせ（JPEG）",
       "format": "JPEG",
       "mimeType": "image/jpeg",
-      "sourceFilename": "synthetic-notice.jpg",
+      "sourceFilename": "synthetic-notice-jpeg.jpg",
       "sourceSha256": "a390f1877173b0b7d705f4998197de5e60b214289f7cc8a8617c7a1d34b47d5f",
       "pages": [
         {
           "pageNumber": 1,
-          "imageFile": "synthetic-notice.jpg",
+          "imageFile": "synthetic-notice-jpeg.jpg",
           "imageSha256": "a390f1877173b0b7d705f4998197de5e60b214289f7cc8a8617c7a1d34b47d5f",
           "width": 900,
           "height": 1200,

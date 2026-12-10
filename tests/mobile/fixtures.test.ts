@@ -27,9 +27,9 @@ test('mobile originals are the unchanged, allowlisted PNG/JPEG/three-page PDF fi
   assert.deepEqual(catalogue.samples.map((sample:any)=>sample.format),['PNG','JPEG','PDF']);
   assert.deepEqual(catalogue.samples.map((sample:any)=>sample.pages.length),[1,1,3]);
   for(const sample of catalogue.samples){
-    const fixture=manifest.files.find((file:any)=>file.name===sample.sourceFilename);
+    const fixture=manifest.files.find((file:any)=>file.sha256===sample.sourceSha256);
     assert.ok(fixture);
-    const original=await readFile(join(root,'tests/fixtures',sample.sourceFilename));
+    const original=await readFile(join(root,'tests/fixtures',fixture.name));
     const bundled=await readFile(join(assets,'samples',sample.sourceFilename));
     assert.deepEqual(bundled,original);
     assert.equal(hash(bundled),fixture.sha256);
@@ -62,7 +62,7 @@ test('fixture candidates retain the source dates, amount, exact excerpts and pag
   const ids=new Set<string>();
   let candidateCount=0;
   for(const sample of catalogue.samples){
-    const source=manifest.files.find((file:any)=>file.name===sample.sourceFilename);
+    const source=manifest.files.find((file:any)=>file.sha256===sample.sourceSha256);
     for(const page of sample.pages){
       const fixturePage=source.pages.find((entry:any)=>entry.source_page_number===page.pageNumber);
       assert.equal(page.evidenceText,fixturePage.text);
@@ -110,7 +110,7 @@ test('mobile sample imports contain only bundled literal asset paths and type-on
       assert.equal(node.arguments.length,1);
       assert.ok(ts.isStringLiteral(node.arguments[0]));
       const relative=(node.arguments[0] as ts.StringLiteral).text;
-      assert.match(relative,/^\.\.\/assets\/samples\/synthetic-notice(?:-page-[123])?\.(?:png|jpg|pdf)$/);
+      assert.match(relative,/^\.\.\/assets\/samples\/synthetic-notice(?:-page-[123]|-jpeg)?\.(?:png|jpg|pdf)$/);
       required.push(relative);
     }
     if(ts.isCallExpression(node)&&node.expression.kind===ts.SyntaxKind.ImportKeyword)assert.fail('No dynamic imports in mobile sample registry');

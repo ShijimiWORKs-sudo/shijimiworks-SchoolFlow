@@ -15,8 +15,8 @@ export const mobileSamples:MobileSample[]=[
   {...metadata('notice-png'),originalAsset:require('../assets/samples/synthetic-notice.png'),pages:[
     {...pageMetadata('notice-png',1),imageAsset:require('../assets/samples/synthetic-notice.png')},
   ]},
-  {...metadata('notice-jpeg'),originalAsset:require('../assets/samples/synthetic-notice.jpg'),pages:[
-    {...pageMetadata('notice-jpeg',1),imageAsset:require('../assets/samples/synthetic-notice.jpg')},
+  {...metadata('notice-jpeg'),originalAsset:require('../assets/samples/synthetic-notice-jpeg.jpg'),pages:[
+    {...pageMetadata('notice-jpeg',1),imageAsset:require('../assets/samples/synthetic-notice-jpeg.jpg')},
   ]},
   {...metadata('notice-pdf'),originalAsset:require('../assets/samples/synthetic-notice.pdf'),pages:[
     {...pageMetadata('notice-pdf',1),imageAsset:require('../assets/samples/synthetic-notice-page-1.png')},

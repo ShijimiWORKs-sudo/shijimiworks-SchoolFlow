@@ -31,9 +31,10 @@ for(const spec of specifications){
   if(!fixture)throw new Error(`MOBILE_FIXTURE_MISSING:${spec.name}`);
   const bytes=await readFile(join(fixtures,spec.name));
   if(digest(bytes)!==fixture.sha256)throw new Error(`MOBILE_FIXTURE_HASH_MISMATCH:${spec.name}`);
+  const bundledName=spec.format==='JPEG'?'synthetic-notice-jpeg.jpg':spec.name;
   const pageCount=spec.format==='PDF'?3:1;
   if(fixture.pages.length!==pageCount||fixture.pages.some((page,index)=>page.source_page_number!==index+1))throw new Error('MOBILE_FIXTURE_PAGE_ORDER');
-  outputs.set(`apps/mobile/assets/samples/${spec.name}`,bytes);
+  outputs.set(`apps/mobile/assets/samples/${bundledName}`,bytes);
   const fileKey='00000000-0000-4000-8000-000000000001';
   const normalized=spec.format==='PDF'?await normalizeImport(
     [{file_key:fileKey,bytes,declared_mime:spec.mimeType,declared_bytes:bytes.length}],
@@ -44,7 +45,7 @@ for(const spec of specifications){
   for(const page of fixture.pages){
     const rendered=normalized?.pages.find(result=>result.source_page_number===page.source_page_number);
     if(normalized&&!rendered)throw new Error('MOBILE_PDF_PAGE_MISSING');
-    const imageFile=rendered?`synthetic-notice-page-${page.source_page_number}.png`:spec.name;
+    const imageFile=rendered?`synthetic-notice-page-${page.source_page_number}.png`:bundledName;
     const imageBytes=rendered?.bytes??bytes;
     if(rendered)outputs.set(`apps/mobile/assets/samples/${imageFile}`,imageBytes);
     const image=await sharp(imageBytes).metadata();
@@ -66,7 +67,7 @@ for(const spec of specifications){
     }
     pages.push({pageNumber:page.source_page_number,imageFile,imageSha256:digest(imageBytes),width:image.width,height:image.height,evidenceText:page.text,candidates});
   }
-  samples.push({id:spec.id,title:spec.title,format:spec.format,mimeType:spec.mimeType,sourceFilename:spec.name,sourceSha256:fixture.sha256,pages});
+  samples.push({id:spec.id,title:spec.title,format:spec.format,mimeType:spec.mimeType,sourceFilename:bundledName,sourceSha256:fixture.sha256,pages});
 }
 
 // Text-free artwork uses the existing web palette and has no font dependency.

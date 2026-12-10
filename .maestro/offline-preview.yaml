@@ -29,9 +29,28 @@ tags:
     id: "sample-png"
 - scrollUntilVisible:
     element:
-      id: "sample-use"
+      id: "sample-share"
     direction: DOWN
     timeout: 30000
+# Opening the native chooser catches Android drawable-resource copy failures.
+# Android may use its localized content headline instead of the supplied dialog title.
+- tapOn:
+    id: "sample-share"
+- extendedWaitUntil:
+    visible:
+      text: "(同梱の合成サンプルを開く|.*SchoolFlow-synthetic-sample[.]png.*|Sharing image|画像を共有|画像の共有)"
+    timeout: 30000
+- takeScreenshot: "01a-png-native-share-chooser"
+- back
+- scrollUntilVisible:
+    element:
+      text: "同梱資料をOSの共有画面へ渡しました。保存先は共有先で確認してください。"
+    direction: UP
+    timeout: 30000
+- assertVisible: "同梱資料をOSの共有画面へ渡しました。保存先は共有先で確認してください。"
+- assertNotVisible: "操作を完了できませんでした。保存内容を確認してからもう一度お試しください。"
+- assertNotVisible: "この端末では共有画面を開けません。同梱ページはこの画面で確認できます。"
+- takeScreenshot: "01b-png-share-handed-off"
 # Android back returns from the sample detail to the sample catalogue.
 - back
 - assertVisible:
@@ -152,6 +171,48 @@ tags:
     timeout: 30000
 - tapOn:
     id: "confirmed-item-card"
+- scrollUntilVisible:
+    element:
+      id: "item-share-preview"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "item-share-preview"
+- scrollUntilVisible:
+    element:
+      id: "item-share-ack"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "item-share-ack"
+- assertVisible:
+    id: "item-share-ack"
+    checked: true
+- scrollUntilVisible:
+    element:
+      id: "item-share"
+    direction: DOWN
+    timeout: 30000
+- assertVisible:
+    id: "item-share"
+    enabled: true
+- tapOn:
+    id: "item-share"
+- extendedWaitUntil:
+    visible:
+      text: "(.*SchoolFlow-demo[.]ics.*|予定を共有する（保存先で結果をご確認ください）|Sharing file|ファイルを共有|ファイルの共有)"
+    timeout: 30000
+- takeScreenshot: "05a-ics-native-share-chooser"
+- back
+- scrollUntilVisible:
+    element:
+      text: "ICSをOSの共有画面へ渡しました。カレンダーへの取込・保存は、カレンダー側で確認してください。"
+    direction: UP
+    timeout: 30000
+- assertVisible: "ICSをOSの共有画面へ渡しました。カレンダーへの取込・保存は、カレンダー側で確認してください。"
+- assertNotVisible: "操作を完了できませんでした。保存内容を確認してからもう一度お試しください。"
+- assertNotVisible: "この端末では共有画面を開けませんでした。カレンダーには保存されていません。"
+- takeScreenshot: "05b-ics-share-handed-off"
 - scrollUntilVisible:
     element:
       id: "item-delete"
