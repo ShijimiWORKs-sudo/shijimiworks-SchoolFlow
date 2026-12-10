@@ -7,7 +7,7 @@
 - package: `jp.shijimiworks.schoolflow.preview`、version `0.1.0 (2)`、74,583,212 bytes。
 - APK SHA-256: `1944ad1893844206009bdb00f50be9bb251a4709267219a9665b41281ec1c1a7`。
 - 同じ専用署名証明書を使用。ARM64/ARMv7/x86/x86_64、Hermes99、6素材のSHA-256一致、debuggable false。INTERNET・CAMERA・外部ストレージ・SYSTEM_ALERT_WINDOW権限なし。
-- 公開先: [Android導入ページ](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/)。公開後の到達性・APK全バイト照合は [公開後検証](validation/2026-12-11/40-published.json) に記録する。GitHubログイン・ZIP展開不要。
+- 公開先: [Android導入ページ](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/)。公開後のHTTPS・全ファイル照合・ブラウザーからのAPK取得は [公開後検証](validation/2026-12-11/40-published.json) でPASS。GitHubログイン・ZIP展開不要。
 - ローカル成果物: `.local/mobile-builds/build2-final/SchoolFlow-preview.apk`。完成APK検査: [23-android-build.json](validation/2026-12-11/23-android-build.json)。
 - レビュー・詳細ログ: [2026-12-11](validation/2026-12-11/README.md)、再現・配布手順: [MOBILE_PAGES_RELEASE.md](MOBILE_PAGES_RELEASE.md)。
 - 本人の物理Android端末は未確認。合成デモ専用。iOSはbuildNumber 2のJS/asset出力までで、IPA・Apple署名・本人実機は未提供／未確認。

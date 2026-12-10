@@ -22,6 +22,7 @@
 | release-gate-before-layout-fix.json | 画像の目視不合格により取り消した旧機械判定。配布許可には使わない |
 | release-gate.json | GitHubの最終成功、APK SHA、各OSの各フロー結果、APKソースと試験コードを照合した判定 |
 | 40-published.json / pages-published.png | 公開後のHTTPS・全配布ファイル一致・ブラウザーでのAPK取得 |
+| 41-publication.json / 42-pages-deployment.json | 公開前コミット→公開コミットの順序、Pages配信成功、HTTPS設定、公開対象6ファイル |
 
 CIログはGitHubのsecret masking後の出力を保存し、ANSI制御文字と行末空白だけを除去している。本人の秘密鍵・token・端末情報・実資料は保存していない。エミュレータでの合格は本人の物理端末での合格を意味しない。外部カレンダーアプリでの取込完了とiOS nativeは未確認。
 

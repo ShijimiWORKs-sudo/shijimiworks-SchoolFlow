@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-10T16:21:16.006Z",
+  "url": "https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/",
+  "source_commit": "d8558c638a95cc71ea2ce17f05d94cf55a03b292",
+  "apk_sha256": "1944ad1893844206009bdb00f50be9bb251a4709267219a9665b41281ec1c1a7",
+  "files": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "bytes": 5463,
+      "sha256": "2a7239c29fbfa516788c28ec3b7480bade5a23a915eb57f7d2afe2596636fcd4"
+    },
+    {
+      "file": "styles.css",
+      "status": 200,
+      "bytes": 4588,
+      "sha256": "9e24813cc5effda128d5386c9a4379f461f5571784a3d5e5f4bf4e68de175b58"
+    },
+    {
+      "file": "icon.png",
+      "status": 200,
+      "bytes": 29920,
+      "sha256": "23a6a89af27edcacb9e8b135a29bc5fd635ba3212f14a04eda2a7cf0d2bd8c31"
+    },
+    {
+      "file": "release.json",
+      "status": 200,
+      "bytes": 377,
+      "sha256": "77813db6af5c7b711e1221f4aa92e41635d472e26d76bc7800fce31143c324a6"
+    },
+    {
+      "file": "SchoolFlow-preview.apk",
+      "status": 200,
+      "bytes": 74583212,
+      "sha256": "1944ad1893844206009bdb00f50be9bb251a4709267219a9665b41281ec1c1a7"
+    }
+  ],
+  "browser": {
+    "width": 390,
+    "apk_download": "PASS",
+    "errors": []
+  }
+}

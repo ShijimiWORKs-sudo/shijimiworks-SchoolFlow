@@ -40,3 +40,9 @@ R8以前の機械判定は `release-gate-before-layout-fix.json` にSUPERSEDED�
 ソースd8558c6、APK SHA256 `1944ad1893844206009bdb00f50be9bb251a4709267219a9665b41281ec1c1a7`。run 48587051469のビルド・API30/36がすべて成功し、各OSで通常/130%/追加フローの計6フローPASS。各フローのReactNativeJS/AndroidRuntimeログにもエラー・クラッシュなし。画面記録でJPEG/PDFの左右の収まりと原文文字を確認。P0はrun 48587051485で全工程成功。
 
 単体・DB・API・ブラウザー・APK検査器の計94ケース（30+27+20+8+3+6）、型・lint・契約・素材・bundle・4画面幅の配布ページを検証した。公開前の根拠はrelease-gate.jsonと各ログ。本人実機、外部カレンダー保存完了、iOS nativeは引き続き未確認。これらの結果をコミット/pushしてからPagesを有効化する。
+
+## 公開後確認
+
+公開前ログと配布ツールを `e8fbce4931db5126cac6c498bcfc70782433f76e` でコミット/pushした後、公開用6ファイルを `f43dd353ac52b015fca423fcbd357ee4df213192` でgh-pagesへpushし、Pagesを有効化した。既定ブランチへのマージは行っていない。
+
+2026-12-11 01:21 JST、公開HTTPSでHTML/CSS/icon/配布情報/APKのすべてがHTTP200、ローカル配布物との全バイトSHA一致。390pxブラウザーで表示・ダウンロード成功、エラーなし。詳細は40-published.json、公開コミットの順序は41-publication.json、配信成功とHTTPS設定は42-pages-deployment.jsonに保存。公開後の証跡は後続コミットで追加する。
