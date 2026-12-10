@@ -1,0 +1,45 @@
+command: npm run test
+started: 2026-12-10T15:22:20.806Z
+exit: 0
+
+> schoolflow@0.1.0 test
+> tsx --test tests/domain/*.test.ts tests/ingest/*.test.ts tests/worker/*.test.ts
+
+✔ AT-07/21 all-day inclusive range remains date-only and ICS escaped (5.1741ms)
+✔ AT-21 datetime end must be user confirmed, UTC and stable UID (59.4443ms)
+✔ BR-03 unknown/cancelled cannot be exported (0.319ms)
+✔ AT-05/06 calendar validation rejects impossible date and never rolls it (3.435ms)
+✔ UTF8 folding does not split multibyte characters (0.2693ms)
+✔ JPEG and PNG decode to metadata-free selected PNG pages (378.2184ms)
+✔ 3-page PDF renders only selected source pages, in selected order (2364.7295ms)
+✔ content signatures and declared bytes reject spoofing, corrupt media, mixed formats and excess selection (662.8305ms)
+✔ 20MB, 25MP, 50-page limits are server-enforced (768.2009ms)
+✔ encrypted PDF fails explicitly before rendering or provider access (445.6925ms)
+✔ private storage streams enforce exact length and immutable objects; deletion includes unregistered objects (43.4986ms)
+✔ stalled upload producer is stopped by the communication deadline (35.597ms)
+✔ Supabase transport uses private bucket checks, canonical DELETE prefixes and authenticated info (63.3247ms)
+✔ public/versioned buckets and authority errors fail closed rather than report successful deletion (3.9013ms)
+✔ canonical candidate preserves evidence, dates without synthetic times, and unknown raw invalid dates (224.5218ms)
+✔ bad fields/duplicate indices/overflow do not silently become zero candidates (191.9271ms)
+✔ unverified citations are not displayed as source excerpts; weekday mismatch is a distinct issue (32.0737ms)
+✔ local adapter rejects arbitrary uploads; selected fixture pages yield only their own candidates (15.2222ms)
+✔ live adapter missing configuration fails explicitly without mock fallback (0.7494ms)
+✔ all four candidate types remain separate reviewable candidates with source evidence (38.2494ms)
+✔ relative dates without issue date are flagged and conditional/era source wording is retained (29.7976ms)
+✔ worker normal completion validates boundaries and persists only candidates; duplicate task is ignored (143.7462ms)
+✔ revocation after first OCR stops subsequent page and AI submissions (1.4272ms)
+✔ late AI response after deletion or lease loss records cost but never resurrects candidates (72.2555ms)
+✔ budget stop prevents the next external send while an already-returned result can still be saved (71.5467ms)
+✔ deadline abort rejects late results and requests bounded DB retry (78.6175ms)
+✔ unresponsive provider cannot hold worker past its attempt deadline (15.3739ms)
+✔ refusal and unknown cost are retained distinctly from normal zero candidates (0.9263ms)
+✔ outbox failure stays pending and successful delivery is acknowledged (1.296ms)
+✔ failed physical deletion is not marked complete; orphan-prefix scan runs before purge (7.4578ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5685.7518

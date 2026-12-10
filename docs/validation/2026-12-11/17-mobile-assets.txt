@@ -1,0 +1,8 @@
+command: npm run mobile:assets
+started: 2026-12-10T15:22:30.492Z
+exit: 0
+
+> schoolflow@0.1.0 mobile:assets
+> tsx scripts/generate-mobile-assets.ts --check
+
+Verified 14 mobile asset files; original fixture bytes unchanged; PDF pages 1/2/3 included.

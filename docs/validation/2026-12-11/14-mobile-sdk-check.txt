@@ -1,0 +1,8 @@
+command: npm run mobile:sdk-check
+started: 2026-12-10T15:22:17.505Z
+exit: 0
+
+> schoolflow@0.1.0 mobile:sdk-check
+> npm exec --workspace @schoolflow/mobile -- expo install --check
+
+Dependencies are up to date

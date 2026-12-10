@@ -37,7 +37,8 @@
     "mobile:sdk-check": "npm exec --workspace @schoolflow/mobile -- expo install --check",
     "mobile:doctor": "npm -w @schoolflow/mobile run doctor",
     "mobile:export": "npm -w @schoolflow/mobile run export:android && npm -w @schoolflow/mobile run export:ios && tsx scripts/check-mobile-bundles.ts",
-    "mobile:assets": "tsx scripts/generate-mobile-assets.ts --check"
+    "mobile:assets": "tsx scripts/generate-mobile-assets.ts --check",
+    "review:mobile": "node scripts/run-mobile-review.mjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1",

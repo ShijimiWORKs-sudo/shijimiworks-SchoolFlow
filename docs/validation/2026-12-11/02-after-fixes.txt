@@ -1,0 +1,20 @@
+✔ bundled fixture evidence, private draft correction, selected-only confirmation and durable reload (8.4334ms)
+✔ double operations are serialized and exact receipts replay without duplicate items (3.3919ms)
+✔ confirmation validates all candidates atomically and hard date issues require a correction (10.9182ms)
+✔ write failure does not claim success and retry preserves the same operation (1.4013ms)
+✔ original deletion retains only confirmed evidence; item deletion and reset cannot resurrect data (2.5407ms)
+✔ corrupt, unavailable and future storage stay untouched until explicit initialization (0.5747ms)
+✔ version 1 migrates once with stable calendar UID; failed migration retains original bytes (0.8935ms)
+✔ ICS uses confirmed items, stable UID and UTF-8 folding without Node Buffer (6.1408ms)
+✔ demo operations require no network and import only native-safe domain modules (12.3479ms)
+✔ corrupt candidate and receipt fields are preserved and rejected before rendering (1.1042ms)
+✔ receipt quota blocks creation but permits deletion without dropping replay fences (7.4236ms)
+✔ confirmation retains the corrected candidate while preserving original evidence (0.6271ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 411.8973

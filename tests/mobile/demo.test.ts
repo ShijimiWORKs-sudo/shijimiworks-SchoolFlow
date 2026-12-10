@@ -154,3 +154,37 @@ test('demo operations require no network and import only native-safe domain modu
   finally{globalThis.fetch=originalFetch;}
   assert.equal(calls,0);
 });
+
+test('corrupt candidate and receipt fields are preserved and rejected before rendering',async()=>{
+  const {repo,store}=setup();await repo.importSample(sample(),'import');
+  const baseline=store.values.get(DEMO_STORAGE_KEY)!;
+  const cases=[
+    (state:any)=>{state.documents[0].candidates[0].original.title={broken:true};},
+    (state:any)=>{state.documents[0].candidates[0].original.inference_flags={broken:true};},
+    (state:any)=>{state.receipts[0].itemIds={broken:true};},
+    (state:any)=>{state.receipts.push({...state.receipts[0]});},
+  ];
+  for(const damage of cases){const state=JSON.parse(baseline);damage(state);const raw=JSON.stringify(state);store.values.set(DEMO_STORAGE_KEY,raw);assert.equal((await repo.load()).status,'corrupt');assert.equal(store.values.get(DEMO_STORAGE_KEY),raw);}
+});
+
+test('receipt quota blocks creation but permits deletion without dropping replay fences',async()=>{
+  const {repo,store}=setup();const made=await repo.createManual(manual(),'first');
+  const state=JSON.parse(store.values.get(DEMO_STORAGE_KEY)!);
+  while(state.receipts.length<1000)state.receipts.push({operationId:`filler-${state.receipts.length}`,request:'{}'});
+  store.values.set(DEMO_STORAGE_KEY,JSON.stringify(state));
+  await assert.rejects(repo.createManual(manual('blocked'),'overflow'),/上限/);
+  await repo.deleteItem(made.itemIds![0],'remove-at-limit');
+  assert.equal((await ready(repo)).items.length,0);
+  assert.equal((await ready(repo)).receipts.length,1000);
+  await assert.rejects(repo.createManual(manual(),'first'),/同じ操作/);
+  await repo.deleteItem(made.itemIds![0],'remove-at-limit');
+  await repo.reset({confirmed:true});assert.equal((await ready(repo)).receipts.length,0);
+});
+
+test('confirmation retains the corrected candidate while preserving original evidence',async()=>{
+  const {repo}=setup();const imported=await repo.importSample(sample(),'import');const doc=imported.state.documents[0],candidate=doc.candidates[0];
+  const corrected={...candidate.original,title:'確定した訂正版',scope:'household',acknowledgements:{inferred_date:true}};
+  const result=await repo.confirm(doc.id,[{candidateId:candidate.id,version:1,value:corrected}],doc.version,'confirm');
+  assert.equal(result.state.documents[0].candidates[0].edited?.title,corrected.title);
+  assert.equal(result.state.documents[0].candidates[0].original.title,candidate.original.title);
+});

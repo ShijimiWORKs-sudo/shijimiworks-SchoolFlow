@@ -19,6 +19,7 @@ test-results/
 playwright-report/
 coverage/
 docs/
+site/
 .github/
 .maestro/
 tests/

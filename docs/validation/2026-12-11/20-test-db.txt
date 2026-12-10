@@ -1,0 +1,36 @@
+command: npm run test:db
+started: 2026-12-10T15:22:59.756Z
+exit: 0
+
+> schoolflow@0.1.0 test:db
+> tsx --test tests/db/*.test.ts
+
+▶ P0 PostgreSQL migrations and real least-privilege roles
+  ✔ fresh migrations apply against PostgreSQL, auth fixture separate (744.4567ms)
+  ✔ unadmitted and unverified subjects cannot bootstrap (78.2648ms)
+  ✔ atomic household owner, pilot claim, and bounded consent (61.0474ms)
+  ✔ actual API and worker roles deny arbitrary DML, auth reads and capability escalation (200.7284ms)
+  ✔ interrupted upload acquires a distinct private object and rejects the old lease (106.1279ms)
+  ✔ auth upload lease, cross-household original isolation, duplicate task and fenced candidate save (145.398ms)
+  ✔ selected edited candidates only, atomic confirmation and stable business/idempotency key (146.3779ms)
+  ✔ original deletion revokes read instantly, destroys candidates but retains confirmed item (51.5255ms)
+  ✔ concurrent upload quota reservation accepts at most two, independently of extraction quota (115.151ms)
+  ✔ cancellation and consent withdrawal fence late responses and preserve incurred costs (91.8794ms)
+  ✔ expired lease recovered; stale worker cannot validate or commit (97.2298ms)
+  ✔ budget stop preserves reading, manual entry and deletion (157.3068ms)
+  ✔ date validation and unknown explicit review; metrics restricted to consent/allowlist (37.7823ms)
+  ✔ page selection, candidate editing/discard, export snapshot and unknown save result (244.6798ms)
+  ✔ job concurrency and period reservation remain bounded under racing requests (208.1728ms)
+  ✔ daily attempts are separate; maximum three external attempts; zero candidates consume allowance (121.3767ms)
+  ✔ job-specific cancel and retry reject old generations and stale versions; exact replay is inert (159.4133ms)
+  ✔ retention deadlines enqueue physical erasure and completed tombstones are reswept (116.9005ms)
+  ✔ account deletion requires recent proof and pilot cannot be reclaimed; logged-out JWT rejected (64.6033ms)
+✔ P0 PostgreSQL migrations and real least-privilege roles (3798.879ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4087.9096

@@ -1,0 +1,7 @@
+command: npm run lint
+started: 2026-12-10T15:22:04.897Z
+exit: 0
+
+> schoolflow@0.1.0 lint
+> eslint .
+

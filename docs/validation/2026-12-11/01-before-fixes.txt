@@ -1,0 +1,66 @@
+✔ bundled fixture evidence, private draft correction, selected-only confirmation and durable reload (7.5322ms)
+✔ double operations are serialized and exact receipts replay without duplicate items (3.4302ms)
+✔ confirmation validates all candidates atomically and hard date issues require a correction (8.4194ms)
+✔ write failure does not claim success and retry preserves the same operation (2.0965ms)
+✔ original deletion retains only confirmed evidence; item deletion and reset cannot resurrect data (2.3831ms)
+✔ corrupt, unavailable and future storage stay untouched until explicit initialization (0.6222ms)
+✔ version 1 migrates once with stable calendar UID; failed migration retains original bytes (1.3922ms)
+✔ ICS uses confirmed items, stable UID and UTF-8 folding without Node Buffer (6.457ms)
+✔ demo operations require no network and import only native-safe domain modules (10.8584ms)
+✖ corrupt candidate and receipt fields are preserved and rejected before rendering (5.8045ms)
+✖ receipt quota blocks creation but permits deletion without dropping replay fences (3.7075ms)
+✖ confirmation retains the corrected candidate while preserving original evidence (1.0212ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 9
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 432.693
+
+✖ failing tests:
+
+test at tests\mobile\demo.test.ts:1:16372
+✖ corrupt candidate and receipt fields are preserved and rejected before rendering (5.8045ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'ready' !== 'corrupt'
+  
+      at TestContext.<anonymous> (C:\制作データ\25_SchoolFlow\schoolflow\tests\mobile\demo.test.ts:167:155)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ready',
+    expected: 'corrupt',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\mobile\demo.test.ts:1:17109
+✖ receipt quota blocks creation but permits deletion without dropping replay fences (3.7075ms)
+  Error [DemoError]: 確認版の操作上限です。必要な内容を共有した後、デモを初期化してください。
+      at fail (C:\制作データ\25_SchoolFlow\schoolflow\apps\mobile\src\demo\index.ts:14:55)
+      at <anonymous> (C:\制作データ\25_SchoolFlow\schoolflow\apps\mobile\src\demo\index.ts:121:36) {
+    code: 'STORAGE_LIMIT'
+  }
+
+test at tests\mobile\demo.test.ts:1:17963
+✖ confirmation retains the corrected candidate while preserving original evidence (1.0212ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - '確定した訂正版'
+  
+      at TestContext.<anonymous> (C:\制作データ\25_SchoolFlow\schoolflow\tests\mobile\demo.test.ts:188:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '確定した訂正版',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

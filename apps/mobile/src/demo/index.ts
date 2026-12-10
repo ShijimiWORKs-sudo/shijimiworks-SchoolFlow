@@ -66,6 +66,13 @@ function checkReview(candidate:DemoCandidate,value:Action){
   }
 }
 function empty(runtime:DemoRuntime):DemoState{return{schemaVersion:2,revision:0,updatedAt:runtime.now(),documents:[],items:[],receipts:[]};}
+function actionShape(value:unknown):value is Action {
+  if(!object(value)||!['event','task','material','payment'].includes(value.type)||!['household','unassigned'].includes(value.scope)||!['date','datetime','unknown'].includes(value.date_mode)||typeof value.title!=='string'||value.title.length>120)return false;
+  for(const key of ['description','date_expression','condition_text','payment_method_note','due_date','due_time','start_date','end_date','start_at','end_at','required_on','prepare_on'])if(value[key]!=null&&typeof value[key]!=='string')return false;
+  for(const key of ['inference_flags','child_ids'])if(value[key]!=null&&(!Array.isArray(value[key])||!value[key].every((entry:unknown)=>typeof entry==='string')))return false;
+  if(value.acknowledgements!=null&&(!object(value.acknowledgements)||Object.values(value.acknowledgements).some(entry=>typeof entry!=='boolean')))return false;
+  return value.amount_jpy==null||Number.isSafeInteger(value.amount_jpy);
+}
 function validState(state:Action):state is DemoState {
   if(state.schemaVersion!==2||!Number.isSafeInteger(state.revision)||state.revision<0||!timestamp(state.updatedAt)||!Array.isArray(state.documents)||!Array.isArray(state.items)||!Array.isArray(state.receipts)||state.documents.length>200||state.items.length>1000||state.receipts.length>1000)return false;
   const ids=new Set<string>();
@@ -75,16 +82,18 @@ function validState(state:Action):state is DemoState {
     ids.add(doc.id);
     if(!doc.pages.every((page:Action)=>object(page)&&Number.isInteger(page.pageNumber)&&page.pageNumber>0&&typeof page.evidenceText==='string'))return false;
     for(const candidate of doc.candidates){
-      if(!object(candidate)||!identity(candidate.id)||ids.has(candidate.id)||!version(candidate.version)||!object(candidate.original)||candidate.edited!==null&&!object(candidate.edited)||!evidence(candidate.evidence)||!Array.isArray(candidate.issues)||!candidate.issues.every((issue:Action)=>object(issue)&&typeof issue.code==='string'&&typeof issue.message==='string'&&['warning','error'].includes(issue.severity)))return false;
+      if(!object(candidate)||!identity(candidate.id)||ids.has(candidate.id)||!version(candidate.version)||!actionShape(candidate.original)||candidate.edited!==null&&!actionShape(candidate.edited)||!evidence(candidate.evidence)||!Array.isArray(candidate.issues)||!candidate.issues.every((issue:Action)=>object(issue)&&typeof issue.code==='string'&&typeof issue.message==='string'&&['warning','error'].includes(issue.severity)))return false;
+      if(candidate.edited!==null){try{normalizeAction(candidate.edited);}catch{return false;}}
       if(candidate.confirmedItemId!==null&&!identity(candidate.confirmedItemId))return false;ids.add(candidate.id);
     }
   }
   for(const item of state.items){
-    if(!object(item)||!identity(item.id)||ids.has(item.id)||!version(item.version)||!object(item.value)||!evidence(item.evidence)||!['available','deleted','none'].includes(item.originalState)||!timestamp(item.createdAt)||!timestamp(item.updatedAt)||typeof item.calendarUid!=='string'||!/^[a-zA-Z0-9@._-]{1,160}$/.test(item.calendarUid))return false;
+    if(!object(item)||!identity(item.id)||ids.has(item.id)||!version(item.version)||!actionShape(item.value)||!evidence(item.evidence)||!['available','deleted','none'].includes(item.originalState)||!timestamp(item.createdAt)||!timestamp(item.updatedAt)||typeof item.calendarUid!=='string'||!/^[a-zA-Z0-9@._-]{1,160}$/.test(item.calendarUid))return false;
     try{normalizeAction(item.value);}catch{return false;}ids.add(item.id);
     if(item.sourceDocumentId!==null&&!state.documents.some((doc:DemoDocument)=>doc.id===item.sourceDocumentId))return false;
   }
-  return state.receipts.every((receipt:DemoReceipt)=>object(receipt)&&identity(receipt.operationId)&&typeof receipt.request==='string');
+  const operations=new Set<string>();
+  return state.receipts.every((receipt:DemoReceipt)=>{if(!object(receipt)||!identity(receipt.operationId)||operations.has(receipt.operationId)||typeof receipt.request!=='string'||receipt.documentId!==undefined&&!identity(receipt.documentId)||receipt.itemIds!==undefined&&(!Array.isArray(receipt.itemIds)||!receipt.itemIds.every(identity)))return false;operations.add(receipt.operationId);return true;});
 }
 async function read(store:StringStore,runtime:DemoRuntime):Promise<DemoLoadResult>{
   let raw:string|null;
@@ -114,12 +123,12 @@ export function createDemoRepository(store:StringStore,runtime:DemoRuntime):Demo
     const encoded=JSON.stringify(state);if(encoded.length>MAX_STORAGE_CHARACTERS)fail('STORAGE_LIMIT','デモ保存の上限です。不要なデータを削除してください。');
     try{await store.setItem(DEMO_STORAGE_KEY,encoded);}catch{fail('SAVE_FAILED','端末へ保存できませんでした。保存済みとは扱っていません。再試行してください。');}
   };
-  const mutate=(operationId:string,input:unknown,change:(state:DemoState)=>Omit<DemoMutationResult,'state'>)=>serial(store,async()=>{
+  const mutate=(operationId:string,input:unknown,change:(state:DemoState)=>Omit<DemoMutationResult,'state'>,destructive=false)=>serial(store,async()=>{
     if(!identity(operationId))fail('INVALID_OPERATION','操作識別子を確認できません。');
     const state=await current(),request=canonical(input),previous=state.receipts.find(receipt=>receipt.operationId===operationId);
     if(previous){if(previous.request!==request)fail('IDEMPOTENCY_CONFLICT','同じ操作の内容が変わりました。画面を開き直してください。');return{state:copy(state),documentId:previous.documentId,itemIds:copy(previous.itemIds??[])};}
-    if(state.receipts.length>=1000)fail('STORAGE_LIMIT','確認版の操作上限です。必要な内容を共有した後、デモを初期化してください。');
-    const result=change(state);state.revision++;state.updatedAt=runtime.now();state.receipts.push({operationId,request,...result});
+    if(state.receipts.length>=1000&&!destructive)fail('STORAGE_LIMIT','確認版の操作上限です。必要な内容を共有した後、デモを初期化してください。');
+    const result=change(state);state.revision++;state.updatedAt=runtime.now();if(state.receipts.length<1000)state.receipts.push({operationId,request,...result});
     await persist(state);return{state:copy(state),...result};
   });
   const makeItem=(value:Action,source?:{doc:DemoDocument;candidate:DemoCandidate}):DemoItem=>{
@@ -155,7 +164,7 @@ export function createDemoRepository(store:StringStore,runtime:DemoRuntime):Demo
         if(candidate.version!==selection.version)fail('VERSION_CONFLICT','候補が更新されています。');
         if(candidate.confirmedItemId)fail('ALREADY_CONFIRMED','この候補は確定済みです。');
         const value=normalizeAction(selection.value);checkReview(candidate,value);
-        const item=makeItem(value,{doc,candidate});state.items.push(item);itemIds.push(item.id);candidate.confirmedItemId=item.id;candidate.version++;
+        const item=makeItem(value,{doc,candidate});state.items.push(item);itemIds.push(item.id);candidate.confirmedItemId=item.id;candidate.edited=copy(value);candidate.version++;
       }
       doc.version++;return{documentId,itemIds};
     }),
@@ -166,8 +175,8 @@ export function createDemoRepository(store:StringStore,runtime:DemoRuntime):Demo
       if(mode==='with_items')state.items=state.items.filter(item=>item.sourceDocumentId!==documentId);
       else for(const item of state.items)if(item.sourceDocumentId===documentId){item.originalState='deleted';item.version++;item.updatedAt=runtime.now();}
       return{documentId};
-    }),
-    deleteItem:(itemId:string,operationId:string)=>mutate(operationId,{type:'delete_item',itemId},state=>{state.items=state.items.filter(item=>item.id!==itemId);for(const receipt of state.receipts)if(receipt.itemIds?.includes(itemId))receipt.request='[deleted]';return{itemIds:[itemId]};}),
+    },true),
+    deleteItem:(itemId:string,operationId:string)=>mutate(operationId,{type:'delete_item',itemId},state=>{state.items=state.items.filter(item=>item.id!==itemId);for(const receipt of state.receipts)if(receipt.itemIds?.includes(itemId))receipt.request='[deleted]';return{itemIds:[itemId]};},true),
     reset:(options:{confirmed:true})=>serial(store,async()=>{if(options?.confirmed!==true)fail('CONFIRMATION_REQUIRED','この端末のデモを初期化する確認が必要です。');const state=empty(runtime);await persist(state);return{state};}),
     exportIcs:(itemId:string,options:CalendarOptions)=>serial(store,async()=>{
       const state=await current(),item=state.items.find(entry=>entry.id===itemId)??fail('NOT_FOUND','確定項目が見つかりません。');

@@ -26,7 +26,7 @@ class ApkVerifierTest(unittest.TestCase):
         return target
 
     def manifest(self, extra="", xml="E: application\n"):
-        badging = "package: name='jp.shijimiworks.schoolflow.preview' versionCode='1' versionName='0.1.0'\nnative-code: 'arm64-v8a'\n" + extra
+        badging = "package: name='jp.shijimiworks.schoolflow.preview' versionCode='2' versionName='0.1.0'\nnative-code: 'arm64-v8a'\n" + extra
         return VERIFIER.parse_manifest(badging, xml)
 
     def test_all_six_hashes_are_detected_with_hashed_apk_names(self):

@@ -1,0 +1,86 @@
+[
+  {
+    "command": "npm run contracts",
+    "exit": 0,
+    "log": "10-contracts.txt",
+    "started": "2026-12-10T15:22:01.990Z",
+    "finished": "2026-12-10T15:22:04.893Z"
+  },
+  {
+    "command": "npm run lint",
+    "exit": 0,
+    "log": "11-lint.txt",
+    "started": "2026-12-10T15:22:04.897Z",
+    "finished": "2026-12-10T15:22:07.959Z"
+  },
+  {
+    "command": "npm run typecheck",
+    "exit": 0,
+    "log": "12-typecheck.txt",
+    "started": "2026-12-10T15:22:07.960Z",
+    "finished": "2026-12-10T15:22:14.507Z"
+  },
+  {
+    "command": "npm run mobile:typecheck",
+    "exit": 0,
+    "log": "13-mobile-typecheck.txt",
+    "started": "2026-12-10T15:22:14.507Z",
+    "finished": "2026-12-10T15:22:17.504Z"
+  },
+  {
+    "command": "npm run mobile:sdk-check",
+    "exit": 0,
+    "log": "14-mobile-sdk-check.txt",
+    "started": "2026-12-10T15:22:17.505Z",
+    "finished": "2026-12-10T15:22:20.806Z"
+  },
+  {
+    "command": "npm run test",
+    "exit": 0,
+    "log": "15-test.txt",
+    "started": "2026-12-10T15:22:20.806Z",
+    "finished": "2026-12-10T15:22:27.053Z"
+  },
+  {
+    "command": "npm run mobile:test",
+    "exit": 0,
+    "log": "16-mobile-test.txt",
+    "started": "2026-12-10T15:22:27.054Z",
+    "finished": "2026-12-10T15:22:30.491Z"
+  },
+  {
+    "command": "npm run mobile:assets",
+    "exit": 0,
+    "log": "17-mobile-assets.txt",
+    "started": "2026-12-10T15:22:30.492Z",
+    "finished": "2026-12-10T15:22:32.175Z"
+  },
+  {
+    "command": "npm run mobile:boundary",
+    "exit": 0,
+    "log": "18-mobile-boundary.txt",
+    "started": "2026-12-10T15:22:32.175Z",
+    "finished": "2026-12-10T15:22:33.899Z"
+  },
+  {
+    "command": "npm run mobile:export",
+    "exit": 0,
+    "log": "19-mobile-export.txt",
+    "started": "2026-12-10T15:22:33.900Z",
+    "finished": "2026-12-10T15:22:59.755Z"
+  },
+  {
+    "command": "npm run test:db",
+    "exit": 0,
+    "log": "20-test-db.txt",
+    "started": "2026-12-10T15:22:59.756Z",
+    "finished": "2026-12-10T15:23:04.384Z"
+  },
+  {
+    "command": "npm run test:integration",
+    "exit": 0,
+    "log": "21-test-integration.txt",
+    "started": "2026-12-10T15:23:04.384Z",
+    "finished": "2026-12-10T15:23:50.343Z"
+  }
+]

@@ -24,10 +24,11 @@ import zipfile
 ROOT = Path(__file__).resolve().parent.parent
 EXPECTED_PACKAGE = "jp.shijimiworks.schoolflow.preview"
 EXPECTED_VERSION_NAME = "0.1.0"
-EXPECTED_VERSION_CODE = 1
+EXPECTED_VERSION_CODE = 2
 EXPECTED_SIGNER_SHA256 = "bea92b17b199504f27f25a1f7772bafbad33acbae24ecb1aa546b0f6a34a869c"
 HERMES_MAGIC = bytes.fromhex("c61fbc03c103191f")
 FORBIDDEN_PERMISSIONS = {
+    "android.permission.SYSTEM_ALERT_WINDOW",
     "android.permission.INTERNET",
     "android.permission.ACCESS_NETWORK_STATE",
     "android.permission.CAMERA",

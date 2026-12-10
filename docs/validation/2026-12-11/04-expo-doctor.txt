@@ -1,0 +1,29 @@
+
+> schoolflow@0.1.0 mobile:doctor
+> npm -w @schoolflow/mobile run doctor
+
+
+> @schoolflow/mobile@0.1.0 doctor
+> expo-doctor
+
+Running 20 checks on your project...
+19/20 checks passed. 1 checks failed. Possible issues detected:
+Use the --verbose flag to see more details about passed checks.
+
+✖ Check that no duplicate dependencies are installed
+Your project contains duplicate native module dependencies, which should be de-duplicated.
+Native builds may only contain one version of any given native module, and having multiple versions of a single Native module installed may lead to unexpected build errors.
+Found duplicates for react:
+  ├─ react@19.3.0 (at: node_modules\react)
+  └─ react@19.3.1 (at: ..\..\node_modules\react)
+Advice:
+Resolve your dependency issues and deduplicate your dependencies. Learn more: https://expo.fyi/resolving-dependency-issues
+
+1 check failed, indicating possible issues with the project.
+npm error Lifecycle script `doctor` failed with error:
+npm error code 1
+npm error path C:\制作データ\25_SchoolFlow\schoolflow\apps\mobile
+npm error workspace @schoolflow/mobile@0.1.0
+npm error location C:\制作データ\25_SchoolFlow\schoolflow\apps\mobile
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c expo-doctor

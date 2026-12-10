@@ -1,0 +1,11 @@
+command: npm run mobile:typecheck
+started: 2026-12-10T15:22:14.507Z
+exit: 0
+
+> schoolflow@0.1.0 mobile:typecheck
+> npm -w @schoolflow/mobile run typecheck
+
+
+> @schoolflow/mobile@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
