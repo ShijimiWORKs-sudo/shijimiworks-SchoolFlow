@@ -1,0 +1,28 @@
+# SchoolFlow 決定記録
+
+設計原本は維持する。以下はP0実装時の補足であり、認可、本人確認、利用枠、削除条件を緩和するものではない。未検証の運用条件は達成扱いにしない。
+
+| ID | 関連要件/設計 | 判断と理由 | 検証/制約 |
+|---|---|---|---|
+| D-01 | 更新済み構築指示 | 作業/公開先はC:\制作データ\25_SchoolFlow\schoolflow、ShijimiWORKs-sudo/shijimiworks-SchoolFlow。旧24_GAMEと旧game002を変更しない | 指定変更後の独立SchoolFlow checkoutを使用 |
+| D-02 | DD-19-01、API-01 | 設計契約をpackages/contracts/designへ未改変で収録。x-phaseとx-phase-extensionsを併読し、confirm=create、基本一覧のみをP0とする | P1のupdate_existing/子別variant/家族招待は開放しない |
+| D-03 | NFR-01/02、DD-03/05 | localも実PostgreSQLを使用する。Windows native embedded PostgreSQL17と最小Auth shimを採用 | 実ロール/RLS/トランザクション試験可。Supabase実OTP/JWTサービス接続の検証とは区別 |
+| D-04 | NFR-02、DD-03 | sf_apiはRLS SELECT＋限定EXECUTE、sf_workerは限定EXECUTE。sf_opsはNOLOGINの関数所有者 | 任意DML、Auth表SELECT、SET ROLE sf_ops拒否を専用LOGIN接続で試験 |
+| D-05 | BR-19/28〜32、DD-04/12 | P0の短い業務transactionを共通advisory mutexで直列化し、別途家庭上限を検査する | 外部通信中はロックしない。規模拡大時に細粒度ロックへ移行。負荷目標達成の主張はしない |
+| D-06 | FR-01/24、NFR-14/15 | Supabase JWT検証に加え現在session/not_after/30日絶対期限/失効/所属をDBで検査。OTP実施時刻のみrecent-proofに利用 | refreshのiatを再認証とみなさない。削除証明は本人/session/目的/対象/10分へ拘束 |
+| D-07 | FR-02/27、BR-28〜32 | 事前参加許可はAuth subの運営registry。家庭作成と14日50文書150ページ付与を原子化しclaimを残す | 家庭削除・再作成で再付与しない。P1の家族招待とは別 |
+| D-08 | FR-05〜07、NFR-09 | アップロードは同一origin認証API、rawはprivate保存。安全検査後に選択ページを画像へ正規化しEXIFを除去 | 外部へ送るのは選択画像/OCRのみ。原PDF/未選択ページは送信しない |
+| D-09 | DD-06/14 | 解析開始前に選択を変更できる。開始後はrawを消すため選択変更は新規取込とする | 選択済み原本の安全性と未選択情報の最小保持を優先 |
+| D-10 | FR-11/12、BR-07〜14 | OCR/AI adapterはlocalとliveを明示分離。localは生成した合成ファイルのhash許可リスト専用 | 任意uploadを解析したように固定結果を返さない。liveの不足設定は起動/処理エラー |
+| D-11 | BR-03/07〜12、DD-07/08 | 不正なAI日付はraw_modelと原文を残しcanonical値をunknownへ。flags/issuesは契約8種類の明示ackへ写像 | 訂正後の有効日付または日付未定を本人確認。不正値を別日へ自動補正しない |
+| D-12 | BR-01/02/05/19、NFR-05 | 原本・不変AI候補・編集下書き・確定項目を分離。version、冪等キー、業務キー、append-only確認receiptを併用 | 選択した編集値だけを一transactionで確定。保存済候補はAI同意撤回後も本人確認可 |
+| D-13 | FR-19/20、BR-20〜23 | P0はICSのみ。終日はdateのまま、終了は排他的翌日。時刻付きの欠けた終了は出力時の本人補完または終日化 | snapshotだけの補完は元項目を変更しない。prepared/handed_off/unknownを区別しsavedは拒否 |
+| D-14 | FR-27、NFR-24、DD-12 | 月次枠、日次開始数、外部原価を独立台帳にする。費用不明はunknownとして予約保持 | 最大3試行。取消/同意撤回でも発生原価を消さない。予算停止後の手入力・閲覧・削除を維持 |
+| D-15 | FR-24、NFR-10〜14、DD-14 | ownerは家庭削除を先に行ってからaccount削除。両方に別目的recent-proofが必要 | 家庭owner不在と意図しない家庭全体削除を防ぐ。参加claim墓標は維持 |
+| D-16 | NFR-11/14/20、DD-14/17 | 即時論理遮断→Storage/Auth消去→DB本文消去。完了後も35日期間は文書prefixの孤児を定期再掃引する | backup journal独立保存・復元演習は実運用ゲート。ローカルjournalを独立backupと呼ばない |
+| D-17 | FR-29、NFR-08/25 | 計測は任意同意＋event UUID重複排除＋safe enum/数値propertiesのみ。自由文error_codeを拒否 | 抽出/確定等の成功数はDB commit由来。client自己申告を成果・売上指標に使わない |
+| D-18 | NFR-16/17/21、AT-25 | Windowsブラウザーと320/390/430pxはWeb検証として記録する | iPhone/Android実機、読み上げ、実OCR精度、50件性能、20家庭需要検証は未実施 |
+| D-19 | DD-06/17、NFR-07 | liveの不信入力parserはDocker network none/read-only/CPU・メモリ制限を要求。local parserは合成fixtureだけを処理 | Docker未導入環境では本番parser隔離を実証済みとしない |
+| D-20 | API-01、FR-05/11、NFR-14、DD-05/07 | 原本OpenAPIは維持し、BFF statusのmode/CSRF/provider情報、文書のmanual_reanalysis_countを実装側の追加応答として返す。job取消/再試行はjob IDとjob versionを現在世代へ拘束する | 画面のモード識別と再解析回数表示に使用。P1操作を開放せず、job要求へ無関係な文書versionを補わないことで冪等再送を保持 |
+
+現在の依存版はpackage-lock.jsonを正とする。一般的な環境差による再解決を避けるため、再開時はnpm.cmd ciを使用する。ローカルDBのWindows日本語パス制約はLOCALAPPDATA内のASCII junction経由でnative executableへ渡す。通常の作業/成果物パスは指定した日本語フォルダを維持する。

@@ -1,0 +1,43 @@
+# SchoolFlow 実装計画
+
+対象は詳細設計DD-19の01〜05、P0「招待制スマホWeb版」。要件・設計原本は変更しない。実行結果と残課題は[IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)、判断は[DECISIONS.md](DECISIONS.md)、要件別対応は[TRACEABILITY.csv](TRACEABILITY.csv)に記録する。
+
+## P0の実装単位と判定
+
+| 単位 | 成果物 | 次の単位へ進む確認 |
+|---|---|---|
+| 01 基盤と契約 | npm monorepo、Next.js/TypeScript、環境設定検証、原本契約コピー、合成fixture、lockfile | manifest/契約チェック、型検査、設定不足で明示失敗、実資料を含まないこと |
+| 02 DB・認証・家庭・同意 | PostgreSQL migration、RLS、限定コマンド、Auth adapter、参加許可registry、単独owner、同意、失効 | 使い捨て実DBへ初期適用。実API/Workerロールで任意DML/昇格不可、家庭隔離、未許可sub拒否、旧session拒否、claim一回限り |
+| 03 取込・原本・削除 | 認証付きstream、20MB/5画像/25MP/元PDF50ページ/選択5ページ、安全検査、選択画像、private Storage、削除queue | JPEG/PNG/PDFと異常系。未選択ページを送信しない、期限tokenだけで原本を取得できない、原本削除で確定項目を消さない |
+| 04 解析・非同期 | outbox、独立Worker、Cloud Tasks/Scheduler adapter、OCR/AI adapter、利用枠と原価予約、日次制限、取消/再試行/lease | 候補0件と障害区別、二重配送、3試行上限、遅延応答、同意撤回、並列予約、予算停止、unknown費用の保持 |
+| 05 画面と一連操作 | 日本語スマホWeb、根拠と確認課題、修正/選択確定、手入力、確定一覧、ICS、同意撤回、削除、利用量 | 起動、主要E2E、320/390/430px、Windowsブラウザー、lint/typecheck/build、公開ファイル/祖先コミット監査 |
+
+各単位を独立してレビューできるmigration、サービス、試験、画面の差分に分ける。契約の静的PASS、実DBのPASS、ブラウザーE2E、実サービス接続、需要検証は別の判定とする。外部接続情報がなくても合成データ専用の明示localモードで01〜05の実装・異常系試験を進める。
+
+TRACEABILITY.csvは原本traceability.csvのFR29件、BR36件、NFR25件、AT29件、計119行を保持する。後続段階の行も削除せず、今回の部分適用、対応ファイル、試験、未検証条件を明示する。AT-27/28は番号だけで対象外にしない。E2Eの最終実行結果はIMPLEMENTATION_STATUS.mdに集約する。
+
+## P0実接続・実資料投入前のゲート
+
+1. SupabaseのメールOTP、JWT/session、失効、private Storage、管理削除を専用検証プロジェクトで確認する。参加registryへ明示許可した利用者だけを登録する。
+2. Google VisionとOpenAI Responsesの接続先・モデル・地域・保持/学習条件を確定し、同意文とprovider設定版を一致させる。任意資料を固定fixture解析へ切り替えない。
+3. Cloud Tasks OIDC、Workerの公開制限・HTTP180秒、外部通信120秒、lease150秒、Scheduler1分、設定予算/単価・換算率を確認する。安全解析用Docker imageをビルドし、network none/read-only/資源制限を実行試験する。
+4. 削除journalを通常backupと別系統へ保存し、DBとStorage双方の復旧・削除再適用・再公開防止を演習する。24時間active消去と35日backup期限の監視を設定する。
+5. 実OCR品質評価を同意済み評価資料で実施する。合成fixtureの成功率を実精度と呼ばない。標準50件以上の処理時間、1家庭1,000項目、対象OS実機、アクセシビリティ、運用作業時間を測る。
+6. 20家庭の需要検証は別の運営段階として実施し、実利用・継続・修正時間・原価・価格仮説を測る。今回のコード完成やGitHub pushで達成扱いにしない。
+
+実サービスの有料契約、本番公開、mainへのmergeは今回の自動実行範囲に含めない。
+
+## P1への引継ぎ
+
+| 機能群 | 実装内容 | 必須の追加試験 |
+|---|---|---|
+| モバイル | ExpoによるiPhone/Android本体、撮影、HEIC変換、保護キャッシュ | 両OS実機、写真/カメラ拒否、プロセス終了、オフライン24時間・失効後cache消去 |
+| 家庭共有 | 家族招待/取消/承諾/退出、所有権移譲、共有範囲説明 | メール束縛24時間1回限り、同時加入、最後owner、旧URL/旧cache/遅延処理 |
+| 子ども/担当 | 複数児童、年度履歴、archive、担当者、子別チェックリスト | 同家庭複合FK、兄弟別完了、archive後編集、人数上限 |
+| 行動管理 | 新資料からupdate_existing、差分承認、取消/再開、重複候補、月表示、検索/絞込 | version競合、共有文書/私有下書きの重複照合範囲、履歴と外部コピー更新注意 |
+| 外部受渡 | OS標準カレンダー追加画面、OS通知/アプリ内通知 | iOS保存結果、Android handed_off、unknown結果、通知直前再検査、重複抑止 |
+| データ利用 | 家庭全体JSON/CSV出力、問い合わせ運用 | 所有者だけ、一貫snapshot、出力期限/削除世代、原本を含めない |
+
+## P2への引継ぎ
+
+家庭単位の課金、購入復元、元契約家庭の固定、返金/猶予/通知逆転、契約別枠、共有メニュー受信、ストア公開を実装する。共有受信は両OS実機で冷起動/復帰/連打/取消を試験してから有効にする。ストア審査・販売者設定・会計保持期間・監視SLOを確定し、商用公開判定を別途行う。AT-26はP2だが、AT-27/28のP0利用枠・日次試行・原価停止・削除非復活部分は今回から実行する。

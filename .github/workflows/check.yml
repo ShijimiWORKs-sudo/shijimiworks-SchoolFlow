@@ -1,0 +1,34 @@
+name: SchoolFlow Windows checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm.cmd ci
+      - run: python -m pip install -r requirements-dev.txt
+      - run: npm.cmd run setup:local
+      - run: npm.cmd run contracts
+      - run: npm.cmd run lint
+      - run: npm.cmd run typecheck
+      - run: npm.cmd test
+      - name: Start isolated local PostgreSQL
+        shell: pwsh
+        run: |
+          Start-Process -FilePath (Get-Command node).Source -ArgumentList @('--import','tsx','scripts/local-db.ts') -WindowStyle Hidden -RedirectStandardOutput '.local/db.log' -RedirectStandardError '.local/db-error.log'
+          for ($attempt=0; $attempt -lt 30; $attempt++) {
+            if (Get-NetTCPConnection -State Listen -LocalPort 55432 -ErrorAction SilentlyContinue) { break }
+            Start-Sleep -Seconds 1
+          }
+      - run: npm.cmd run db:migrate
+      - run: npm.cmd run test:db
+      - run: npm.cmd run build
