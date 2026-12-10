@@ -39,6 +39,8 @@ TRACEABILITY.csvは原本traceability.csvのFR29件、BR36件、NFR25件、AT29�
 | M-04 本人向けbuild | Android署名release APK、iPhone ad hoc（既存本人用TestFlightなら別store profile）、ソースcommit/署名/導入先 | OS別にnative build、取得可能性、profileの対象端末、有効期限を確認。未設定アカウント・署名を仮値で補わない |
 | M-05 実機受入 | PC停止・機内モードで起動、サンプル訂正確定、強制終了後保存、削除/reset、文字拡大/戻る/復帰 | 本人端末ごとに機種/OS/build IDと結果を記録。実機を操作できない場合は本人確認待ち |
 
+2026-12-11時点: M-01〜03の実装・自動検査、M-04のAndroid署名APK、M-05のAndroidエミュレータ通常/130%試験が完了。M-04のiOSはExpo/Apple本人認証待ち、M-05の両OS本人実機受入は未完了。
+
 ビルド元のソースcommitを固定してから内部配布buildを実行する。後から結果文書を更新したcommitと区別する。実行済み範囲・残る本人操作は [MOBILE_BUILD_REPORT.md](MOBILE_BUILD_REPORT.md) と [MOBILE_TEST_RESULTS.md](MOBILE_TEST_RESULTS.md) を正とする。
 
 モバイルは合成サンプル専用で、カメラ・任意写真/ファイル選択・共有受信・liveスイッチを提供しない。実資料OCR/AI、ネイティブ認証と公開HTTPS API、家庭隔離、保護token保存、通信失敗時の扱いは後続に残す。今回の端末内デモ編集は、実サービスのオフライン編集規則を変更しない。

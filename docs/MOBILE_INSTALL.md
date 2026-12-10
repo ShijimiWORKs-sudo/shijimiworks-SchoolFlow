@@ -6,7 +6,7 @@
 
 | OS | 開く場所 | 現在の扱い |
 |---|---|---|
-| Android | [MOBILE_BUILD_REPORTのAndroid成果物](MOBILE_BUILD_REPORT.md#android) に記録する署名済みrelease APKの取得URL | JS出力は成功。ネイティブビルド・APK取得先はビルド結果の確定待ち。AABや開発クライアントは今回の導入物にしない |
+| Android | [MOBILE_BUILD_REPORTのAndroid成果物](MOBILE_BUILD_REPORT.md#android) に記録する署名済みrelease APKの取得URL | 署名済みrelease APKの生成・検証PASS。[取得ZIP](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48574022335/artifacts/16417059411)を展開しAPKを開く。本人実機は未確認 |
 | iPhone | [MOBILE_BUILD_REPORTのiPhone成果物](MOBILE_BUILD_REPORT.md#iphone) に記録する本人端末向けad hoc導入URL、または本人用TestFlight導入先 | Expo未ログイン、実projectId・Apple資格・UDID反映・署名未確認。導入URLは未発行 |
 
 上記のURLが未記入なら、そのOSはまだ本人が導入できる状態と判定しません。最終の取得URL、build ID、ソースコミット、署名方式、有効期限はbuild reportへ記録します。APKとiPhone導入先を取り違えないでください。

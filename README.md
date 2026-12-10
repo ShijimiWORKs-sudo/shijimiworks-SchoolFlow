@@ -2,6 +2,8 @@
 
 学校からのお知らせを取り込み、根拠を見ながら本人が修正・選択して、家庭の予定・対応事項へ登録する招待制スマホWeb版です。今回の対象はP0（DD-19の01〜05）です。
 
+`work/schoolflow-mobile-preview` では、P0を引き継ぐExpoの**合成サンプル専用モバイル確認版**を `apps/mobile` に追加しています。端末内デモはP0のAPI/DBに接続しません。Android・iPhoneの成果物と未完了条件は [モバイルビルド報告](docs/MOBILE_BUILD_REPORT.md)、本人の導入は [モバイル導入手順](docs/MOBILE_INSTALL.md) を参照してください。
+
 **現在確認できるのは、合成資料を使うローカル経路です。実サービスとの接続、実OCR精度、20家庭の需要検証は未実施です。** ローカル解析は同梱fixtureのSHA-256一致を必須とし、任意資料を解析したように固定結果を返しません。
 
 ## Windowsで動かす
@@ -32,6 +34,7 @@ npm.cmd run dev
 | 配置 | 責務 |
 |---|---|
 | apps/web | Next.js、TypeScript、日本語UI、同一オリジンBFF入口 |
+| apps/mobile | Expo/React Native、同梱合成資料、端末内デモ保存、ICS共有 |
 | services/api | 認証、CSRF、契約検証、限定DBコマンド、非公開stream |
 | services/worker | 非同期処理、OCR/AI交換adapter、Tasks、削除/保持期限 |
 | packages/domain / contracts | 日付・ICS・設定、設計契約の未改変コピー |

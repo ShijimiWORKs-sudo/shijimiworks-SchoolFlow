@@ -4,7 +4,7 @@
 
 `work/schoolflow-mobile-preview` で既存P0コミット `3da5b54d95d57cb57d0d055ac6786d71a21d46b9` を引き継ぎ、`apps/mobile` にExpoの合成サンプル専用アプリを追加しています。日本語の根拠・訂正・選択確定・一覧・手入力・端末内永続化・削除・初期化・ICS共有を実装。P0 API/通常DBには接続しません。
 
-単体24件、既存P0単体30件、型検査・lint・Web buildが成功。両OS JS/asset出力は成功し、署名済みAndroid APKとiOS署名の工程へ進んでいます。本人実機は未検証です。Expo DoctorはReact版の意図的な重複1件を残す19/20、現在の依存監査はmoderate3/high0/critical0です。
+単体24件、既存P0単体30件、型検査・lint・Web buildが成功。両OS JS/asset出力と署名済みAndroid release APKの生成・検証が成功。Androidエミュレータの通常/130%文字サイズでは機内モードの起動・保存・強制終了後の保持・削除・初期化・共有がPASS。iOSはExpo未ログインのため署名ビルド未完了、本人実機は両OS未検証です。Expo DoctorはReact版の意図的な重複1件を残す19/20、現在の依存監査はmoderate3/high0/critical0です。
 
 最新のOS別状態・導入先は [MOBILE_BUILD_REPORT.md](MOBILE_BUILD_REPORT.md)、試験は [MOBILE_TEST_RESULTS.md](MOBILE_TEST_RESULTS.md)。今回をP1全体の完成とは扱いません。以下は引継ぎ時点のP0記録です。
 

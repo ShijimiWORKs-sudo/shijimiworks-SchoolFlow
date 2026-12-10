@@ -1,19 +1,19 @@
 # モバイル確認版ビルド報告
 
-更新日: 2026-12-10（日本時間）。この初回文書はソース確定前の状態です。クラウドビルドはソースコミットを記録した後に起動し、結果文書は別コミットで追記します。
+更新日: 2026-12-11（日本時間）。ビルド元ソースは `4a3a58d5e1ba74e8a2cad4322fd2571618368b87`。ソースのcommit/push後にクラウドビルドを起動し、この結果文書は別コミットで追記します。
 
 ## Android
 
 | 項目 | 状態 |
 |---|---|
-| ビルド元ソース | 次のソースコミット後に確定 |
+| ビルド元ソース | `4a3a58d5e1ba74e8a2cad4322fd2571618368b87` |
 | profile | GitHub Actions `Mobile internal preview` のrelease APK経路。EAS `preview` 相当のdemo/internal、developmentClient false |
-| build ID | 未発行 |
+| build ID | [48569798445 / attempt 2](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48569798445)。同一APK再検証: [48572201854](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48572201854) |
 | package / version | `jp.shijimiworks.schoolflow.preview` / 0.1.0 (1) |
 | 署名 | 専用内部確認用証明書。秘密鍵はGitHub SecretsとGit除外のローカルbackup。公開証明書SHA256 `bea92b17b199504f27f25a1f7772bafbad33acbae24ecb1aa546b0f6a34a869c` |
-| 成果物 / 取得URL | 署名済みAPKのビルド・検査後に追記。現時点で発行なし |
+| 成果物 / 取得URL | [検証済みAPKのZIPを取得](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48574022335/artifacts/16417059411)。中の `SchoolFlow-preview.apk` を開く。GitHubログイン必要 |
 | 導入 | [導入手順](MOBILE_INSTALL.md)。APKを本人Androidで開き、対象ブラウザのインストール許可を与える |
-| 期限 | Actions artifactは生成後30日。APK自体はartifact期限では停止しない。証明書有効期限2056-12-10、継続更新には同じ署名鍵を使う |
+| 期限 | 取得期限は2027-01-09 23:57 JST（Actions artifact）。APK自体はartifact期限では停止しない。証明書有効期限2056-12-10、継続更新には同じ署名鍵を使う |
 | 実機 | 本人Androidへのインストール・起動・機内モード再起動は未確認 |
 
 Windowsからの代替クラウド経路は `apps/mobile` で `npx eas-cli@28.2.0 build --platform android --profile preview`。正しいExpoプロジェクト登録と同一のAndroid署名鍵の取込が必要です。
@@ -22,7 +22,7 @@ Windowsからの代替クラウド経路は `apps/mobile` で `npx eas-cli@28.2.
 
 | 項目 | 状態 |
 |---|---|
-| ビルド元ソース | 次のソースコミット後に確定。iOS JS/asset出力とnative署名は別工程 |
+| ビルド元ソース | `4a3a58d5e1ba74e8a2cad4322fd2571618368b87`。iOS JS/asset出力とnative署名は別工程 |
 | profile | EAS `preview`: internal、developmentClient false、simulator false、demo |
 | build ID / IPA | 未発行 |
 | bundleIdentifier / version | `jp.shijimiworks.schoolflow.preview` / 0.1.0 (1) |
@@ -34,3 +34,9 @@ Windowsからの代替クラウド経路は `apps/mobile` で `npx eas-cli@28.2.
 Expo CLIは未ログインで、実projectIdや利用枠を確認できていません。仮IDを設定していません。本人操作の「未完了・理由・画面・コマンド・成功表示・再開工程」は [MOBILE_INSTALL.md](MOBILE_INSTALL.md) と [MOBILE_SETUP_WINDOWS.md](MOBILE_SETUP_WINDOWS.md) に記載しました。パスワード、token、秘密鍵、完全なUDIDをチャットやGitへ掲載しないでください。
 
 既存の本人用TestFlight資格がある場合だけ `testflight`（store、developmentClient false）を使います。ad hoc IPAはTestFlightへ送信しません。新規有料契約・ストア一般公開は行っていません。
+
+APK SHA256: `2445b7081d92b2330c5025ae03babc4566eb5438cbce91fb1296eaad67d33e32`、74,582,052 bytes。ARM64/ARMv7/x86/x86_64。署名・release manifest・Hermes99・6素材SHA256の検査はPASS。初回検査はSDKの `V2 Signer` 出力表記に未対応で失敗しましたが、検査コード `8a999e1` で同じAPKを再検証しています。APKの再生成・再署名はしていません。実行コードは `f188628` と同一です。
+
+最終検証は [run 48574022335](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48574022335)（検査/操作コード `d03411a`）で全工程PASS。Android 16/API36・Pixel 6エミュレータ、通常/130%の両方で機内モードの起動・訂正確定・force-stop後の保持・復帰/戻る・PNG/ICS共有・削除・初期化を確認しました。[画面記録・JUnit](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48574022335/artifacts/16420011526)。本人実機の機種/OSと結果は未記録です。
+
+ローカルAPK: `.local/mobile-builds/verified/SchoolFlow-preview.apk`。ダウンロード後のSHA256も上記と一致。結果文書の最終コミットはこの文書のGit履歴と最終回答に記録し、APKソース4a3a58dとは区別します。
