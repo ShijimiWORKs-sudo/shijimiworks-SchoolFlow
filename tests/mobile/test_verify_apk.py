@@ -14,12 +14,12 @@ SPEC.loader.exec_module(VERIFIER)
 
 
 class ApkVerifierTest(unittest.TestCase):
-    def fixture_apk(self, directory: Path, omit=None, bundle=b"\xc6\x1f\xbc\x03\xc1\x03\x19\x1f" + struct.pack("<I", 99)) -> Path:
+    def fixture_apk(self, directory: Path, omit=None, bundle=b"\xc6\x1f\xbc\x03\xc1\x03\x19\x1f" + struct.pack("<I", 99), abi="arm64-v8a") -> Path:
         target = directory / "synthetic-test.apk"
         with zipfile.ZipFile(target, "w") as archive:
             archive.writestr("AndroidManifest.xml", b"synthetic manifest; aapt is tested separately")
             archive.writestr("assets/index.android.bundle", bundle)
-            archive.writestr("lib/arm64-v8a/libsynthetic.so", b"synthetic library")
+            archive.writestr(f"lib/{abi}/libsynthetic.so", b"synthetic library")
             for index, name in enumerate(VERIFIER.canonical_assets()):
                 if name != omit:
                     archive.write(ROOT / "apps/mobile/assets/samples" / name, f"res/raw/asset_{index}")
@@ -47,6 +47,11 @@ class ApkVerifierTest(unittest.TestCase):
     def test_release_manifest_accepts_absent_or_false_debuggable(self):
         self.assertFalse(self.manifest()["debuggable"])
         self.assertFalse(self.manifest(xml="E: application\nA: android:debuggable(0x0101000f)=(type 0x12)0x0\n")["debuggable"])
+
+    def test_emulator_only_apk_is_rejected_for_physical_installation(self):
+        with tempfile.TemporaryDirectory(prefix="schoolflow-apk-check-") as temporary:
+            with self.assertRaisesRegex(VERIFIER.VerificationError, "arm64-v8a"):
+                VERIFIER.verify_zip(self.fixture_apk(Path(temporary), abi="x86_64"))
 
     def test_debuggable_and_each_forbidden_permission_fail(self):
         with self.assertRaisesRegex(VERIFIER.VerificationError, "debuggable"):

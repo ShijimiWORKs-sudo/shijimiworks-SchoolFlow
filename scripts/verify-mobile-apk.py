@@ -107,6 +107,7 @@ def verify_zip(apk: Path) -> dict:
                 located[digest].append(entry.filename)
         require(abi_set, "Release React Native APK has no native ABI libraries")
         require(abi_set <= {"armeabi-v7a", "arm64-v8a", "x86", "x86_64"}, "APK contains an unexpected ABI")
+        require("arm64-v8a" in abi_set, "Release APK must support arm64-v8a physical Android devices")
         missing = [name for name, digest in expected.items() if not located[digest]]
         require(not missing, "Offline canonical fixtures missing from APK: " + ", ".join(missing))
     return {

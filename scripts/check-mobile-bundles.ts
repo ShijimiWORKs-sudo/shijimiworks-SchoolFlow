@@ -3,6 +3,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
 
 // Read-only verification of Expo export artifacts, not an installed-device test.
 // Usage: node --import tsx scripts/check-mobile-bundles.ts [export-parent-directory]
@@ -77,6 +78,12 @@ const rendererFile=path.join(path.dirname(reactNativeFile),'Libraries/Renderer/i
 const rendererText=await fs.readFile(rendererFile,'utf8');
 const rendererVersion=rendererText.match(/reconcilerVersion:\s*["']([^"']+)["']/)?.[1];
 ensure(rendererVersion===react.version,`Native renderer ${rendererVersion} differs from React ${react.version}`);
+const compilerPackage=requireMobile.resolve('hermes-compiler/package.json');
+const compilerPlatform=({win32:'win64-bin/hermesc.exe',linux:'linux64-bin/hermesc',darwin:'osx-bin/hermesc'} as Record<string,string>)[process.platform];
+ensure(compilerPlatform,'Unsupported host for Hermes compiler version inspection');
+const compilerOutput=execFileSync(path.join(path.dirname(compilerPackage),'hermesc',compilerPlatform),['-version'],{encoding:'utf8',windowsHide:true,timeout:10000});
+const expectedBytecodeVersion=Number(compilerOutput.match(/HBC bytecode version:\s*(\d+)/)?.[1]);
+ensure(Number.isSafeInteger(expectedBytecodeVersion)&&expectedBytecodeVersion>0,'Cannot inspect installed Hermes bytecode version');
 const catalogue=await json(path.join(mobile,'assets/samples/catalogue.json'));
 const requiredSamples=new Map<string,string>();
 for(const sample of catalogue.samples){
@@ -127,7 +134,7 @@ async function checkPlatform(platform:'android'|'ios'){
     ensure(data.length>12,`Empty bundle: ${bundle}`);
     const hermes=data.subarray(0,8).toString('hex')==='c61fbc03c103191f';
     ensure(hermes===bundle.endsWith('.hbc'),`Hermes bytecode header/extension mismatch: ${bundle}`);
-    if(hermes)bytecodeVersions.add(data.readUInt32LE(8));
+    if(hermes){const version=data.readUInt32LE(8);ensure(version===expectedBytecodeVersion,`Hermes bytecode ${version} differs from installed compiler ${expectedBytecodeVersion}`);bytecodeVersions.add(version);}
     const mapFile=await exportedFile(directory,path.relative(directory,`${bundle}.map`));
     const map=await json(mapFile);
     if(hermes)ensure(map.x_hermes_function_offsets&&typeof map.x_hermes_function_offsets==='object'&&Object.values(map.x_hermes_function_offsets).some(Array.isArray),'Hermes export requires its composed bytecode source map');
