@@ -18,6 +18,8 @@
 6. `services/worker/decoder.Dockerfile` の安全parser imageをビルドする。network none/read-only/512MB/1CPUの境界を実際に試験する。localの子process heap/time制限をOS隔離の検証と取り違えない。
 7. 1分周期でoutbox/lease/削除/保持期限の回収を実行する。通常の解析は受付commit後すぐ配送し、Schedulerだけへ依存させない。Cloud Tasks配送障害でもoutboxを消さない。
 
+Schedulerの `/tasks/maintenance` は回収処理の完了後に200を返し、DB等の上位障害時は503を返す。HTTP応答後にCPUが止まるホストでも、回収処理を応答後の非同期作業へ逃がさない。localの即時 `/dispatch` だけは202を返す。
+
 現在のlive decoderはDocker daemonを呼び出す構成なので、そのままCloud Runのコンテナー内では実行できない。制限付きparserを動かせる専用ホスト、または認証された隔離parserサービスへの置換と結合試験を用意してからliveを有効にする。
 
 ## 原価と停止
@@ -29,6 +31,8 @@ service_budgetsのspentとreserved、cost_reservationsのreserved/unknownを合�
 複数ページの途中で予算停止した場合も、次のOCR/AI送信直前にvalidate_external_sendが拒否する。停止前に既に取得した正常応答は、同意/session/所属/世代/leaseが引き続き有効なら保存できる。原価精算は結果保存とは独立し、遅延した応答でも実費を記録する。
 
 費用不明の予約はunknownのまま保持する。provider usageまたは請求と照合した後、限定Worker関数 `sf_private.settle_cost(job_id, attempt_no, actual_micros, metadata)` で精算する。actual_microsは整数microJPY。metadataは安全な数量/通貨のみ。照合根拠はアクセス制限された運用記録に残し、一般ログへ金額や資料本文を書かない。
+
+live adapterの自動精算はprovider usageと設定単価・為替換算率による見積であり、最終請求額との照合は別の運用作業となる。
 
 80%到達時は月次一回のbudget_warning outboxを作り、Workerが実金額を含まない構造警告を出す。実運用のログ監視通知先、停止後の担当者/再開基準を設定し、警告配送と停止を接続試験する。ローカル警告の生成だけを運用担当者への到達確認としない。
 
@@ -54,4 +58,4 @@ Workerはminimal journalを書き、Storageの記録済みkeyと対象文書pref
 4. 旧media token、旧session、別家庭ID、遅延Worker応答、削除前の出力の再取得を試験し、拒否を確認する。
 5. 未完了削除・journal不一致がないことを運用者が確認してから公開を再開する。RPO24時間/RTO48時間は復元演習で測り、未測定を達成扱いにしない。
 
-現時点では実クラウドbackupからの自動journal再適用と復元公開ゲートの統合試験は未実施。実資料投入/本番公開前の必須作業として残す。
+現在のコードが出力するのは削除の最小journalである。クラウドbackupへjournalを自動再適用する処理、失効・同意撤回の独立journal、復元公開ゲートの自動化は未実装。採用クラウド環境と独立保存先を確定してから実装・復元演習を行うP0の残課題であり、実資料投入/本番公開前の必須作業として残す。

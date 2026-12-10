@@ -40,7 +40,7 @@ Windows PowerShell、日本語パス、Node24.21.0/npm11.19.0/Python3.12.0、nat
 | production起動 | PASS（next start、HTTP 200、/v1/status=operational） |
 | npm.cmd test | 30/30 PASS（日付/ICS5＋取込/Worker25） |
 | npm.cmd run test:db | 20/20 PASS（親testを含む。毎回使い捨てDBへ初期適用） |
-| npm.cmd run test:api | 7/7 PASS（親testを含む。HTTP security 6＋隔離DBで家庭/アカウント削除1） |
+| npm.cmd run test:api | 8/8 PASS（親testを含む。HTTP security 6＋隔離DBで家庭/アカウント削除1＋Scheduler障害応答1） |
 | npm.cmd run test:e2e | 3/3 PASS（実Web/DB/Worker、最終24.2秒） |
 | npm依存監査 | インストール時0 vulnerabilities。将来の脆弱性を保証しない |
 
@@ -53,6 +53,7 @@ Windows PowerShell、日本語パス、Node24.21.0/npm11.19.0/Python3.12.0、nat
 - 確定連打、再送、二重配送、並列枠予約、古いjob取消/再試行の世代拘束、lease回収、取消/同意撤回/削除後の遅延応答破棄。
 - 原本削除後の確定項目と最小根拠保持、古い原本URL404。保持期限回収・削除済みprefixの再掃引。
 - 使い捨てDBで家庭削除→アカウント削除を実BFF/Workerへ通し、原本・孤児ファイル・Auth利用者/sessionの物理消去、旧cookie拒否、別利用者の保持を確認。
+- 別WorkerプロセスでDB障害時のScheduler要求が503になり、未認証要求が401、local即時配送が202になることを確認。回収完了前の成功応答を防ぐ。
 - ICS終日/複数日/UTC/JST、日本語/絵文字75octet折返し、改行注入防止。保存成功を断定しない表示。
 - 320/390/430/1280px、キーボード操作、暗号化オフライン一覧、通信断で編集保持/送信停止、再接続時再取得。
 - 保持期限31日前非表示/30日前案内、確定内容と最小根拠のテキスト出力。
@@ -67,7 +68,7 @@ Windows PowerShell、日本語パス、Node24.21.0/npm11.19.0/Python3.12.0、nat
 | OCR/AI | SHA-256許可fixture、実adapterの設定不足拒否/異常系 | Vision/OpenAI認証、モデル/地域/保持条件、同意、実精度・実費 |
 | Tasks/Scheduler | local即時outbox配送＋1分回収 | Cloud Tasks/Run/Scheduler OIDC/IAM・障害結合 |
 | 安全parser | 別processで時間/heap制限 | live Docker隔離の実行。Cloud Run内Docker不可のため隔離ホスト/サービス準備 |
-| 削除/backup | local即時遮断・物理削除・最小journal | 独立journalの耐久保存、実クラウドbackup復元・35日消去・公開ゲート演習 |
+| 削除/backup | local即時遮断・物理削除・削除の最小journal | 独立耐久保存先は未設定。journal自動再適用・失効/撤回の独立journal・復元公開ゲート自動化は未実装。実backup復元・35日消去も未検証 |
 | 端末・品質 | Windows Chromium可変幅 | iPhone/Android実機、実測精度/性能/負荷、20家庭需要・価格仮説 |
 
 実接続確認済みの外部アプリサービスはありません。GitHubへのコード反映と、アプリの外部サービス結合は別です。テストに実学校資料・児童の個人情報は使用していません。

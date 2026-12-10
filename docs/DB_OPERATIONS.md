@@ -2,7 +2,7 @@
 
 ## 適用と権限
 
-`supabase/migrations/0001_reference_schema.sql` は設計の37表・複合FK・トリガー・RLSを初期migration化したもの。`0002_p0_commands.sql` がP0の限定業務処理、`0003_p0_editing.sql` がP0編集・カレンダー・状態参照、`0004_p0_authority_metrics.sql` が家庭削除・確認課題・同意計測・原価警告・中断uploadの追加境界、`0005_p0_send_fence.sql` が外部送信直前の予算停止検査と削除状態応答を実装する。P1/P2の表は構造を保持するが、業務書込関数と画面は提供しない。未改変の原本は `packages/contracts/design/contracts/schema.sql` に残す。
+`supabase/migrations/0001_reference_schema.sql` は設計の37表・複合FK・トリガー・RLSを初期migration化したもの。`0002_p0_commands.sql` がP0の限定業務処理、`0003_p0_editing.sql` がP0編集・カレンダー・状態参照、`0004_p0_authority_metrics.sql` が家庭削除・確認課題・同意計測・原価警告・中断uploadの追加境界、`0005_p0_send_fence.sql` が外部送信直前の予算停止検査と削除状態応答、`0006_p0_job_command_fence.sql` が取消・再試行のjob ID/版/現在世代拘束を実装する。P1/P2の表は構造を保持するが、業務書込関数と画面は提供しない。未改変の原本は `packages/contracts/design/contracts/schema.sql` に残す。
 
 管理接続でmigrationを適用する。通常APIは `sf_api`、Workerは `sf_worker` の権限だけを持つ専用LOGINを使う。`sf_ops` はSECURITY DEFINER関数を所有するNOLOGINロールで、実行用LOGINへ所属を与えない。`sf` / `sf_private` はSupabase Data APIの公開schemaへ追加しない。ブラウザーにはDB接続文字列も管理キーも渡さない。
 
@@ -42,4 +42,4 @@ Schedulerからmaintenanceを継続実行する。未完了取込24時間、未�
 
 SchoolFlowルートで `npm.cmd run test:db` を実行する。SF_ADMIN_DATABASE_URLのサーバーに一意な `sf_test_...` DBを作り、全migrationを初期適用する。通常DBの内容を削除しない。sf_api_login / sf_worker_login / sf_auth_loginという実LOGINで接続し、終了時は作成した使い捨てDBだけを削除する。
 
-Windows native PostgreSQL17で19件PASS（親テスト含む）。範囲は、認証と参加許可、owner整合、実ロールのDML禁止、RLS家庭隔離、複合FK、不変フィールド、確定冪等、uploadと抽出の並列制限、期間枠競合、日次試行数、3試行上限、0候補、初回手動再解析無料と追加承認、同意撤回、遅延応答、lease回収、費用unknown、予算停止、原本削除、24時間/7日/30日/24暦月の保持期限回収、完了墓標の再走査、再認証、ログアウト後の旧session拒否。Auth shimによる検証はSupabase実サービスのJWT/OTP/管理削除試験を代替しない。
+Windows native PostgreSQL17で20件PASS（親テスト含む）。範囲は、認証と参加許可、owner整合、実ロールのDML禁止、RLS家庭隔離、複合FK、不変フィールド、確定冪等、uploadと抽出の並列制限、期間枠競合、日次試行数、3試行上限、0候補、初回手動再解析無料と追加承認、同意撤回、遅延応答、lease回収、費用unknown、予算停止、原本削除、24時間/7日/30日/24暦月の保持期限回収、完了墓標の再走査、再認証、ログアウト後の旧session拒否、古いjob取消/再試行の拒否。Auth shimによる検証はSupabase実サービスのJWT/OTP/管理削除試験を代替しない。

@@ -26,12 +26,13 @@ const run = async (id: string) => {
 };
 const queue = mode === 'local' ? new LocalTaskQueue(run) : new CloudTasksQueue();
 const oidc = new OAuth2Client();
-let pumping: Promise<void>|undefined;
+let pumping: Promise<boolean>|undefined;
 const pump = () => {
   pumping ??= (async () => {
     await runMaintenance(repository, storage, process.env.SF_DELETION_JOURNAL_PATH ?? '.local/deletion-journal/journal.jsonl');
     await dispatchOutbox(repository, queue);
-  })().catch(() => { process.stderr.write(`${JSON.stringify({ operation: 'maintenance', error_code: 'WORKER_MAINTENANCE_FAILED' })}\n`); }).finally(() => { pumping = undefined; });
+    return true;
+  })().catch(() => { process.stderr.write(`${JSON.stringify({ operation: 'maintenance', error_code: 'WORKER_MAINTENANCE_FAILED' })}\n`); return false; }).finally(() => { pumping = undefined; });
   return pumping;
 };
 async function authenticated(request: IncomingMessage) {
@@ -50,7 +51,15 @@ const server = createServer(async (request, response) => {
   response.setHeader('Content-Type','application/json'); response.setHeader('Cache-Control','no-store');
   if (request.url === '/health' && request.method === 'GET') { response.end(JSON.stringify({ service: 'schoolflow-worker', mode })); return; }
   if (request.method !== 'POST' || !await authenticated(request)) { response.statusCode = 401; response.end('{"error":"UNAUTHORIZED"}'); return; }
-  if (request.url === '/dispatch' || request.url === '/tasks/maintenance') { void pump(); response.statusCode = 202; response.end('{"accepted":true}'); return; }
+  if (request.url === '/dispatch' || request.url === '/tasks/maintenance') {
+    if (mode === 'local' && request.url === '/dispatch') { void pump(); response.statusCode = 202; response.end('{"accepted":true}'); return; }
+    // Keep the scheduler request alive until work completes. Request-scoped hosts
+    // may suspend CPU as soon as the HTTP response ends; failures must be retried.
+    const completed = await pump();
+    response.statusCode = completed ? 200 : 503;
+    response.end(completed ? '{"completed":true}' : '{"error":"MAINTENANCE_FAILED"}');
+    return;
+  }
   if (request.url !== '/tasks/extract') { response.statusCode = 404; response.end('{"error":"NOT_FOUND"}'); return; }
   try {
     let body = ''; for await (const chunk of request) { body += chunk.toString(); if (body.length > 1024) throw new Error('INVALID_TASK'); }
