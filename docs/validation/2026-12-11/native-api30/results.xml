@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="142.402" timestamp="2026-12-10T16:09:43">
+    <testcase id="SchoolFlow offline native preview persistence" name="SchoolFlow offline native preview persistence" classname="SchoolFlow offline native preview persistence" file=".maestro/offline-preview.yaml" time="142.35" timestamp="2026-12-10T16:09:43" status="SUCCESS">
+      <properties>
+        <property name="tags" value="android, offline, synthetic-demo"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

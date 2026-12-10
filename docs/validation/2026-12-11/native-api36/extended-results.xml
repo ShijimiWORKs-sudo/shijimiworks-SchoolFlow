@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="53.925" timestamp="2026-12-10T16:15:46">
+    <testcase id="Bundled formats and manual offline persistence" name="Bundled formats and manual offline persistence" classname="Bundled formats and manual offline persistence" file=".maestro/extended-preview.yaml" time="53.898" timestamp="2026-12-10T16:15:46" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

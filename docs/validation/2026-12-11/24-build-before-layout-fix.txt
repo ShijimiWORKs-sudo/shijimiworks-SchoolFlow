@@ -1,0 +1,1391 @@
+﻿2026-12-10T15:24:20.6455522Z Current runner version: '2.338.2'
+2026-12-10T15:24:20.6482415Z ##[group]Runner Image Provisioner
+2026-12-10T15:24:20.6483345Z Hosted Compute Agent
+2026-12-10T15:24:20.6484147Z Version: 20261111.635
+2026-12-10T15:24:20.6484873Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T15:24:20.6485694Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T15:24:20.6486591Z Worker ID: {93166708-1ac8-4359-a81c-f1ae21d88af7}
+2026-12-10T15:24:20.6487384Z Region: westcentralus
+2026-12-10T15:24:20.6488087Z Cloud: Azure
+2026-12-10T15:24:20.6488753Z ##[endgroup]
+2026-12-10T15:24:20.6490318Z ##[group]Operating System
+2026-12-10T15:24:20.6491040Z Ubuntu
+2026-12-10T15:24:20.6492039Z 24.04.5
+2026-12-10T15:24:20.6492977Z LTS
+2026-12-10T15:24:20.6493994Z ##[endgroup]
+2026-12-10T15:24:20.6494877Z ##[group]Runner Image
+2026-12-10T15:24:20.6495682Z Image: ubuntu-24.04
+2026-12-10T15:24:20.6496319Z Version: 20261129.29.1
+2026-12-10T15:24:20.6497838Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T15:24:20.6499504Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T15:24:20.6500536Z ##[endgroup]
+2026-12-10T15:24:20.6502031Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T15:24:20.6504561Z Contents: read
+2026-12-10T15:24:20.6505285Z Metadata: read
+2026-12-10T15:24:20.6506005Z ##[endgroup]
+2026-12-10T15:24:20.6508400Z Secret source: Actions
+2026-12-10T15:24:20.6509639Z Cache mode: write
+2026-12-10T15:24:20.6510584Z Prepare workflow directory
+2026-12-10T15:24:20.7042594Z Prepare all required actions
+2026-12-10T15:24:20.7104171Z Getting action download info
+2026-12-10T15:24:21.2526337Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T15:24:21.3665037Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T15:24:21.4598105Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-10T15:24:22.2096315Z Download action repository 'android-actions/setup-android@v4' (SHA:be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd)
+2026-12-10T15:24:22.5762505Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-10T15:24:23.7865821Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T15:24:24.0124487Z Complete job name: android-build
+2026-12-10T15:24:24.1023386Z ##[group]Run actions/checkout@v4
+2026-12-10T15:24:24.1024008Z with:
+2026-12-10T15:24:24.1024371Z   repository: ShijimiWORKs-sudo/shijimiworks-SchoolFlow
+2026-12-10T15:24:24.1027641Z   token: ***
+2026-12-10T15:24:24.1027936Z   ssh-strict: true
+2026-12-10T15:24:24.1028215Z   ssh-user: git
+2026-12-10T15:24:24.1028510Z   persist-credentials: true
+2026-12-10T15:24:24.1028815Z   clean: true
+2026-12-10T15:24:24.1029098Z   sparse-checkout-cone-mode: true
+2026-12-10T15:24:24.1029444Z   fetch-depth: 1
+2026-12-10T15:24:24.1029743Z   fetch-tags: false
+2026-12-10T15:24:24.1030040Z   show-progress: true
+2026-12-10T15:24:24.1030320Z   lfs: false
+2026-12-10T15:24:24.1030593Z   submodules: false
+2026-12-10T15:24:24.1030880Z   set-safe-directory: true
+2026-12-10T15:24:24.1031199Z   allow-unsafe-pr-checkout: false
+2026-12-10T15:24:24.1031884Z env:
+2026-12-10T15:24:24.1032148Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:24:24.1032439Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:24:24.1032717Z   CI: 1
+2026-12-10T15:24:24.1033031Z ##[endgroup]
+2026-12-10T15:24:24.3143706Z Syncing repository: ShijimiWORKs-sudo/shijimiworks-SchoolFlow
+2026-12-10T15:24:24.3146129Z ##[group]Getting Git version info
+2026-12-10T15:24:24.3146762Z Working directory is '/home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow'
+2026-12-10T15:24:24.3147812Z [command]/usr/bin/git version
+2026-12-10T15:24:24.3211190Z git version 2.56.1
+2026-12-10T15:24:24.3266462Z ##[endgroup]
+2026-12-10T15:24:24.3282155Z Temporarily overriding HOME='/home/runner/work/_temp/cec4ac9f-a20d-48c0-886c-5301b28f6f97' before making global git config changes
+2026-12-10T15:24:24.3284138Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T15:24:24.3287899Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow
+2026-12-10T15:24:24.3341801Z Deleting the contents of '/home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow'
+2026-12-10T15:24:24.3348209Z ##[group]Initializing the repository
+2026-12-10T15:24:24.3353436Z [command]/usr/bin/git init /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow
+2026-12-10T15:24:24.3440293Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T15:24:24.3442145Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T15:24:24.3444215Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T15:24:24.3449960Z hint: call:
+2026-12-10T15:24:24.3450880Z hint:
+2026-12-10T15:24:24.3451784Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T15:24:24.3452434Z hint:
+2026-12-10T15:24:24.3452994Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T15:24:24.3453900Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T15:24:24.3454602Z hint:
+2026-12-10T15:24:24.3455019Z hint: 	git branch -m <name>
+2026-12-10T15:24:24.3455468Z hint:
+2026-12-10T15:24:24.3456123Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T15:24:24.3457318Z Initialized empty Git repository in /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/.git/
+2026-12-10T15:24:24.3462931Z [command]/usr/bin/git remote add origin https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow
+2026-12-10T15:24:24.3526176Z ##[endgroup]
+2026-12-10T15:24:24.3527106Z ##[group]Disabling automatic garbage collection
+2026-12-10T15:24:24.3530498Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T15:24:24.3573116Z ##[endgroup]
+2026-12-10T15:24:24.3574049Z ##[group]Setting up auth
+2026-12-10T15:24:24.3581713Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T15:24:24.3624981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T15:24:24.4028179Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T15:24:24.4076148Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T15:24:24.4369267Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T15:24:24.4419116Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T15:24:24.4682221Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T15:24:24.4734203Z ##[endgroup]
+2026-12-10T15:24:24.4734746Z ##[group]Fetching the repository
+2026-12-10T15:24:24.4745915Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ebdba593d1fe9c46e010e9ad4ced0063c137bcb3:refs/remotes/origin/work/schoolflow-mobile-preview
+2026-12-10T15:24:25.0955275Z From https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow
+2026-12-10T15:24:25.0956467Z  * [new ref]         ebdba593d1fe9c46e010e9ad4ced0063c137bcb3 -> origin/work/schoolflow-mobile-preview
+2026-12-10T15:24:25.0969583Z ##[endgroup]
+2026-12-10T15:24:25.0970105Z ##[group]Determining the checkout info
+2026-12-10T15:24:25.0970643Z ##[endgroup]
+2026-12-10T15:24:25.0972918Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T15:24:25.1039926Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T15:24:25.1083413Z ##[group]Checking out the ref
+2026-12-10T15:24:25.1088178Z [command]/usr/bin/git checkout --progress --force -B work/schoolflow-mobile-preview refs/remotes/origin/work/schoolflow-mobile-preview
+2026-12-10T15:24:25.1372688Z Switched to a new branch 'work/schoolflow-mobile-preview'
+2026-12-10T15:24:25.1377248Z branch 'work/schoolflow-mobile-preview' set up to track 'origin/work/schoolflow-mobile-preview'.
+2026-12-10T15:24:25.1384309Z ##[endgroup]
+2026-12-10T15:24:25.1438880Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T15:24:25.1476790Z ebdba593d1fe9c46e010e9ad4ced0063c137bcb3
+2026-12-10T15:24:25.1759811Z ##[group]Run actions/setup-node@v4
+2026-12-10T15:24:25.1760175Z with:
+2026-12-10T15:24:25.1760442Z   node-version: 24.21.0
+2026-12-10T15:24:25.1760734Z   cache: npm
+2026-12-10T15:24:25.1761009Z   always-auth: false
+2026-12-10T15:24:25.1761300Z   check-latest: false
+2026-12-10T15:24:25.1764589Z   token: ***
+2026-12-10T15:24:25.1764867Z env:
+2026-12-10T15:24:25.1765118Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:24:25.1765410Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:24:25.1765677Z   CI: 1
+2026-12-10T15:24:25.1765921Z ##[endgroup]
+2026-12-10T15:24:25.3342246Z Attempting to download 24.21.0...
+2026-12-10T15:24:25.3507918Z (node:2416) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T15:24:25.3509239Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T15:24:26.3320188Z Acquiring 24.21.0 - x64 from https://github.com/actions/node-versions/releases/download/24.21.0-34304089047/node-24.21.0-linux-x64.tar.gz
+2026-12-10T15:24:27.0504468Z Extracting ...
+2026-12-10T15:24:27.0645848Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/fceffb21-8bae-4c90-b637-56fd45f5ba39 -f /home/runner/work/_temp/f72ec0a3-3e93-4eba-834c-75e01f537ef4
+2026-12-10T15:24:28.4273503Z Adding to the cache ...
+2026-12-10T15:24:29.9834891Z ##[group]Environment details
+2026-12-10T15:24:30.2385914Z node: v24.21.0
+2026-12-10T15:24:30.2386262Z npm: 11.19.0
+2026-12-10T15:24:30.2386496Z yarn: 1.22.22
+2026-12-10T15:24:30.2387072Z ##[endgroup]
+2026-12-10T15:24:30.2407626Z [command]/opt/hostedtoolcache/node/24.21.0/x64/bin/npm config get cache
+2026-12-10T15:24:30.3405585Z /home/runner/.npm
+2026-12-10T15:24:30.5992941Z npm cache is not found
+2026-12-10T15:24:30.6265645Z ##[group]Run actions/setup-java@v4
+2026-12-10T15:24:30.6265958Z with:
+2026-12-10T15:24:30.6266209Z   distribution: temurin
+2026-12-10T15:24:30.6266475Z   java-version: 17
+2026-12-10T15:24:30.6266704Z   java-package: jdk
+2026-12-10T15:24:30.6266949Z   check-latest: false
+2026-12-10T15:24:30.6267185Z   server-id: github
+2026-12-10T15:24:30.6267425Z   server-username: GITHUB_ACTOR
+2026-12-10T15:24:30.6267699Z   server-password: GITHUB_TOKEN
+2026-12-10T15:24:30.6267970Z   overwrite-settings: true
+2026-12-10T15:24:30.6268217Z   job-status: success
+2026-12-10T15:24:30.6271239Z   token: ***
+2026-12-10T15:24:30.6271640Z env:
+2026-12-10T15:24:30.6271896Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:24:30.6272147Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:24:30.6272367Z   CI: 1
+2026-12-10T15:24:30.6272569Z ##[endgroup]
+2026-12-10T15:24:30.8009658Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-10T15:24:30.8017334Z ##[group]Installed distributions
+2026-12-10T15:24:30.8243673Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-10T15:24:30.8244129Z Setting Java 17.0.21+2 as the default
+2026-12-10T15:24:30.8249671Z (node:2464) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T15:24:30.8250506Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T15:24:30.8254454Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-10T15:24:30.8327141Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-10T15:24:30.8327568Z
+2026-12-10T15:24:30.8328226Z Java configuration:
+2026-12-10T15:24:30.8328731Z   Distribution: temurin
+2026-12-10T15:24:30.8329151Z   Version: 17.0.21+2
+2026-12-10T15:24:30.8329837Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:24:30.8330330Z
+2026-12-10T15:24:30.8330837Z ##[endgroup]
+2026-12-10T15:24:30.8335467Z Creating settings.xml with server-id: github
+2026-12-10T15:24:30.8379580Z Writing to /home/runner/.m2/settings.xml
+2026-12-10T15:24:30.8556761Z ##[group]Run android-actions/setup-android@v4
+2026-12-10T15:24:30.8557311Z with:
+2026-12-10T15:24:30.8557655Z   packages: platform-tools
+2026-12-10T15:24:30.8558122Z   log-accepted-android-sdk-licenses: false
+2026-12-10T15:24:30.8558649Z   cmdline-tools-version: 15859902
+2026-12-10T15:24:30.8559121Z   accept-android-sdk-licenses: true
+2026-12-10T15:24:30.8559554Z env:
+2026-12-10T15:24:30.8559880Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:24:30.8560290Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:24:30.8560630Z   CI: 1
+2026-12-10T15:24:30.8561137Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:24:30.8562203Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:24:30.8562848Z ##[endgroup]
+2026-12-10T15:24:30.9457002Z Found preinstalled sdkmanager in /usr/local/lib/android/sdk/cmdline-tools/latest with following source.properties:
+2026-12-10T15:24:30.9458093Z Pkg.Revision=12.0
+2026-12-10T15:24:30.9458579Z Pkg.Path=cmdline-tools;12.0
+2026-12-10T15:24:30.9458945Z Pkg.Desc=Android SDK Command-line Tools
+2026-12-10T15:24:30.9459171Z
+2026-12-10T15:24:30.9459349Z Wrong version in preinstalled sdkmanager
+2026-12-10T15:24:30.9460111Z Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip
+2026-12-10T15:24:31.8827026Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/97d29a02-1cb0-41b4-82c7-8049bdae395c
+2026-12-10T15:24:32.8258960Z Accepting Android SDK licenses
+2026-12-10T15:24:37.0262058Z [command]/usr/local/lib/android/sdk/cmdline-tools/22.0/bin/sdkmanager platform-tools
+2026-12-10T15:24:37.1394548Z WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Use Android CLI instead.
+2026-12-10T15:24:37.1396320Z The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+2026-12-10T15:24:37.1412421Z To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+2026-12-10T15:24:37.1413497Z
+2026-12-10T15:24:37.9032393Z Loading package information...
+2026-12-10T15:24:37.9976636Z Loading local repository...
+2026-12-10T15:24:37.9978317Z [                                       ] 3% Loading local repository...
+2026-12-10T15:24:38.0068233Z [                                       ] 3% Fetch remote repository...
+2026-12-10T15:24:38.3143888Z [=                                      ] 3% Fetch remote repository...
+2026-12-10T15:24:38.4698727Z [=                                      ] 4% Fetch remote repository...
+2026-12-10T15:24:38.5168596Z [=                                      ] 5% Fetch remote repository...
+2026-12-10T15:24:38.5593384Z [==                                     ] 5% Fetch remote repository...
+2026-12-10T15:24:38.6494569Z [==                                     ] 6% Fetch remote repository...
+2026-12-10T15:24:38.7122308Z [==                                     ] 7% Fetch remote repository...
+2026-12-10T15:24:38.7152701Z [==                                     ] 7% Computing updates...
+2026-12-10T15:24:38.7257095Z [===                                    ] 8% Computing updates...
+2026-12-10T15:24:38.7325342Z [===                                    ] 10% Computing updates...
+2026-12-10T15:24:38.7326432Z [=======================================] 100% Computing updates...
+2026-12-10T15:24:38.7327768Z
+2026-12-10T15:24:38.7979756Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-10T15:24:38.7980086Z with:
+2026-12-10T15:24:38.7980313Z   cache-read-only: false
+2026-12-10T15:24:38.7980562Z   cache-disabled: false
+2026-12-10T15:24:38.7980816Z   cache-write-only: false
+2026-12-10T15:24:38.7981078Z   cache-overwrite-existing: false
+2026-12-10T15:24:38.7981357Z   cache-cleanup: on-success
+2026-12-10T15:24:38.7981870Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-10T15:24:38.7982224Z   add-job-summary: always
+2026-12-10T15:24:38.7982498Z   add-job-summary-as-pr-comment: never
+2026-12-10T15:24:38.7982805Z   dependency-graph: disabled
+2026-12-10T15:24:38.7983126Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-10T15:24:38.7983517Z   dependency-graph-continue-on-failure: true
+2026-12-10T15:24:38.7983839Z   build-scan-publish: false
+2026-12-10T15:24:38.7984114Z   validate-wrappers: true
+2026-12-10T15:24:38.7984377Z   allow-snapshot-wrappers: false
+2026-12-10T15:24:38.7984735Z   gradle-home-cache-strict-match: false
+2026-12-10T15:24:38.7985039Z   workflow-job-context: null
+2026-12-10T15:24:38.7988150Z   github-token: ***
+2026-12-10T15:24:38.7988377Z env:
+2026-12-10T15:24:38.7988590Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:24:38.7988836Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:24:38.7989052Z   CI: 1
+2026-12-10T15:24:38.7989367Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:24:38.7989889Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:24:38.7990304Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-10T15:24:38.7990618Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-10T15:24:38.7990929Z ##[endgroup]
+2026-12-10T15:24:39.1558851Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-10T15:24:39.1560767Z Preparing cache for cleanup.
+2026-12-10T15:24:39.1564608Z ##[group]Restore Gradle state from cache
+2026-12-10T15:24:39.3436572Z Cache hit for restore-key: gradle-home-v1|Linux-X64|android[4aff278bfbd3f195d289b3371abc9daa]-4a3a58d5e1ba74e8a2cad4322fd2571618368b87
+2026-12-10T15:24:39.7643890Z Received 11481 of 11481 (100.0%), 0.1 MBs/sec
+2026-12-10T15:24:39.7645522Z Cache Size: ~0 MB (11481 B)
+2026-12-10T15:24:39.7680918Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a3505b25-2414-46e4-8876-ce64af29e372/cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --use-compress-program unzstd
+2026-12-10T15:24:39.7768604Z Cache restored successfully
+2026-12-10T15:24:39.7806356Z Restored cache entry with key gradle-home-v1|Linux-X64|android-build[4aff278bfbd3f195d289b3371abc9daa]-ebdba593d1fe9c46e010e9ad4ced0063c137bcb3 to /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 623ms
+2026-12-10T15:24:39.9945998Z Cache hit for: gradle-groovy-dsl-v1-c49b967b2c5b2fa33cf9d189ff99ff91
+2026-12-10T15:24:40.0009636Z Cache hit for: gradle-generated-gradle-jars-v1-8e79c31f3eb4e570a88142dd102a0a2f
+2026-12-10T15:24:40.0086147Z Cache hit for: gradle-kotlin-dsl-v1-36261dfae7d422ceeb200392350a627b
+2026-12-10T15:24:40.0108014Z Cache hit for: gradle-instrumented-jars-v1-d59ea4e1e45fbb5b6b4f5d52f31515e0
+2026-12-10T15:24:40.0532597Z Cache hit for: gradle-wrapper-zips-v1-9db0835d029c62b1a3d29bf9e5532cf5
+2026-12-10T15:24:40.4112843Z Received 6131 of 6131 (100.0%), 0.0 MBs/sec
+2026-12-10T15:24:40.4113384Z Cache Size: ~0 MB (6131 B)
+2026-12-10T15:24:40.4161106Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8e1fa02a-6f6a-4f10-813c-be1b71e25d5e/cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --use-compress-program unzstd
+2026-12-10T15:24:40.4234709Z Cache restored successfully
+2026-12-10T15:24:40.4237828Z Restored cache entry with key gradle-kotlin-dsl-v1-36261dfae7d422ceeb200392350a627b to /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 642ms
+2026-12-10T15:24:40.4737309Z Received 113969 of 113969 (100.0%), 0.4 MBs/sec
+2026-12-10T15:24:40.4738861Z Cache Size: ~0 MB (113969 B)
+2026-12-10T15:24:40.4769220Z [command]/usr/bin/tar -xf /home/runner/work/_temp/76508c22-5f5a-4f96-bf60-6eb72a541ce3/cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --use-compress-program unzstd
+2026-12-10T15:24:40.5001169Z Cache restored successfully
+2026-12-10T15:24:40.5003143Z Restored cache entry with key gradle-groovy-dsl-v1-c49b967b2c5b2fa33cf9d189ff99ff91 to /home/runner/.gradle/caches/*/groovy-dsl/*/ in 718ms
+2026-12-10T15:24:40.5197027Z Received 72141 of 72141 (100.0%), 0.2 MBs/sec
+2026-12-10T15:24:40.5197718Z Cache Size: ~0 MB (72141 B)
+2026-12-10T15:24:40.5221850Z [command]/usr/bin/tar -xf /home/runner/work/_temp/bd4c39df-7400-4893-b775-c77b2638d5b9/cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --use-compress-program unzstd
+2026-12-10T15:24:40.5366300Z Cache restored successfully
+2026-12-10T15:24:40.5368895Z Restored cache entry with key gradle-instrumented-jars-v1-d59ea4e1e45fbb5b6b4f5d52f31515e0 to /home/runner/.gradle/caches/jars-*/*/ in 755ms
+2026-12-10T15:24:41.0833621Z Received 41895870 of 41895870 (100.0%), 45.3 MBs/sec
+2026-12-10T15:24:41.0835258Z Cache Size: ~40 MB (41895870 B)
+2026-12-10T15:24:41.1119750Z [command]/usr/bin/tar -xf /home/runner/work/_temp/050404f7-7c8b-4dec-8e05-029d70c86633/cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --use-compress-program unzstd
+2026-12-10T15:24:41.2489170Z Received 67108864 of 137189462 (48.9%), 63.9 MBs/sec
+2026-12-10T15:24:41.4933131Z Cache restored successfully
+2026-12-10T15:24:41.4956803Z Restored cache entry with key gradle-generated-gradle-jars-v1-8e79c31f3eb4e570a88142dd102a0a2f to /home/runner/.gradle/caches/9.4.1/generated-gradle-jars/gradle-api-9.4.1.jar in 1714ms
+2026-12-10T15:24:41.7719163Z Received 137189462 of 137189462 (100.0%), 85.8 MBs/sec
+2026-12-10T15:24:41.7721247Z Cache Size: ~131 MB (137189462 B)
+2026-12-10T15:24:41.7870767Z [command]/usr/bin/tar -xf /home/runner/work/_temp/83600665-23ac-4b2f-a6a5-405b7195879a/cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --use-compress-program unzstd
+2026-12-10T15:24:42.0406802Z Cache restored successfully
+2026-12-10T15:24:42.0473056Z Restored cache entry with key gradle-wrapper-zips-v1-9db0835d029c62b1a3d29bf9e5532cf5 to /home/runner/.gradle/wrapper/dists/gradle-9.4.1-bin/arn2x92ynaizyzdaamcbpbhtj in 2266ms
+2026-12-10T15:24:42.0545286Z ##[endgroup]
+2026-12-10T15:24:42.0617910Z ##[group]All Gradle Wrapper jars are valid
+2026-12-10T15:24:42.0618906Z
+2026-12-10T15:24:42.0619327Z ##[endgroup]
+2026-12-10T15:24:42.0838801Z ##[group]Run npm ci
+2026-12-10T15:24:42.0839166Z npm ci
+2026-12-10T15:24:42.0889759Z shell: /usr/bin/bash -e {0}
+2026-12-10T15:24:42.0890080Z env:
+2026-12-10T15:24:42.0890331Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:24:42.0890623Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:24:42.0890886Z   CI: 1
+2026-12-10T15:24:42.0891250Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:24:42.0892068Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:24:42.0892526Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-10T15:24:42.0892887Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-10T15:24:42.0893268Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-10T15:24:42.0893645Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-10T15:24:42.0893990Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-10T15:24:42.0894346Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-10T15:24:42.0894879Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-10T15:24:42.0895410Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-10T15:24:42.0895779Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-10T15:24:42.0896092Z ##[endgroup]
+2026-12-10T15:24:47.2400659Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+2026-12-10T15:25:02.1307189Z
+2026-12-10T15:25:02.1308370Z added 702 packages, and audited 709 packages in 20s
+2026-12-10T15:25:02.1308867Z
+2026-12-10T15:25:02.1309105Z 85 packages are looking for funding
+2026-12-10T15:25:02.1309896Z   run `npm fund` for details
+2026-12-10T15:25:02.1391803Z
+2026-12-10T15:25:02.1392465Z 3 moderate severity vulnerabilities
+2026-12-10T15:25:02.1392750Z
+2026-12-10T15:25:02.1393087Z To address all issues (including breaking changes), run:
+2026-12-10T15:25:02.1393547Z   npm audit fix --force
+2026-12-10T15:25:02.1393734Z
+2026-12-10T15:25:02.1393921Z Run `npm audit` for details.
+2026-12-10T15:25:02.1404561Z npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+2026-12-10T15:25:02.1406392Z npm warn install-scripts   @embedded-postgres/linux-x64@17.12.0-beta.19 (postinstall: node scripts/hydrate-symlinks.js)
+2026-12-10T15:25:02.1407894Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-12-10T15:25:02.1408673Z npm warn install-scripts
+2026-12-10T15:25:02.1409976Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-10T15:25:02.2380700Z ##[group]Run npm run mobile:typecheck
+2026-12-10T15:25:02.2381320Z npm run mobile:typecheck
+2026-12-10T15:25:02.2381993Z npm run mobile:lint
+2026-12-10T15:25:02.2382448Z npm run mobile:test
+2026-12-10T15:25:02.2383076Z python3 -m unittest discover -s tests/mobile -p 'test_*.py'
+2026-12-10T15:25:02.2383740Z npm run mobile:boundary
+2026-12-10T15:25:02.2384223Z npm run mobile:sdk-check
+2026-12-10T15:25:02.2446189Z shell: /usr/bin/bash -e {0}
+2026-12-10T15:25:02.2446498Z env:
+2026-12-10T15:25:02.2446762Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:25:02.2447036Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:25:02.2447291Z   CI: 1
+2026-12-10T15:25:02.2447768Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:25:02.2448635Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:25:02.2449365Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-10T15:25:02.2449958Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-10T15:25:02.2450535Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-10T15:25:02.2451091Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-10T15:25:02.2451785Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-10T15:25:02.2452316Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-10T15:25:02.2453102Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-10T15:25:02.2453946Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-10T15:25:02.2454516Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-10T15:25:02.2454986Z ##[endgroup]
+2026-12-10T15:25:02.3612786Z
+2026-12-10T15:25:02.3613657Z > schoolflow@0.1.0 mobile:typecheck
+2026-12-10T15:25:02.3614590Z > npm -w @schoolflow/mobile run typecheck
+2026-12-10T15:25:02.3614992Z
+2026-12-10T15:25:02.4837310Z
+2026-12-10T15:25:02.4838615Z > @schoolflow/mobile@0.1.0 typecheck
+2026-12-10T15:25:02.4839321Z > tsc --noEmit -p tsconfig.json
+2026-12-10T15:25:02.4839564Z
+2026-12-10T15:25:04.2130605Z
+2026-12-10T15:25:04.2131780Z > schoolflow@0.1.0 mobile:lint
+2026-12-10T15:25:04.2132583Z > npm -w @schoolflow/mobile run lint
+2026-12-10T15:25:04.2132968Z
+2026-12-10T15:25:04.3324433Z
+2026-12-10T15:25:04.3325270Z > @schoolflow/mobile@0.1.0 lint
+2026-12-10T15:25:04.3327548Z > eslint App.tsx index.ts src app.config.ts
+2026-12-10T15:25:04.3327961Z
+2026-12-10T15:25:05.5907645Z
+2026-12-10T15:25:05.5908584Z > schoolflow@0.1.0 mobile:test
+2026-12-10T15:25:05.5909406Z > tsx --test tests/mobile/*.test.ts
+2026-12-10T15:25:05.5909779Z
+2026-12-10T15:25:06.9224075Z ✔ boundary follows our pure shared imports while leaving framework networking internals outside the graph (40.158759ms)
+2026-12-10T15:25:06.9990424Z ✔ boundary rejects network aliases, real-input APIs, live mode, runtime environment and dynamic loading (77.58116ms)
+2026-12-10T15:25:07.0128257Z ✔ shared module imports cannot cross into Node, server configuration or API implementations (13.982512ms)
+2026-12-10T15:25:07.0131331Z ✔ preview configuration must disable updates, networking and input permissions and use standalone profiles (0.991918ms)
+2026-12-10T15:25:07.0356565Z ✔ upload rules exclude credentials, runtime data and build output without removing needed source (21.796146ms)
+2026-12-10T15:25:07.0521816Z ✔ upload review detects missing exclusions and secret content without returning the secret value (17.423886ms)
+2026-12-10T15:25:07.0824257Z ✔ bundled fixture evidence, private draft correction, selected-only confirmation and durable reload (9.222648ms)
+2026-12-10T15:25:07.0826317Z ✔ double operations are serialized and exact receipts replay without duplicate items (4.037645ms)
+2026-12-10T15:25:07.0828252Z ✔ confirmation validates all candidates atomically and hard date issues require a correction (18.809816ms)
+2026-12-10T15:25:07.0829967Z ✔ write failure does not claim success and retry preserves the same operation (3.578987ms)
+2026-12-10T15:25:07.0832639Z ✔ original deletion retains only confirmed evidence; item deletion and reset cannot resurrect data (3.225123ms)
+2026-12-10T15:25:07.0834535Z ✔ corrupt, unavailable and future storage stay untouched until explicit initialization (0.606999ms)
+2026-12-10T15:25:07.0836215Z ✔ version 1 migrates once with stable calendar UID; failed migration retains original bytes (1.602101ms)
+2026-12-10T15:25:07.0837749Z ✔ ICS uses confirmed items, stable UID and UTF-8 folding without Node Buffer (4.713615ms)
+2026-12-10T15:25:07.0839284Z ✔ demo operations require no network and import only native-safe domain modules (36.214483ms)
+2026-12-10T15:25:07.0840929Z ✔ corrupt candidate and receipt fields are preserved and rejected before rendering (4.633527ms)
+2026-12-10T15:25:07.0842947Z ✔ receipt quota blocks creation but permits deletion without dropping replay fences (9.046307ms)
+2026-12-10T15:25:07.0844637Z ✔ confirmation retains the corrected candidate while preserving original evidence (0.968824ms)
+2026-12-10T15:25:07.0846442Z ✔ mobile originals are the unchanged, allowlisted PNG/JPEG/three-page PDF fixtures (17.383005ms)
+2026-12-10T15:25:07.0849560Z ﹣ each bundled PDF page is reproducible from its actual source page, in order (0.293845ms) # Reference PNGs were generated with the Windows safe decoder/font renderer; cross-platform fixture hash, page and evidence checks remain active.
+2026-12-10T15:25:07.0852170Z ✔ fixture candidates retain the source dates, amount, exact excerpts and page references (0.941824ms)
+2026-12-10T15:25:07.0853853Z ✔ mobile sample imports contain only bundled literal asset paths and type-only model imports (28.450463ms)
+2026-12-10T15:25:07.0855335Z ✔ application artwork has native icon sizes and an opaque iOS icon (3.034401ms)
+2026-12-10T15:25:07.0857250Z ✔ mobile Japanese date-time entry exports the intended Tokyo instant through the real demo adapter (6.124994ms)
+2026-12-10T15:25:07.0858983Z ✔ mobile entry does not normalize impossible calendar dates into another day (1.22939ms)
+2026-12-10T15:25:07.0860574Z ✔ material preparation day is distinct from the required day and drives its due date (21.499146ms)
+2026-12-10T15:25:07.0862520Z ✔ specific Japanese validation instructions are preserved for the form (0.305953ms)
+2026-12-10T15:25:07.0863376Z ℹ tests 27
+2026-12-10T15:25:07.0863807Z ℹ suites 0
+2026-12-10T15:25:07.0864249Z ℹ pass 26
+2026-12-10T15:25:07.0864664Z ℹ fail 0
+2026-12-10T15:25:07.0865131Z ℹ cancelled 0
+2026-12-10T15:25:07.0865585Z ℹ skipped 1
+2026-12-10T15:25:07.0866013Z ℹ todo 0
+2026-12-10T15:25:07.0866561Z ℹ duration_ms 1376.431667
+2026-12-10T15:25:07.1826542Z ......
+2026-12-10T15:25:07.1827200Z ----------------------------------------------------------------------
+2026-12-10T15:25:07.1827726Z Ran 6 tests in 0.013s
+2026-12-10T15:25:07.1827940Z
+2026-12-10T15:25:07.1828069Z OK
+2026-12-10T15:25:07.2814458Z
+2026-12-10T15:25:07.2815285Z > schoolflow@0.1.0 mobile:boundary
+2026-12-10T15:25:07.2815835Z > tsx scripts/check-mobile-boundary.ts
+2026-12-10T15:25:07.2816428Z
+2026-12-10T15:25:08.2045714Z {
+2026-12-10T15:25:08.2046814Z   "status": "PASS",
+2026-12-10T15:25:08.2047330Z   "issues": [],
+2026-12-10T15:25:08.2047765Z   "sourceFiles": 15,
+2026-12-10T15:25:08.2048233Z   "bundledAssets": 7,
+2026-12-10T15:25:08.2048695Z   "externalModules": [
+2026-12-10T15:25:08.2049087Z     "expo",
+2026-12-10T15:25:08.2049478Z     "expo-asset",
+2026-12-10T15:25:08.2049895Z     "expo-crypto",
+2026-12-10T15:25:08.2050326Z     "expo-file-system",
+2026-12-10T15:25:08.2050839Z     "expo-file-system/legacy",
+2026-12-10T15:25:08.2051330Z     "expo-sharing",
+2026-12-10T15:25:08.2051977Z     "expo-sqlite/kv-store",
+2026-12-10T15:25:08.2052405Z     "react",
+2026-12-10T15:25:08.2052801Z     "react-native",
+2026-12-10T15:25:08.2053313Z     "react-native-safe-area-context"
+2026-12-10T15:25:08.2053785Z   ],
+2026-12-10T15:25:08.2054185Z   "uploadFiles": 50,
+2026-12-10T15:25:08.2055382Z   "meaning": "Static application graph/configuration/source-archive checks only; not a native-build or real-device result."
+2026-12-10T15:25:08.2056313Z }
+2026-12-10T15:25:08.4438295Z
+2026-12-10T15:25:08.4439933Z > schoolflow@0.1.0 mobile:sdk-check
+2026-12-10T15:25:08.4441948Z > npm exec --workspace @schoolflow/mobile -- expo install --check
+2026-12-10T15:25:08.4453557Z
+2026-12-10T15:25:09.3518879Z Dependencies are up to date
+2026-12-10T15:25:09.3929616Z ##[group]Run npx expo prebuild --platform android --no-install
+2026-12-10T15:25:09.3930428Z npx expo prebuild --platform android --no-install
+2026-12-10T15:25:09.3991979Z shell: /usr/bin/bash -e {0}
+2026-12-10T15:25:09.3992435Z env:
+2026-12-10T15:25:09.3992807Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:25:09.3993215Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:25:09.3993600Z   CI: 1
+2026-12-10T15:25:09.3994150Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:25:09.3995028Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:25:09.3995730Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-10T15:25:09.3996306Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-10T15:25:09.3996877Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-10T15:25:09.3997426Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-10T15:25:09.3997774Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-10T15:25:09.3998176Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-10T15:25:09.3998672Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-10T15:25:09.3999416Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-10T15:25:09.4000002Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-10T15:25:09.4000517Z   SCHOOLFLOW_SIGNING: github
+2026-12-10T15:25:09.4000963Z ##[endgroup]
+2026-12-10T15:25:10.2334400Z - Creating native directory (./android)
+2026-12-10T15:25:10.2929302Z ✔ Created native directory
+2026-12-10T15:25:10.2931402Z - Updating package.json
+2026-12-10T15:25:10.3073827Z ✔ Updated package.json | no changes
+2026-12-10T15:25:10.3074675Z - Running prebuild
+2026-12-10T15:25:11.6186418Z » android: userInterfaceStyle: Install expo-system-ui in your project to enable this feature.
+2026-12-10T15:25:11.6187507Z - Running prebuild
+2026-12-10T15:25:11.6232674Z ✔ Finished prebuild
+2026-12-10T15:25:11.6915103Z ##[group]Run test -n "$KEYSTORE_BASE64"
+2026-12-10T15:25:11.6915747Z test -n "$KEYSTORE_BASE64"
+2026-12-10T15:25:11.6916927Z export SF_ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/***.p12"
+2026-12-10T15:25:11.6917837Z printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$SF_ANDROID_KEYSTORE_PATH"
+2026-12-10T15:25:11.6918671Z chmod 600 "$SF_ANDROID_KEYSTORE_PATH"
+2026-12-10T15:25:11.6919334Z trap 'rm -f "$SF_ANDROID_KEYSTORE_PATH"' EXIT
+2026-12-10T15:25:11.6920563Z ./gradlew :app:assembleRelease --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4g -Pandroid.enablePngCrunchInReleaseBuilds=false
+2026-12-10T15:25:11.6988772Z shell: /usr/bin/bash -e {0}
+2026-12-10T15:25:11.6989240Z env:
+2026-12-10T15:25:11.6989911Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:25:11.6990352Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:25:11.6990758Z   CI: 1
+2026-12-10T15:25:11.6991325Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:25:11.6992495Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:25:11.6993238Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-10T15:25:11.6993797Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-10T15:25:11.6994389Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-10T15:25:11.6994948Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-10T15:25:11.6995515Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-10T15:25:11.6996070Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-10T15:25:11.6996882Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-10T15:25:11.6997769Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-10T15:25:11.6998351Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-10T15:25:11.7035604Z   KEYSTORE_BASE64: ***
+2026-12-10T15:25:11.7036130Z   SF_ANDROID_KEYSTORE_PASSWORD: ***
+2026-12-10T15:25:11.7036563Z   SF_ANDROID_KEY_ALIAS: ***
+2026-12-10T15:25:11.7036866Z ##[endgroup]
+2026-12-10T15:25:12.5756493Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-10T15:25:13.8747414Z Daemon will be stopped at the end of the build
+2026-12-10T15:26:02.1783153Z > Task :expo-gradle-plugin:expo-autolinking-plugin-shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:26:02.1813401Z > Task :gradle-plugin:settings-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:26:02.1820848Z > Task :gradle-plugin:shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:26:02.3754511Z > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:26:02.3756594Z > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:pluginDescriptors
+2026-12-10T15:26:02.3758199Z > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:processResources
+2026-12-10T15:26:02.3759507Z > Task :gradle-plugin:settings-plugin:pluginDescriptors
+2026-12-10T15:26:02.3760673Z > Task :gradle-plugin:settings-plugin:processResources
+2026-12-10T15:26:08.8746956Z > Task :expo-gradle-plugin:expo-autolinking-plugin-shared:processResources NO-SOURCE
+2026-12-10T15:26:08.8762872Z > Task :gradle-plugin:shared:processResources NO-SOURCE
+2026-12-10T15:26:17.7753151Z > Task :gradle-plugin:shared:compileKotlin
+2026-12-10T15:26:17.7756444Z > Task :gradle-plugin:shared:compileJava NO-SOURCE
+2026-12-10T15:26:17.7782550Z > Task :gradle-plugin:shared:classes UP-TO-DATE
+2026-12-10T15:26:17.8793202Z > Task :gradle-plugin:shared:jar
+2026-12-10T15:26:20.5754336Z > Task :expo-gradle-plugin:expo-autolinking-plugin-shared:compileKotlin
+2026-12-10T15:26:20.5773062Z > Task :expo-gradle-plugin:expo-autolinking-plugin-shared:compileJava NO-SOURCE
+2026-12-10T15:26:20.5792968Z > Task :expo-gradle-plugin:expo-autolinking-plugin-shared:classes UP-TO-DATE
+2026-12-10T15:26:20.6747019Z > Task :expo-gradle-plugin:expo-autolinking-plugin-shared:jar
+2026-12-10T15:26:31.1745495Z > Task :gradle-plugin:settings-plugin:compileKotlin
+2026-12-10T15:26:31.1746785Z > Task :gradle-plugin:settings-plugin:compileJava NO-SOURCE
+2026-12-10T15:26:31.1747912Z > Task :gradle-plugin:settings-plugin:classes
+2026-12-10T15:26:31.1748876Z > Task :gradle-plugin:settings-plugin:jar
+2026-12-10T15:26:35.7746108Z > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:compileKotlin
+2026-12-10T15:26:35.7769960Z > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:compileJava NO-SOURCE
+2026-12-10T15:26:35.7771167Z > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:classes
+2026-12-10T15:26:35.7772340Z > Task :expo-gradle-plugin:expo-autolinking-settings-plugin:jar
+2026-12-10T15:26:51.4748749Z > Task :expo-gradle-plugin:expo-autolinking-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:26:51.4773203Z > Task :expo-gradle-plugin:expo-max-sdk-override-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:26:51.5756596Z > Task :gradle-plugin:react-native-gradle-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:26:53.3777935Z > Task :expo-module-gradle-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:26:53.3822636Z > Task :expo-module-gradle-plugin:pluginDescriptors
+2026-12-10T15:26:53.3852363Z > Task :expo-module-gradle-plugin:processResources
+2026-12-10T15:26:55.5773410Z > Task :expo-gradle-plugin:expo-max-sdk-override-plugin:compileKotlin
+2026-12-10T15:26:55.5796885Z > Task :expo-gradle-plugin:expo-max-sdk-override-plugin:compileJava NO-SOURCE
+2026-12-10T15:26:55.5822556Z > Task :expo-gradle-plugin:expo-max-sdk-override-plugin:pluginDescriptors
+2026-12-10T15:26:55.5846155Z > Task :expo-gradle-plugin:expo-max-sdk-override-plugin:processResources
+2026-12-10T15:26:55.5872401Z > Task :expo-gradle-plugin:expo-max-sdk-override-plugin:classes
+2026-12-10T15:26:55.5932040Z > Task :expo-gradle-plugin:expo-max-sdk-override-plugin:jar
+2026-12-10T15:26:56.5773462Z > Task :gradle-plugin:react-native-gradle-plugin:pluginDescriptors
+2026-12-10T15:26:56.5792644Z > Task :gradle-plugin:react-native-gradle-plugin:processResources
+2026-12-10T15:26:56.5802768Z > Task :expo-gradle-plugin:expo-autolinking-plugin:pluginDescriptors
+2026-12-10T15:26:56.5862654Z > Task :expo-gradle-plugin:expo-autolinking-plugin:processResources
+2026-12-10T15:27:00.6763778Z > Task :expo-gradle-plugin:expo-autolinking-plugin:compileKotlin
+2026-12-10T15:27:00.7753544Z > Task :expo-gradle-plugin:expo-autolinking-plugin:compileJava NO-SOURCE
+2026-12-10T15:27:00.7782456Z > Task :expo-gradle-plugin:expo-autolinking-plugin:classes
+2026-12-10T15:27:00.7842533Z > Task :expo-gradle-plugin:expo-autolinking-plugin:jar
+2026-12-10T15:27:05.4745253Z > Task :gradle-plugin:react-native-gradle-plugin:compileKotlin
+2026-12-10T15:27:05.5749067Z > Task :gradle-plugin:react-native-gradle-plugin:compileJava NO-SOURCE
+2026-12-10T15:27:05.5758707Z > Task :gradle-plugin:react-native-gradle-plugin:classes
+2026-12-10T15:27:05.5760107Z > Task :gradle-plugin:react-native-gradle-plugin:jar
+2026-12-10T15:27:07.6746042Z > Task :expo-module-gradle-plugin:compileKotlin
+2026-12-10T15:27:07.6753150Z > Task :expo-module-gradle-plugin:compileJava NO-SOURCE
+2026-12-10T15:27:07.6754222Z > Task :expo-module-gradle-plugin:classes
+2026-12-10T15:27:07.6755313Z > Task :expo-module-gradle-plugin:jar
+2026-12-10T15:27:18.3772220Z
+2026-12-10T15:27:18.3788002Z > Configure project :
+2026-12-10T15:27:18.3834155Z [ExpoRootProject] The Kotlin Gradle plugin used by this build is 2.2.10, but the version catalog declares 2.2.0. Using the plugin version.
+2026-12-10T15:27:18.3844264Z [ExpoRootProject] Using the following versions:
+2026-12-10T15:27:18.3882426Z   - buildTools:  37.0.0
+2026-12-10T15:27:18.3912343Z   - minSdk:      24
+2026-12-10T15:27:18.3942300Z   - compileSdk:  37
+2026-12-10T15:27:18.3952511Z   - targetSdk:   36
+2026-12-10T15:27:18.3973504Z   - ndk:         27.1.12297006
+2026-12-10T15:27:18.3978608Z   - kotlin:      2.2.10
+2026-12-10T15:27:18.3979523Z   - ksp:         2.2.10-2.0.2
+2026-12-10T15:27:41.8772293Z
+2026-12-10T15:27:41.8862748Z > Configure project :app
+2026-12-10T15:27:41.8865943Z WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+2026-12-10T15:27:41.8892320Z The current default is 'true'.
+2026-12-10T15:27:41.8922641Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-10T15:27:41.8952734Z WARNING: The option setting 'android.newDsl=false' is deprecated.
+2026-12-10T15:27:41.8982474Z The current default is 'true'.
+2026-12-10T15:27:41.9012629Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-10T15:27:41.9028569Z  ℹ️  Applying gradle plugin 'expo-max-sdk-override-plugin'
+2026-12-10T15:27:41.9056384Z   [expo-max-sdk-override-plugin] This plugin will find all permissions declared with `android:maxSdkVersion`. If there exists a declaration with the `android:maxSdkVersion` annotation and another one without, the plugin will remove the annotation from the final merged manifest. In order to see a log with the changes run a clean build of the app.
+2026-12-10T15:27:41.9066867Z WARNING: API 'applicationVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+2026-12-10T15:27:41.9068224Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-10T15:27:41.9069486Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding
+2026-12-10T15:27:41.9070355Z     android.newDsl=false
+2026-12-10T15:27:41.9071023Z to this project's gradle.properties file.
+2026-12-10T15:27:41.9073450Z For more information, see http://developer.android.com/build/r/new-dsl.
+2026-12-10T15:27:41.9074029Z
+2026-12-10T15:27:41.9075320Z To determine what is calling applicationVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+2026-12-10T15:27:41.9077129Z WARNING: API 'testVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+2026-12-10T15:27:41.9078361Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-10T15:27:41.9079630Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding
+2026-12-10T15:27:41.9080499Z     android.newDsl=false
+2026-12-10T15:27:41.9081158Z to this project's gradle.properties file.
+2026-12-10T15:27:41.9082364Z For more information, see http://developer.android.com/build/r/new-dsl.
+2026-12-10T15:27:41.9082943Z
+2026-12-10T15:27:41.9084167Z To determine what is calling testVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+2026-12-10T15:27:41.9085948Z WARNING: API 'unitTestVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+2026-12-10T15:27:41.9087162Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-10T15:27:41.9088404Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding
+2026-12-10T15:27:41.9089195Z     android.newDsl=false
+2026-12-10T15:27:41.9089814Z to this project's gradle.properties file.
+2026-12-10T15:27:41.9090784Z For more information, see http://developer.android.com/build/r/new-dsl.
+2026-12-10T15:27:41.9091317Z
+2026-12-10T15:27:41.9093023Z To determine what is calling unitTestVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+2026-12-10T15:27:41.9094862Z Checking the license for package NDK (Side by side) 27.1.12297006 in /usr/local/lib/android/sdk/licenses
+2026-12-10T15:27:41.9096026Z License for package NDK (Side by side) 27.1.12297006 accepted.
+2026-12-10T15:27:41.9097021Z Preparing "Install NDK (Side by side) 27.1.12297006 v.27.1.12297006".
+2026-12-10T15:27:41.9098011Z "Install NDK (Side by side) 27.1.12297006 v.27.1.12297006" ready.
+2026-12-10T15:27:41.9099159Z Installing NDK (Side by side) 27.1.12297006 in /usr/local/lib/android/sdk/ndk/27.1.12297006
+2026-12-10T15:27:41.9101893Z "Install NDK (Side by side) 27.1.12297006 v.27.1.12297006" complete.
+2026-12-10T15:27:41.9103024Z "Install NDK (Side by side) 27.1.12297006 v.27.1.12297006" finished.
+2026-12-10T15:27:43.8765609Z
+2026-12-10T15:27:43.8766860Z > Configure project :expo
+2026-12-10T15:27:43.8768412Z WARNING: API 'libraryVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+2026-12-10T15:27:43.8769878Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-10T15:27:43.8771338Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding
+2026-12-10T15:27:43.8772650Z     android.newDsl=false
+2026-12-10T15:27:43.8773517Z to this project's gradle.properties file.
+2026-12-10T15:27:43.8774751Z For more information, see http://developer.android.com/build/r/new-dsl.
+2026-12-10T15:27:43.8776126Z
+2026-12-10T15:27:43.8777559Z To determine what is calling libraryVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+2026-12-10T15:27:43.8778716Z
+2026-12-10T15:27:43.8779137Z Using expo modules
+2026-12-10T15:27:43.8780211Z   - expo-dom-webview (58.0.2)
+2026-12-10T15:27:43.8781131Z   - expo-log-box (58.0.16)
+2026-12-10T15:27:43.8782204Z   - expo-constants (58.0.16)
+2026-12-10T15:27:46.1745086Z
+2026-12-10T15:27:46.1771246Z > Configure project :expo-modules-core
+2026-12-10T15:27:46.1773918Z [expo-modules-core] Ignoring prebuilt libs: built for RN 0.88.1, installed RN 0.88.2 - building from source
+2026-12-10T15:27:46.1786455Z
+2026-12-10T15:27:46.1787180Z > Configure project :expo
+2026-12-10T15:27:46.1809443Z   - expo-modules-core (58.2.1)
+2026-12-10T15:27:46.1835816Z   - [📦] expo-asset (58.0.21)
+2026-12-10T15:27:46.1852648Z   - [📦] expo-crypto (58.0.9)
+2026-12-10T15:27:46.1855138Z   - [📦] expo-file-system (58.0.17)
+2026-12-10T15:27:46.1856827Z   - [📦] expo-font (58.0.12)
+2026-12-10T15:27:46.1859283Z   - [📦] expo-keep-awake (58.0.4)
+2026-12-10T15:27:46.1861419Z   - [📦] expo-sharing (58.0.24)
+2026-12-10T15:27:46.1863301Z   - [📦] expo-sqlite (58.0.18)
+2026-12-10T15:27:46.1864609Z   - [📦] expo-status-bar (58.0.6)
+2026-12-10T15:27:46.1865704Z
+2026-12-10T15:28:05.4771706Z
+2026-12-10T15:28:05.4803449Z > Task :app:generateAutolinkingNewArchitectureFiles
+2026-12-10T15:28:05.4832516Z > Task :app:generateAutolinkingPackageList
+2026-12-10T15:28:05.4833731Z > Task :app:generateCodegenSchemaFromJavaScript SKIPPED
+2026-12-10T15:28:05.4864635Z > Task :app:generateCodegenArtifactsFromSchema SKIPPED
+2026-12-10T15:28:05.4892424Z > Task :app:generateReactNativeEntryPoint
+2026-12-10T15:28:05.4915475Z > Task :expo-constants:preBuild UP-TO-DATE
+2026-12-10T15:28:05.4942800Z > Task :expo-dom-webview:preBuild UP-TO-DATE
+2026-12-10T15:28:05.4953122Z > Task :expo-log-box:preBuild UP-TO-DATE
+2026-12-10T15:28:05.4987457Z > Task :expo-modules-core:preBuild UP-TO-DATE
+2026-12-10T15:28:05.5747606Z > Task :expo:generateInlineModules
+2026-12-10T15:28:05.5760846Z > Task :expo:generatePackagesList
+2026-12-10T15:28:05.5762012Z > Task :expo:preBuild
+2026-12-10T15:28:05.5762764Z > Task :expo:preReleaseBuild
+2026-12-10T15:28:05.5763565Z > Task :expo:mergeReleaseJniLibFolders
+2026-12-10T15:28:05.5764510Z > Task :expo:mergeReleaseNativeLibs NO-SOURCE
+2026-12-10T15:28:05.5765506Z > Task :expo:copyReleaseJniLibsProjectOnly
+2026-12-10T15:28:05.6746205Z > Task :react-native-safe-area-context:generateCodegenSchemaFromJavaScript
+2026-12-10T15:28:05.8763361Z > Task :react-native-safe-area-context:generateCodegenArtifactsFromSchema
+2026-12-10T15:28:05.8789584Z > Task :react-native-safe-area-context:preBuild
+2026-12-10T15:28:05.8812174Z > Task :app:preBuild
+2026-12-10T15:28:05.8813031Z > Task :app:preReleaseBuild
+2026-12-10T15:28:06.1765094Z > Task :expo-constants:createReleaseExpoConfig
+2026-12-10T15:28:06.1792681Z > Task :expo-constants:preReleaseBuild
+2026-12-10T15:28:06.1803263Z > Task :expo-constants:mergeReleaseJniLibFolders
+2026-12-10T15:28:06.1804895Z > Task :expo-constants:mergeReleaseNativeLibs NO-SOURCE
+2026-12-10T15:28:06.1832568Z > Task :expo-constants:copyReleaseJniLibsProjectOnly
+2026-12-10T15:28:06.1862483Z > Task :expo-dom-webview:preReleaseBuild UP-TO-DATE
+2026-12-10T15:28:06.1892392Z > Task :expo-dom-webview:mergeReleaseJniLibFolders
+2026-12-10T15:28:06.1914172Z > Task :expo-dom-webview:mergeReleaseNativeLibs NO-SOURCE
+2026-12-10T15:28:06.1922481Z > Task :expo-dom-webview:copyReleaseJniLibsProjectOnly
+2026-12-10T15:28:06.1952398Z > Task :expo-log-box:preReleaseBuild UP-TO-DATE
+2026-12-10T15:28:06.1982281Z > Task :expo-log-box:mergeReleaseJniLibFolders
+2026-12-10T15:28:06.1983354Z > Task :expo-log-box:mergeReleaseNativeLibs NO-SOURCE
+2026-12-10T15:28:06.2012452Z > Task :expo-log-box:copyReleaseJniLibsProjectOnly
+2026-12-10T15:28:06.2043051Z > Task :expo-modules-core:preReleaseBuild UP-TO-DATE
+2026-12-10T15:28:06.2745979Z > Task :expo-modules-core:unpackExpoModulesV2Cpp
+2026-12-10T15:28:07.8744304Z
+2026-12-10T15:28:07.8745457Z > Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+2026-12-10T15:28:07.8746931Z Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+2026-12-10T15:28:07.8747952Z License for package CMake 3.22.1 accepted.
+2026-12-10T15:28:07.8748853Z Preparing "Install CMake 3.22.1 v.3.22.1".
+2026-12-10T15:28:07.8749698Z "Install CMake 3.22.1 v.3.22.1" ready.
+2026-12-10T15:28:07.8750680Z Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+2026-12-10T15:28:07.8751812Z "Install CMake 3.22.1 v.3.22.1" complete.
+2026-12-10T15:28:07.8752623Z "Install CMake 3.22.1 v.3.22.1" finished.
+2026-12-10T15:28:19.3802082Z
+2026-12-10T15:28:19.3863076Z > Task :expo-modules-core:configureCMakeRelWithDebInfo[arm64-v8a]
+2026-12-10T15:28:34.5802549Z
+2026-12-10T15:28:34.5903440Z > Task :expo-modules-core:buildCMakeRelWithDebInfo[arm64-v8a]
+2026-12-10T15:28:34.6024336Z C/C++: ninja: Entering directory `/home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/.cxx/RelWithDebInfo/n4f6n585/arm64-v8a'
+2026-12-10T15:28:34.6083847Z C/C++: In file included from /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/common/cpp/EventEmitter.cpp:5:
+2026-12-10T15:28:34.6174453Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/cxxreact/ErrorUtils.h:10:2: warning: Deprecated: use <jserrorhandler/ErrorUtils.h> instead. [-W#warnings]
+2026-12-10T15:28:34.6263028Z C/C++:    10 | #warning Deprecated: use <jserrorhandler/ErrorUtils.h> instead.
+2026-12-10T15:28:34.6352677Z C/C++:       |  ^
+2026-12-10T15:28:34.6442849Z C/C++: 1 warning generated.
+2026-12-10T15:28:57.8744019Z
+2026-12-10T15:28:57.8773177Z > Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+2026-12-10T15:28:59.8744892Z > Task :app:configureCMakeRelWithDebInfo[armeabi-v7a]
+2026-12-10T15:29:01.7752084Z
+2026-12-10T15:29:01.7843217Z > Task :expo-modules-core:buildCMakeRelWithDebInfo[arm64-v8a]
+2026-12-10T15:29:01.7936416Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/cpp/installers/MainRuntimeInstaller.cpp:66:43: warning: 'RuntimeSchedulerCallInvoker' is deprecated: Use ReactInstance::createJSCallInvoker(), which shares the instance's buffered runtime executor so async calls are ordered against callable module calls [-Wdeprecated-declarations]
+2026-12-10T15:29:01.7993215Z C/C++:    66 |     callInvoker = std::make_shared<react::RuntimeSchedulerCallInvoker>(runtimeScheduler);
+2026-12-10T15:29:01.8112791Z C/C++:       |                                           ^
+2026-12-10T15:29:01.8144649Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/react/renderer/runtimescheduler/RuntimeSchedulerCallInvoker.h:22:9: note: 'RuntimeSchedulerCallInvoker' has been explicitly marked deprecated here
+2026-12-10T15:29:01.8262745Z C/C++:    22 | class [[deprecated(
+2026-12-10T15:29:01.8383448Z C/C++:       |         ^
+2026-12-10T15:29:01.8442553Z C/C++: 1 warning generated.
+2026-12-10T15:29:08.0767062Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/cpp/fabric/ExpoComponentDescriptorFactory.cpp:18:5: warning: 'RawPropsParser' is deprecated [-Wdeprecated-declarations]
+2026-12-10T15:29:08.0813557Z C/C++:    18 |     react::RawPropsParser(/*useRawPropsJsiValue=*/true)
+2026-12-10T15:29:08.0863399Z C/C++:       |     ^
+2026-12-10T15:29:08.0914332Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/react/renderer/core/RawPropsParser.h:31:5: note: 'RawPropsParser' has been explicitly marked deprecated here
+2026-12-10T15:29:08.0983087Z C/C++:    31 |   [[deprecated]] explicit RawPropsParser(bool /* ignored */) : RawPropsParser() {}
+2026-12-10T15:29:08.1012535Z C/C++:       |     ^
+2026-12-10T15:29:08.1052463Z C/C++: 1 warning generated.
+2026-12-10T15:29:29.4744602Z
+2026-12-10T15:29:29.4803205Z > Task :app:buildCMakeRelWithDebInfo[armeabi-v7a]
+2026-12-10T15:29:31.8793216Z > Task :app:configureCMakeRelWithDebInfo[x86]
+2026-12-10T15:29:48.4755450Z > Task :app:buildCMakeRelWithDebInfo[x86]
+2026-12-10T15:29:49.1756079Z > Task :app:configureCMakeRelWithDebInfo[x86_64]
+2026-12-10T15:29:50.8763469Z > Task :expo-modules-core:configureCMakeRelWithDebInfo[armeabi-v7a]
+2026-12-10T15:30:09.0782113Z
+2026-12-10T15:30:09.0822983Z > Task :expo-modules-core:buildCMakeRelWithDebInfo[armeabi-v7a]
+2026-12-10T15:30:09.0913838Z C/C++: ninja: Entering directory `/home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/.cxx/RelWithDebInfo/n4f6n585/armeabi-v7a'
+2026-12-10T15:30:09.0944169Z C/C++: In file included from /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/common/cpp/EventEmitter.cpp:5:
+2026-12-10T15:30:09.1003979Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/cxxreact/ErrorUtils.h:10:2: warning: Deprecated: use <jserrorhandler/ErrorUtils.h> instead. [-W#warnings]
+2026-12-10T15:30:09.1062729Z C/C++:    10 | #warning Deprecated: use <jserrorhandler/ErrorUtils.h> instead.
+2026-12-10T15:30:09.1117279Z C/C++:       |  ^
+2026-12-10T15:30:09.1182278Z C/C++: 1 warning generated.
+2026-12-10T15:30:17.0754728Z
+2026-12-10T15:30:17.0813213Z > Task :app:buildCMakeRelWithDebInfo[x86_64]
+2026-12-10T15:30:17.1773005Z > Task :app:mergeReleaseJniLibFolders
+2026-12-10T15:30:17.1802505Z > Task :react-native-safe-area-context:preReleaseBuild
+2026-12-10T15:30:17.1892820Z > Task :react-native-safe-area-context:mergeReleaseJniLibFolders
+2026-12-10T15:30:17.1913264Z > Task :react-native-safe-area-context:mergeReleaseNativeLibs NO-SOURCE
+2026-12-10T15:30:17.1992680Z > Task :react-native-safe-area-context:copyReleaseJniLibsProjectOnly
+2026-12-10T15:30:17.2022822Z > Task :react-native-safe-area-context:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:30:17.2075573Z > Task :react-native-safe-area-context:generateReleaseBuildConfig
+2026-12-10T15:30:17.2102869Z > Task :react-native-safe-area-context:generateReleaseResources
+2026-12-10T15:30:17.2753515Z > Task :react-native-safe-area-context:packageReleaseResources
+2026-12-10T15:30:17.2772671Z > Task :react-native-safe-area-context:processReleaseNavigationResources
+2026-12-10T15:30:19.6773404Z > Task :react-native-safe-area-context:parseReleaseLocalResources
+2026-12-10T15:30:19.8773256Z > Task :react-native-safe-area-context:generateReleaseRFile
+2026-12-10T15:30:28.8757753Z
+2026-12-10T15:30:28.8812972Z > Task :expo-modules-core:buildCMakeRelWithDebInfo[armeabi-v7a]
+2026-12-10T15:30:28.8846358Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/cpp/installers/MainRuntimeInstaller.cpp:66:43: warning: 'RuntimeSchedulerCallInvoker' is deprecated: Use ReactInstance::createJSCallInvoker(), which shares the instance's buffered runtime executor so async calls are ordered against callable module calls [-Wdeprecated-declarations]
+2026-12-10T15:30:28.8903183Z C/C++:    66 |     callInvoker = std::make_shared<react::RuntimeSchedulerCallInvoker>(runtimeScheduler);
+2026-12-10T15:30:28.8922378Z C/C++:       |                                           ^
+2026-12-10T15:30:28.8976270Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/react/renderer/runtimescheduler/RuntimeSchedulerCallInvoker.h:22:9: note: 'RuntimeSchedulerCallInvoker' has been explicitly marked deprecated here
+2026-12-10T15:30:28.9003907Z C/C++:    22 | class [[deprecated(
+2026-12-10T15:30:28.9032185Z C/C++:       |         ^
+2026-12-10T15:30:28.9032776Z C/C++: 1 warning generated.
+2026-12-10T15:30:33.2772270Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/cpp/fabric/ExpoComponentDescriptorFactory.cpp:18:5: warning: 'RawPropsParser' is deprecated [-Wdeprecated-declarations]
+2026-12-10T15:30:33.2843265Z C/C++:    18 |     react::RawPropsParser(/*useRawPropsJsiValue=*/true)
+2026-12-10T15:30:33.2902507Z C/C++:       |     ^
+2026-12-10T15:30:33.2994443Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/react/renderer/core/RawPropsParser.h:31:5: note: 'RawPropsParser' has been explicitly marked deprecated here
+2026-12-10T15:30:33.3053183Z C/C++:    31 |   [[deprecated]] explicit RawPropsParser(bool /* ignored */) : RawPropsParser() {}
+2026-12-10T15:30:33.3142497Z C/C++:       |     ^
+2026-12-10T15:30:33.3252770Z C/C++: 1 warning generated.
+2026-12-10T15:30:49.8762635Z
+2026-12-10T15:30:49.8823473Z > Task :react-native-safe-area-context:compileReleaseKotlin
+2026-12-10T15:31:03.2747409Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native-safe-area-context/android/src/main/java/com/th3rdwave/safeareacontext/SafeAreaProviderManager.kt:46:19 'fun getEventDispatcherForReactTag(context: ReactContext, reactTag: Int): EventDispatcher?' is deprecated. reactTag is no longer needed.
+2026-12-10T15:31:03.2756685Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native-safe-area-context/android/src/main/java/com/th3rdwave/safeareacontext/SafeAreaView.kt:12:8 'class UIManagerModule : ReactContextBaseJavaModule, LifecycleEventListener, UIManager' is deprecated. This class is part of Legacy Architecture and will be removed in a future release.
+2026-12-10T15:31:03.2762749Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native-safe-area-context/android/src/main/java/com/th3rdwave/safeareacontext/SafeAreaView.kt:55:54 'class UIManagerModule : ReactContextBaseJavaModule, LifecycleEventListener, UIManager' is deprecated. This class is part of Legacy Architecture and will be removed in a future release.
+2026-12-10T15:31:03.2766275Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native-safe-area-context/android/src/main/java/com/th3rdwave/safeareacontext/SafeAreaViewShadowNode.kt:9:32 'class LayoutShadowNode : ReactShadowNodeImpl' is deprecated. This class is part of Legacy Architecture and will be removed in a future release.
+2026-12-10T15:31:03.2769538Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native-safe-area-context/android/src/main/java/com/th3rdwave/safeareacontext/SafeAreaViewShadowNode.kt:110:61 'class NativeViewHierarchyOptimizer : Any' is deprecated. This class is part of Legacy Architecture and will be removed in a future release.
+2026-12-10T15:31:03.2770797Z
+2026-12-10T15:31:03.2771150Z > Task :react-native-safe-area-context:javaPreCompileRelease
+2026-12-10T15:31:08.8757813Z > Task :expo-modules-core:configureCMakeRelWithDebInfo[x86]
+2026-12-10T15:31:17.8747963Z > Task :react-native-safe-area-context:compileReleaseJavaWithJavac
+2026-12-10T15:31:17.8803786Z > Task :react-native-safe-area-context:mergeReleaseGeneratedProguardFiles
+2026-12-10T15:31:17.9755264Z > Task :react-native-safe-area-context:exportReleaseConsumerProguardFiles
+2026-12-10T15:31:17.9843224Z > Task :expo:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:31:17.9892865Z > Task :expo:generateReleaseResources
+2026-12-10T15:31:18.0825680Z > Task :expo:packageReleaseResources
+2026-12-10T15:31:18.0882779Z > Task :expo:processReleaseNavigationResources
+2026-12-10T15:31:18.0930780Z > Task :expo:parseReleaseLocalResources
+2026-12-10T15:31:18.1806834Z > Task :expo:generateReleaseRFile
+2026-12-10T15:31:18.1862876Z > Task :expo-constants:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:31:18.1884114Z > Task :expo-constants:generateReleaseResources
+2026-12-10T15:31:18.1974412Z > Task :expo-constants:packageReleaseResources
+2026-12-10T15:31:18.2033021Z > Task :expo-constants:processReleaseNavigationResources
+2026-12-10T15:31:18.2763227Z > Task :expo-constants:parseReleaseLocalResources
+2026-12-10T15:31:18.2834111Z > Task :expo-constants:generateReleaseRFile
+2026-12-10T15:31:18.2892776Z > Task :expo-constants:javaPreCompileRelease
+2026-12-10T15:31:18.2993813Z > Task :expo-dom-webview:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:31:18.3744749Z > Task :expo-dom-webview:generateReleaseResources
+2026-12-10T15:31:18.3775015Z > Task :expo-dom-webview:packageReleaseResources
+2026-12-10T15:31:18.3843329Z > Task :expo-dom-webview:processReleaseNavigationResources
+2026-12-10T15:31:18.4823103Z > Task :expo-dom-webview:parseReleaseLocalResources
+2026-12-10T15:31:18.4847278Z > Task :expo-dom-webview:generateReleaseRFile
+2026-12-10T15:31:18.5745354Z > Task :expo-dom-webview:javaPreCompileRelease
+2026-12-10T15:31:18.5803338Z > Task :expo-log-box:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:31:18.5842720Z > Task :expo-log-box:generateReleaseBuildConfig
+2026-12-10T15:31:18.5912663Z > Task :expo-log-box:generateReleaseResources
+2026-12-10T15:31:18.6783212Z > Task :expo-log-box:packageReleaseResources
+2026-12-10T15:31:18.7773559Z > Task :expo-log-box:processReleaseNavigationResources
+2026-12-10T15:31:18.7782530Z > Task :expo-log-box:parseReleaseLocalResources
+2026-12-10T15:31:18.8755372Z > Task :expo-log-box:generateReleaseRFile
+2026-12-10T15:31:18.8782900Z > Task :expo-log-box:javaPreCompileRelease
+2026-12-10T15:31:18.8812660Z > Task :expo:javaPreCompileRelease
+2026-12-10T15:31:18.9744065Z > Task :app:buildKotlinToolingMetadata
+2026-12-10T15:31:22.8752317Z
+2026-12-10T15:31:22.8773430Z > Task :expo-modules-core:buildCMakeRelWithDebInfo[x86]
+2026-12-10T15:31:22.8798967Z C/C++: ninja: Entering directory `/home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/.cxx/RelWithDebInfo/n4f6n585/x86'
+2026-12-10T15:31:22.8815485Z C/C++: In file included from /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/common/cpp/EventEmitter.cpp:5:
+2026-12-10T15:31:22.8864141Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/cxxreact/ErrorUtils.h:10:2: warning: Deprecated: use <jserrorhandler/ErrorUtils.h> instead. [-W#warnings]
+2026-12-10T15:31:22.8892645Z C/C++:    10 | #warning Deprecated: use <jserrorhandler/ErrorUtils.h> instead.
+2026-12-10T15:31:22.8922244Z C/C++:       |  ^
+2026-12-10T15:31:22.8952225Z C/C++: 1 warning generated.
+2026-12-10T15:31:24.1752168Z
+2026-12-10T15:31:24.1783014Z > Task :app:checkReleaseDuplicateClasses
+2026-12-10T15:31:24.1873435Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:31:24.1902878Z > Task :app:generateReleaseBuildConfig
+2026-12-10T15:31:26.6762879Z
+2026-12-10T15:31:26.6805048Z > Task :app:createBundleReleaseJsAndAssets
+2026-12-10T15:31:26.6850196Z Expo Autolinking module resolution enabled
+2026-12-10T15:31:28.7771010Z Starting Metro Bundler
+2026-12-10T15:31:28.7792261Z
+2026-12-10T15:31:49.0753249Z Android Bundled 20147ms apps/mobile/index.ts (687 modules)
+2026-12-10T15:31:49.0785320Z Writing bundle output to: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/build/generated/assets/react/release/index.android.bundle
+2026-12-10T15:31:49.1814745Z Writing sourcemap output to: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/build/intermediates/sourcemaps/react/release/index.android.bundle.packager.map
+2026-12-10T15:31:49.2793057Z Copying 6 asset files
+2026-12-10T15:31:49.2842698Z Done writing bundle output
+2026-12-10T15:31:49.2882690Z Done writing sourcemap output
+2026-12-10T15:31:52.9752329Z
+2026-12-10T15:31:52.9812978Z > Task :expo-modules-core:buildCMakeRelWithDebInfo[x86]
+2026-12-10T15:31:52.9846186Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/cpp/installers/MainRuntimeInstaller.cpp:66:43: warning: 'RuntimeSchedulerCallInvoker' is deprecated: Use ReactInstance::createJSCallInvoker(), which shares the instance's buffered runtime executor so async calls are ordered against callable module calls [-Wdeprecated-declarations]
+2026-12-10T15:31:52.9873069Z C/C++:    66 |     callInvoker = std::make_shared<react::RuntimeSchedulerCallInvoker>(runtimeScheduler);
+2026-12-10T15:31:52.9962833Z C/C++:       |                                           ^
+2026-12-10T15:31:53.0024774Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/react/renderer/runtimescheduler/RuntimeSchedulerCallInvoker.h:22:9: note: 'RuntimeSchedulerCallInvoker' has been explicitly marked deprecated here
+2026-12-10T15:31:53.0082663Z C/C++:    22 | class [[deprecated(
+2026-12-10T15:31:53.0172567Z C/C++:       |         ^
+2026-12-10T15:31:53.0202990Z C/C++: 1 warning generated.
+2026-12-10T15:31:53.0264671Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/cpp/fabric/ExpoComponentDescriptorFactory.cpp:18:5: warning: 'RawPropsParser' is deprecated [-Wdeprecated-declarations]
+2026-12-10T15:31:53.0343081Z C/C++:    18 |     react::RawPropsParser(/*useRawPropsJsiValue=*/true)
+2026-12-10T15:31:53.0402592Z C/C++:       |     ^
+2026-12-10T15:31:53.0475696Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/react/renderer/core/RawPropsParser.h:31:5: note: 'RawPropsParser' has been explicitly marked deprecated here
+2026-12-10T15:31:53.0533072Z C/C++:    31 |   [[deprecated]] explicit RawPropsParser(bool /* ignored */) : RawPropsParser() {}
+2026-12-10T15:31:53.0534038Z C/C++:       |     ^
+2026-12-10T15:31:53.0534598Z C/C++: 1 warning generated.
+2026-12-10T15:32:03.1744198Z
+2026-12-10T15:32:03.1772884Z > Task :app:generateReleaseResValues
+2026-12-10T15:32:03.2756757Z > Task :app:generateReleaseResources
+2026-12-10T15:32:03.4753041Z > Task :app:packageReleaseResources
+2026-12-10T15:32:03.5763306Z > Task :react-native-safe-area-context:bundleLibCompileToJarRelease
+2026-12-10T15:32:03.5803566Z > Task :app:javaPreCompileRelease
+2026-12-10T15:32:03.5852781Z > Task :expo:prepareReleaseArtProfile
+2026-12-10T15:32:03.5922887Z > Task :expo-constants:prepareReleaseArtProfile
+2026-12-10T15:32:03.5942831Z > Task :expo-dom-webview:prepareReleaseArtProfile
+2026-12-10T15:32:03.6002753Z > Task :expo-log-box:prepareReleaseArtProfile
+2026-12-10T15:32:03.6770159Z > Task :react-native-safe-area-context:prepareReleaseArtProfile
+2026-12-10T15:32:03.7753041Z > Task :expo:writeReleaseAarMetadata
+2026-12-10T15:32:03.7843091Z > Task :expo-constants:writeReleaseAarMetadata
+2026-12-10T15:32:03.7873401Z > Task :expo-dom-webview:writeReleaseAarMetadata
+2026-12-10T15:32:03.7962813Z > Task :expo-log-box:writeReleaseAarMetadata
+2026-12-10T15:32:03.7988193Z > Task :react-native-safe-area-context:writeReleaseAarMetadata
+2026-12-10T15:32:03.8782256Z > Task :app:mapReleaseSourceSetPaths
+2026-12-10T15:32:03.8823003Z > Task :app:createReleaseCompatibleScreenManifests
+2026-12-10T15:32:03.8912719Z > Task :app:extractDeepLinksRelease
+2026-12-10T15:32:03.8943298Z > Task :expo:extractDeepLinksRelease
+2026-12-10T15:32:04.1793207Z > Task :expo:processReleaseManifest
+2026-12-10T15:32:04.1853681Z > Task :expo-constants:extractDeepLinksRelease
+2026-12-10T15:32:04.2759900Z > Task :expo-constants:processReleaseManifest
+2026-12-10T15:32:04.2804102Z > Task :expo-dom-webview:extractDeepLinksRelease
+2026-12-10T15:32:04.2828836Z > Task :expo-dom-webview:processReleaseManifest
+2026-12-10T15:32:04.2917740Z > Task :expo-log-box:extractDeepLinksRelease
+2026-12-10T15:32:04.2989801Z > Task :expo-log-box:processReleaseManifest
+2026-12-10T15:32:04.3040859Z > Task :react-native-safe-area-context:extractDeepLinksRelease
+2026-12-10T15:32:04.3762226Z
+2026-12-10T15:32:04.3793311Z > Task :react-native-safe-area-context:processReleaseManifest
+2026-12-10T15:32:04.3824613Z package="com.th3rdwave.safeareacontext" found in source AndroidManifest.xml: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native-safe-area-context/android/src/main/AndroidManifest.xml.
+2026-12-10T15:32:04.3853493Z Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+2026-12-10T15:32:04.3856688Z Recommendation: remove package="com.th3rdwave.safeareacontext" from the source AndroidManifest.xml: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native-safe-area-context/android/src/main/AndroidManifest.xml.
+2026-12-10T15:32:04.3858293Z
+2026-12-10T15:32:04.3858677Z > Task :expo:mapReleaseSourceSetPaths
+2026-12-10T15:32:05.0754314Z > Task :expo:compileReleaseLibraryResources
+2026-12-10T15:32:05.1753094Z > Task :expo-constants:mapReleaseSourceSetPaths
+2026-12-10T15:32:05.1797757Z > Task :expo-constants:compileReleaseLibraryResources
+2026-12-10T15:32:05.1882986Z > Task :expo-dom-webview:mapReleaseSourceSetPaths
+2026-12-10T15:32:05.1910211Z > Task :expo-dom-webview:compileReleaseLibraryResources
+2026-12-10T15:32:05.1975315Z > Task :expo-log-box:mapReleaseSourceSetPaths
+2026-12-10T15:32:05.2753216Z > Task :expo-log-box:compileReleaseLibraryResources
+2026-12-10T15:32:05.2783332Z > Task :react-native-safe-area-context:mapReleaseSourceSetPaths
+2026-12-10T15:32:05.2817830Z > Task :react-native-safe-area-context:compileReleaseLibraryResources
+2026-12-10T15:32:05.2930013Z > Task :react-native-safe-area-context:bundleLibRuntimeToJarRelease
+2026-12-10T15:32:05.2973132Z > Task :app:extractProguardFiles
+2026-12-10T15:32:05.3753334Z > Task :react-native-safe-area-context:processReleaseJavaRes
+2026-12-10T15:32:05.3782560Z > Task :app:mergeReleaseStartupProfile
+2026-12-10T15:32:05.3792470Z > Task :app:generateReleaseAssets UP-TO-DATE
+2026-12-10T15:32:05.3832482Z > Task :expo:generateReleaseAssets UP-TO-DATE
+2026-12-10T15:32:05.4813223Z > Task :expo:mergeReleaseAssets
+2026-12-10T15:32:05.4843128Z > Task :expo-constants:generateReleaseAssets UP-TO-DATE
+2026-12-10T15:32:05.4903038Z > Task :expo-constants:mergeReleaseAssets
+2026-12-10T15:32:05.4933005Z > Task :expo-dom-webview:generateReleaseAssets UP-TO-DATE
+2026-12-10T15:32:05.4972764Z > Task :expo-dom-webview:mergeReleaseAssets
+2026-12-10T15:32:05.5023016Z > Task :expo-log-box:generateReleaseAssets UP-TO-DATE
+2026-12-10T15:32:05.5773067Z > Task :expo-log-box:mergeReleaseAssets
+2026-12-10T15:32:05.5774360Z > Task :react-native-safe-area-context:generateReleaseAssets UP-TO-DATE
+2026-12-10T15:32:05.5832373Z > Task :react-native-safe-area-context:mergeReleaseAssets
+2026-12-10T15:32:05.6773096Z > Task :app:extractReleaseVersionControlInfo
+2026-12-10T15:32:05.6802733Z > Task :expo:extractProguardFiles
+2026-12-10T15:32:05.6862901Z > Task :expo-constants:extractProguardFiles
+2026-12-10T15:32:05.6922730Z > Task :expo-constants:prepareLintJarForPublish
+2026-12-10T15:32:05.6952695Z > Task :expo-dom-webview:extractProguardFiles
+2026-12-10T15:32:05.7763835Z > Task :expo-dom-webview:prepareLintJarForPublish
+2026-12-10T15:32:05.7764850Z > Task :expo-log-box:extractProguardFiles
+2026-12-10T15:32:05.7793603Z > Task :expo-log-box:prepareLintJarForPublish
+2026-12-10T15:32:05.7812677Z > Task :expo:prepareLintJarForPublish
+2026-12-10T15:32:05.7852745Z > Task :react-native-safe-area-context:createFullJarRelease
+2026-12-10T15:32:05.7882687Z > Task :react-native-safe-area-context:extractProguardFiles
+2026-12-10T15:32:13.2751330Z > Task :react-native-safe-area-context:generateReleaseLintModel
+2026-12-10T15:32:13.2763081Z > Task :react-native-safe-area-context:prepareLintJarForPublish
+2026-12-10T15:32:13.3752279Z > Task :react-native-safe-area-context:checkReleaseAarMetadata
+2026-12-10T15:32:13.3753099Z > Task :react-native-safe-area-context:stripReleaseDebugSymbols NO-SOURCE
+2026-12-10T15:32:13.3753898Z > Task :react-native-safe-area-context:copyReleaseJniLibsProjectAndLocalJars
+2026-12-10T15:32:13.3754629Z > Task :react-native-safe-area-context:extractDeepLinksForAarRelease
+2026-12-10T15:32:16.0773259Z > Task :expo-modules-core:configureCMakeRelWithDebInfo[x86_64]
+2026-12-10T15:32:23.6773282Z > Task :react-native-safe-area-context:extractReleaseAnnotations
+2026-12-10T15:32:23.6853189Z > Task :react-native-safe-area-context:mergeReleaseConsumerProguardFiles
+2026-12-10T15:32:23.9783252Z > Task :react-native-safe-area-context:mergeReleaseJavaResource
+2026-12-10T15:32:24.0745068Z > Task :react-native-safe-area-context:syncReleaseLibJars
+2026-12-10T15:32:24.0773150Z > Task :react-native-safe-area-context:bundleReleaseLocalLintAar
+2026-12-10T15:32:24.0824867Z > Task :expo:stripReleaseDebugSymbols NO-SOURCE
+2026-12-10T15:32:24.0882821Z > Task :expo:copyReleaseJniLibsProjectAndLocalJars
+2026-12-10T15:32:24.0924613Z > Task :expo:extractDeepLinksForAarRelease
+2026-12-10T15:32:24.1783349Z > Task :expo-log-box:checkReleaseAarMetadata
+2026-12-10T15:32:24.1843816Z > Task :expo-log-box:stripReleaseDebugSymbols NO-SOURCE
+2026-12-10T15:32:24.1896807Z > Task :expo-log-box:copyReleaseJniLibsProjectAndLocalJars
+2026-12-10T15:32:24.1952965Z > Task :expo-log-box:extractDeepLinksForAarRelease
+2026-12-10T15:32:24.2012784Z > Task :expo-dom-webview:checkReleaseAarMetadata
+2026-12-10T15:32:24.2083077Z > Task :expo-dom-webview:stripReleaseDebugSymbols NO-SOURCE
+2026-12-10T15:32:24.2134274Z > Task :expo-dom-webview:copyReleaseJniLibsProjectAndLocalJars
+2026-12-10T15:32:24.2152588Z > Task :expo-dom-webview:extractDeepLinksForAarRelease
+2026-12-10T15:32:24.2153527Z > Task :expo-constants:checkReleaseAarMetadata
+2026-12-10T15:32:24.2154501Z > Task :expo-constants:stripReleaseDebugSymbols NO-SOURCE
+2026-12-10T15:32:24.2155572Z > Task :expo-constants:copyReleaseJniLibsProjectAndLocalJars
+2026-12-10T15:32:24.2156557Z > Task :expo-constants:extractDeepLinksForAarRelease
+2026-12-10T15:32:24.2157517Z > Task :expo-constants:writeReleaseLintModelMetadata
+2026-12-10T15:32:24.2158387Z > Task :expo-dom-webview:writeReleaseLintModelMetadata
+2026-12-10T15:32:24.2159319Z > Task :expo-log-box:writeReleaseLintModelMetadata
+2026-12-10T15:32:24.2160185Z > Task :expo:writeReleaseLintModelMetadata
+2026-12-10T15:32:24.2161248Z > Task :react-native-safe-area-context:lintVitalAnalyzeRelease SKIPPED
+2026-12-10T15:32:24.2162652Z > Task :react-native-safe-area-context:writeReleaseLintModelMetadata
+2026-12-10T15:32:24.2783271Z > Task :react-native-safe-area-context:generateReleaseLintVitalModel
+2026-12-10T15:32:24.9744735Z > Task :app:collectReleaseDependencies
+2026-12-10T15:32:25.2744600Z > Task :app:sdkReleaseDependencyData
+2026-12-10T15:32:25.2770566Z > Task :app:validateSigningRelease
+2026-12-10T15:32:25.2802799Z > Task :app:writeReleaseAppMetadata
+2026-12-10T15:32:25.2803808Z > Task :app:writeReleaseSigningConfigVersions
+2026-12-10T15:32:27.9782540Z
+2026-12-10T15:32:27.9848385Z > Task :expo-modules-core:buildCMakeRelWithDebInfo[x86_64]
+2026-12-10T15:32:27.9873862Z C/C++: ninja: Entering directory `/home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/.cxx/RelWithDebInfo/n4f6n585/x86_64'
+2026-12-10T15:32:27.9903413Z C/C++: In file included from /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/common/cpp/EventEmitter.cpp:5:
+2026-12-10T15:32:27.9950835Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/cxxreact/ErrorUtils.h:10:2: warning: Deprecated: use <jserrorhandler/ErrorUtils.h> instead. [-W#warnings]
+2026-12-10T15:32:27.9992655Z C/C++:    10 | #warning Deprecated: use <jserrorhandler/ErrorUtils.h> instead.
+2026-12-10T15:32:28.0012404Z C/C++:       |  ^
+2026-12-10T15:32:28.0072301Z C/C++: 1 warning generated.
+2026-12-10T15:32:43.0766389Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/cpp/installers/MainRuntimeInstaller.cpp:66:43: warning: 'RuntimeSchedulerCallInvoker' is deprecated: Use ReactInstance::createJSCallInvoker(), which shares the instance's buffered runtime executor so async calls are ordered against callable module calls [-Wdeprecated-declarations]
+2026-12-10T15:32:43.0792912Z C/C++:    66 |     callInvoker = std::make_shared<react::RuntimeSchedulerCallInvoker>(runtimeScheduler);
+2026-12-10T15:32:43.0812791Z C/C++:       |                                           ^
+2026-12-10T15:32:43.0844784Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/react/renderer/runtimescheduler/RuntimeSchedulerCallInvoker.h:22:9: note: 'RuntimeSchedulerCallInvoker' has been explicitly marked deprecated here
+2026-12-10T15:32:43.0852218Z C/C++:    22 | class [[deprecated(
+2026-12-10T15:32:43.0872616Z C/C++:       |         ^
+2026-12-10T15:32:43.0902429Z C/C++: 1 warning generated.
+2026-12-10T15:32:46.4775521Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/cpp/fabric/ExpoComponentDescriptorFactory.cpp:18:5: warning: 'RawPropsParser' is deprecated [-Wdeprecated-declarations]
+2026-12-10T15:32:46.4832995Z C/C++:    18 |     react::RawPropsParser(/*useRawPropsJsiValue=*/true)
+2026-12-10T15:32:46.4862377Z C/C++:       |     ^
+2026-12-10T15:32:46.4864889Z C/C++: /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/react-native/ReactCommon/react/renderer/core/RawPropsParser.h:31:5: note: 'RawPropsParser' has been explicitly marked deprecated here
+2026-12-10T15:32:46.4867269Z C/C++:    31 |   [[deprecated]] explicit RawPropsParser(bool /* ignored */) : RawPropsParser() {}
+2026-12-10T15:32:46.4868257Z C/C++:       |     ^
+2026-12-10T15:32:46.4922530Z C/C++: 1 warning generated.
+2026-12-10T15:33:08.2742967Z
+2026-12-10T15:33:08.2745952Z > Task :expo-modules-core:mergeReleaseJniLibFolders
+2026-12-10T15:33:08.2747621Z > Task :expo-modules-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-10T15:33:08.2748954Z > Task :expo-modules-core:generateReleaseBuildConfig
+2026-12-10T15:33:08.2750042Z > Task :expo-modules-core:generateReleaseResources
+2026-12-10T15:33:08.2751152Z > Task :expo-modules-core:packageReleaseResources
+2026-12-10T15:33:08.2752530Z > Task :expo-modules-core:processReleaseNavigationResources
+2026-12-10T15:33:08.2753678Z > Task :expo-modules-core:parseReleaseLocalResources
+2026-12-10T15:33:08.2754702Z > Task :expo-modules-core:generateReleaseRFile
+2026-12-10T15:33:08.6760866Z > Task :expo-modules-core:mergeReleaseNativeLibs
+2026-12-10T15:33:08.9744233Z > Task :app:processReleaseNavigationResources
+2026-12-10T15:33:09.2753184Z > Task :app:parseReleaseLocalResources
+2026-12-10T15:33:09.2762492Z > Task :app:generateReleaseRFile
+2026-12-10T15:33:09.2804280Z > Task :app:compileReleaseNavigationResources
+2026-12-10T15:33:12.2746867Z > Task :app:mergeReleaseResources
+2026-12-10T15:33:12.6753310Z > Task :expo-modules-core:copyReleaseJniLibsProjectOnly
+2026-12-10T15:33:15.7743843Z > Task :app:mergeReleaseNativeLibs
+2026-12-10T15:33:17.2751828Z > Task :app:stripReleaseDebugSymbols
+2026-12-10T15:33:18.2773177Z > Task :app:extractReleaseNativeSymbolTables
+2026-12-10T15:33:21.3757014Z > Task :app:mergeReleaseNativeDebugMetadata
+2026-12-10T15:33:21.3773327Z > Task :expo-modules-core:javaPreCompileRelease
+2026-12-10T15:33:21.3788853Z > Task :expo-modules-core:prepareReleaseArtProfile
+2026-12-10T15:33:21.4768865Z > Task :app:mergeReleaseArtProfile
+2026-12-10T15:33:21.4792484Z > Task :expo-modules-core:writeReleaseAarMetadata
+2026-12-10T15:33:21.5758438Z > Task :app:checkReleaseAarMetadata
+2026-12-10T15:33:21.5802853Z > Task :expo-modules-core:extractDeepLinksRelease
+2026-12-10T15:33:21.6752414Z
+2026-12-10T15:33:21.6762916Z > Task :expo-modules-core:processReleaseManifest
+2026-12-10T15:33:21.6793751Z /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/AndroidManifest.xml:8:9-11:45 Warning:
+2026-12-10T15:33:21.6813498Z 	meta-data#com.facebook.soloader.enabled@android:value was tagged at AndroidManifest.xml:8 to replace other declarations but no other declaration present
+2026-12-10T15:33:21.9762068Z
+2026-12-10T15:33:21.9793088Z > Task :app:processReleaseMainManifest
+2026-12-10T15:33:21.9803516Z /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/src/main/AndroidManifest.xml:2:3-96 Warning:
+2026-12-10T15:33:21.9840168Z 	uses-permission#android.permission.ACCESS_NETWORK_STATE was tagged at AndroidManifest.xml:2 to remove other declarations but no other declaration present
+2026-12-10T15:33:21.9873361Z /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/src/main/AndroidManifest.xml:3:3-82 Warning:
+2026-12-10T15:33:21.9903128Z 	uses-permission#android.permission.CAMERA was tagged at AndroidManifest.xml:3 to remove other declarations but no other declaration present
+2026-12-10T15:33:21.9943263Z /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/src/main/AndroidManifest.xml:6:3-93 Warning:
+2026-12-10T15:33:21.9975103Z 	uses-permission#android.permission.READ_MEDIA_IMAGES was tagged at AndroidManifest.xml:6 to remove other declarations but no other declaration present
+2026-12-10T15:33:22.0003413Z /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/src/main/AndroidManifest.xml:7:3-92 Warning:
+2026-12-10T15:33:22.0005667Z 	uses-permission#android.permission.READ_MEDIA_VIDEO was tagged at AndroidManifest.xml:7 to remove other declarations but no other declaration present
+2026-12-10T15:33:22.0007962Z /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/src/main/AndroidManifest.xml:8:3-88 Warning:
+2026-12-10T15:33:22.0010174Z 	uses-permission#android.permission.RECORD_AUDIO was tagged at AndroidManifest.xml:8 to remove other declarations but no other declaration present
+2026-12-10T15:33:22.0012538Z /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/src/main/AndroidManifest.xml:9:3-95 Warning:
+2026-12-10T15:33:22.0043295Z 	uses-permission#android.permission.SYSTEM_ALERT_WINDOW was tagged at AndroidManifest.xml:9 to remove other declarations but no other declaration present
+2026-12-10T15:33:22.0045704Z /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/src/main/AndroidManifest.xml Warning:
+2026-12-10T15:33:22.0073412Z 	provider#expo.modules.filesystem.FileSystemFileProvider@android:authorities was tagged at AndroidManifest.xml:0 to replace other declarations but no other declaration present
+2026-12-10T15:33:22.0743874Z
+2026-12-10T15:33:22.0750724Z > Task :app:expoReleaseOverrideMaxSdkConflicts
+2026-12-10T15:33:22.0752685Z ---------- Expo Max Sdk Override Plugin ----------
+2026-12-10T15:33:22.0754034Z >>> No 'android:maxSdkVersion' conflicts found
+2026-12-10T15:33:22.0755244Z --------------------------------------------------
+2026-12-10T15:33:22.1792419Z
+2026-12-10T15:33:22.1828082Z > Task :app:processReleaseManifest
+2026-12-10T15:33:22.2777733Z > Task :app:processReleaseManifestForPackage
+2026-12-10T15:33:22.2802786Z > Task :expo-modules-core:mapReleaseSourceSetPaths
+2026-12-10T15:33:22.2832669Z > Task :expo-modules-core:compileReleaseLibraryResources
+2026-12-10T15:33:23.6783227Z > Task :app:processReleaseResources
+2026-12-10T15:33:23.6785249Z > Task :expo-modules-core:generateReleaseAssets UP-TO-DATE
+2026-12-10T15:33:23.6812498Z > Task :expo-modules-core:mergeReleaseAssets
+2026-12-10T15:33:23.8746266Z > Task :app:mergeReleaseAssets
+2026-12-10T15:33:23.8772833Z > Task :app:compressReleaseAssets
+2026-12-10T15:33:23.8833399Z > Task :expo-modules-core:extractProguardFiles
+2026-12-10T15:33:23.8862983Z > Task :expo-modules-core:prepareLintJarForPublish
+2026-12-10T15:33:23.8864276Z > Task :expo:checkReleaseAarMetadata
+2026-12-10T15:33:23.8892702Z > Task :expo-modules-core:checkReleaseAarMetadata
+2026-12-10T15:33:24.0745468Z > Task :expo-modules-core:stripReleaseDebugSymbols
+2026-12-10T15:33:24.1757862Z > Task :expo-modules-core:copyReleaseJniLibsProjectAndLocalJars
+2026-12-10T15:33:24.1782518Z > Task :expo-modules-core:extractDeepLinksForAarRelease
+2026-12-10T15:33:24.1812618Z > Task :expo-modules-core:writeReleaseLintModelMetadata
+2026-12-10T15:33:24.2752989Z > Task :app:optimizeReleaseResources
+2026-12-10T15:33:37.0745829Z
+2026-12-10T15:33:37.0768202Z > Task :expo-modules-core:compileReleaseKotlin
+2026-12-10T15:33:37.0784561Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/CppType.kt:42:23 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0790407Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/JavaCallback.kt:38:10 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0795430Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/JavaCallback.kt:96:45 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0800194Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:49:15 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0805214Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:64:30 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0810117Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:66:14 'constructor(byteBuffer: ByteBuffer): NativeArrayBuffer' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0815229Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:74:39 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0821023Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:75:7 'constructor(byteBuffer: ByteBuffer): NativeArrayBuffer' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0826327Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:80:37 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0832075Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:86:47 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0837861Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:92:23 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0842940Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:92:43 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0850924Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:95:41 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0857030Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/jni/NativeArrayBuffer.kt:105:14 'constructor(byteBuffer: ByteBuffer): NativeArrayBuffer' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0863676Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/types/ColorCompat.kt:115:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+2026-12-10T15:33:37.0867440Z - To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-10T15:33:37.0870245Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-10T15:33:37.0871214Z
+2026-12-10T15:33:37.0872304Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-10T15:33:37.0876612Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/types/JSTypeConverter.kt:7:8 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0881959Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/types/JSTypeConverter.kt:245:55 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0887573Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/types/JSTypeConverter.kt:247:19 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0892622Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/types/ReturnType.kt:6:8 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0898039Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/types/ReturnType.kt:45:5 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0902944Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/types/TypeConverterProvider.kt:19:8 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:37.0908025Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/types/TypeConverterProvider.kt:254:7 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:38.9743091Z
+2026-12-10T15:33:38.9746293Z Note: Some input files use or override a deprecated API.
+2026-12-10T15:33:38.9747283Z > Task :expo-modules-core:compileReleaseJavaWithJavac
+2026-12-10T15:33:38.9748763Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-10T15:33:38.9749191Z
+2026-12-10T15:33:38.9750020Z > Task :expo-modules-core:mergeReleaseGeneratedProguardFiles
+2026-12-10T15:33:38.9751208Z > Task :expo-modules-core:exportReleaseConsumerProguardFiles
+2026-12-10T15:33:39.0744022Z > Task :expo-modules-core:bundleLibCompileToJarRelease
+2026-12-10T15:33:39.0745460Z > Task :expo-modules-core:bundleLibRuntimeToJarRelease
+2026-12-10T15:33:40.4763522Z > Task :expo-constants:compileReleaseKotlin
+2026-12-10T15:33:40.4768700Z > Task :expo-constants:compileReleaseJavaWithJavac NO-SOURCE
+2026-12-10T15:33:40.4769833Z > Task :expo-constants:bundleLibCompileToJarRelease
+2026-12-10T15:33:41.6744310Z > Task :expo-log-box:compileReleaseKotlin
+2026-12-10T15:33:41.7782369Z
+2026-12-10T15:33:41.7842975Z > Task :expo-dom-webview:compileReleaseKotlin
+2026-12-10T15:33:41.7902085Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/@expo/dom-webview/android/src/main/java/expo/modules/webview/DomWebView.kt:200:16 'var allowFileAccessFromFileURLs: Boolean' is deprecated. Deprecated in Java.
+2026-12-10T15:33:41.7913276Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/@expo/dom-webview/android/src/main/java/expo/modules/webview/DomWebView.kt:254:18 'fun executeOnJavaScriptThread(runnable: Runnable): Unit' is deprecated. Use RuntimeContext.schedule instead.
+2026-12-10T15:33:41.7959488Z
+2026-12-10T15:33:41.8012065Z > Task :expo-dom-webview:compileReleaseJavaWithJavac NO-SOURCE
+2026-12-10T15:33:41.8062818Z > Task :expo-dom-webview:bundleLibCompileToJarRelease
+2026-12-10T15:33:41.8092611Z > Task :expo-dom-webview:mergeReleaseGeneratedProguardFiles
+2026-12-10T15:33:41.8093655Z > Task :expo-dom-webview:exportReleaseConsumerProguardFiles
+2026-12-10T15:33:41.8094613Z > Task :expo-constants:mergeReleaseGeneratedProguardFiles
+2026-12-10T15:33:41.8773343Z > Task :expo-constants:exportReleaseConsumerProguardFiles
+2026-12-10T15:33:41.8802898Z > Task :expo-constants:bundleLibRuntimeToJarRelease
+2026-12-10T15:33:41.8822686Z > Task :expo-dom-webview:bundleLibRuntimeToJarRelease
+2026-12-10T15:33:41.8848244Z > Task :expo-constants:processReleaseJavaRes
+2026-12-10T15:33:41.9773251Z > Task :expo-dom-webview:processReleaseJavaRes
+2026-12-10T15:33:41.9774283Z > Task :expo-log-box:compileReleaseJavaWithJavac
+2026-12-10T15:33:41.9832805Z > Task :expo-log-box:bundleLibCompileToJarRelease
+2026-12-10T15:33:41.9833970Z > Task :expo-modules-core:processReleaseJavaRes
+2026-12-10T15:33:41.9850214Z > Task :expo-log-box:mergeReleaseGeneratedProguardFiles
+2026-12-10T15:33:42.0744595Z > Task :expo-log-box:exportReleaseConsumerProguardFiles
+2026-12-10T15:33:42.0782848Z > Task :expo-log-box:bundleLibRuntimeToJarRelease
+2026-12-10T15:33:42.0783775Z > Task :expo-log-box:processReleaseJavaRes
+2026-12-10T15:33:42.0822756Z > Task :expo-constants:createFullJarRelease
+2026-12-10T15:33:42.1743896Z > Task :expo-modules-core:createFullJarRelease
+2026-12-10T15:33:42.9746337Z > Task :expo-modules-core:generateReleaseLintModel
+2026-12-10T15:33:42.9753093Z > Task :expo-constants:generateReleaseLintModel
+2026-12-10T15:33:42.9792617Z > Task :expo-dom-webview:createFullJarRelease
+2026-12-10T15:33:43.0753174Z > Task :expo-dom-webview:generateReleaseLintModel
+2026-12-10T15:33:43.0772382Z > Task :expo-log-box:createFullJarRelease
+2026-12-10T15:33:43.1744763Z > Task :expo-log-box:generateReleaseLintModel
+2026-12-10T15:33:43.1745809Z > Task :expo-log-box:extractReleaseAnnotations
+2026-12-10T15:33:43.1752816Z > Task :expo-log-box:mergeReleaseConsumerProguardFiles
+2026-12-10T15:33:43.1754085Z > Task :expo-log-box:mergeReleaseJavaResource
+2026-12-10T15:33:43.1755232Z > Task :expo-log-box:syncReleaseLibJars
+2026-12-10T15:33:43.2750793Z > Task :expo-log-box:bundleReleaseLocalLintAar
+2026-12-10T15:33:43.2802720Z > Task :expo-modules-core:extractReleaseAnnotations
+2026-12-10T15:33:43.2804156Z > Task :expo-modules-core:mergeReleaseConsumerProguardFiles
+2026-12-10T15:33:43.2832427Z > Task :expo-modules-core:mergeReleaseJavaResource
+2026-12-10T15:33:43.8753487Z > Task :expo-modules-core:syncReleaseLibJars
+2026-12-10T15:33:43.8782352Z > Task :expo-modules-core:bundleReleaseLocalLintAar
+2026-12-10T15:33:44.0749049Z > Task :expo-dom-webview:extractReleaseAnnotations
+2026-12-10T15:33:44.0774014Z > Task :expo-dom-webview:mergeReleaseConsumerProguardFiles
+2026-12-10T15:33:44.0822828Z > Task :expo-dom-webview:mergeReleaseJavaResource
+2026-12-10T15:33:44.0872997Z > Task :expo-dom-webview:syncReleaseLibJars
+2026-12-10T15:33:44.0898433Z > Task :expo-dom-webview:bundleReleaseLocalLintAar
+2026-12-10T15:33:44.0932599Z > Task :expo-constants:extractReleaseAnnotations
+2026-12-10T15:33:44.1012948Z > Task :expo-constants:mergeReleaseConsumerProguardFiles
+2026-12-10T15:33:44.1042623Z > Task :expo-constants:mergeReleaseJavaResource
+2026-12-10T15:33:44.1068850Z > Task :expo-constants:syncReleaseLibJars
+2026-12-10T15:33:44.1772966Z > Task :expo-constants:bundleReleaseLocalLintAar
+2026-12-10T15:33:44.1802855Z > Task :expo-constants:lintVitalAnalyzeRelease SKIPPED
+2026-12-10T15:33:44.1838797Z > Task :expo-dom-webview:lintVitalAnalyzeRelease SKIPPED
+2026-12-10T15:33:44.1899435Z > Task :expo-log-box:lintVitalAnalyzeRelease SKIPPED
+2026-12-10T15:33:44.1942926Z > Task :expo-modules-core:lintVitalAnalyzeRelease SKIPPED
+2026-12-10T15:33:44.2000712Z > Task :expo-constants:generateReleaseLintVitalModel
+2026-12-10T15:33:44.2002133Z > Task :expo-dom-webview:generateReleaseLintVitalModel
+2026-12-10T15:33:44.2003131Z > Task :expo-log-box:generateReleaseLintVitalModel
+2026-12-10T15:33:44.2753519Z > Task :expo-modules-core:generateReleaseLintVitalModel
+2026-12-10T15:33:45.5743474Z
+2026-12-10T15:33:45.5753102Z > Task :expo:compileReleaseKotlin
+2026-12-10T15:33:45.5756867Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/ExpoModulesPackage.kt:34:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+2026-12-10T15:33:45.5761887Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/ReactActivityDelegateWrapper.kt:22:8 'class ReactInstanceManager : Any' is deprecated. Deprecated in Java.
+2026-12-10T15:33:45.5766982Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/ReactActivityDelegateWrapper.kt:103:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+2026-12-10T15:33:45.5772017Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/ReactActivityDelegateWrapper.kt:103:43 'class ReactInstanceManager : Any' is deprecated. Deprecated in Java.
+2026-12-10T15:33:45.5776795Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/ReactActivityDelegateWrapper.kt:104:21 'val reactInstanceManager: ReactInstanceManager' is deprecated. Deprecated in Java.
+2026-12-10T15:33:45.5783236Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/fetch/ExpoFetchModule.kt:15:8 'class NativeArrayBuffer : Destructible' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:45.5787679Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/fetch/ExpoFetchModule.kt:33:39 'constructor(reactContext: ReactContext): ForwardingCookieHandler' is deprecated. Use the default constructor.
+2026-12-10T15:33:45.5792211Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/fetch/ExpoFetchModule.kt:117:27 'constructor(byteBuffer: ByteBuffer): NativeArrayBuffer' is deprecated. Use ArrayBuffer instead.
+2026-12-10T15:33:45.5796969Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/fetch/NativeResponse.kt:45:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+2026-12-10T15:33:45.5801204Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/node_modules/expo/android/src/main/java/expo/modules/fetch/NativeResponse.kt:47:11 'fun deallocate(): Unit' is deprecated. Use sharedObjectDidRelease() instead.
+2026-12-10T15:33:45.5802999Z
+2026-12-10T15:33:45.5803622Z > Task :expo:compileReleaseJavaWithJavac NO-SOURCE
+2026-12-10T15:33:45.5804921Z > Task :expo:mergeReleaseGeneratedProguardFiles
+2026-12-10T15:33:45.5805878Z > Task :expo:exportReleaseConsumerProguardFiles
+2026-12-10T15:33:45.5807459Z > Task :expo:bundleLibCompileToJarRelease
+2026-12-10T15:33:45.5808344Z > Task :expo:bundleLibRuntimeToJarRelease
+2026-12-10T15:33:45.5809164Z > Task :expo:processReleaseJavaRes
+2026-12-10T15:33:45.6763247Z > Task :expo:createFullJarRelease
+2026-12-10T15:33:46.0745464Z > Task :expo:generateReleaseLintModel
+2026-12-10T15:33:46.2746458Z > Task :expo:extractReleaseAnnotations
+2026-12-10T15:33:46.2767484Z > Task :expo:mergeReleaseConsumerProguardFiles
+2026-12-10T15:33:46.2788104Z > Task :expo:mergeReleaseJavaResource
+2026-12-10T15:33:46.2832671Z > Task :expo:syncReleaseLibJars
+2026-12-10T15:33:46.3763302Z > Task :expo:bundleReleaseLocalLintAar
+2026-12-10T15:33:46.3792539Z > Task :expo:lintVitalAnalyzeRelease SKIPPED
+2026-12-10T15:33:46.3802985Z > Task :expo:generateReleaseLintVitalModel
+2026-12-10T15:33:46.7743925Z
+2026-12-10T15:33:46.7745348Z > Task :app:compileReleaseKotlin
+2026-12-10T15:33:46.7750004Z w: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/app/src/main/java/jp/shijimiworks/schoolflow/preview/MainActivity.kt:36:20 'constructor(activity: ReactActivity, mainComponentName: String, fabricEnabled: Boolean): DefaultReactActivityDelegate' is deprecated. Creating DefaultReactActivityDelegate with flags is deprecated.
+2026-12-10T15:33:47.0752180Z
+2026-12-10T15:33:47.0783070Z > Task :app:compileReleaseJavaWithJavac
+2026-12-10T15:33:47.2753259Z > Task :app:mergeReleaseGeneratedProguardFiles
+2026-12-10T15:33:47.2762356Z > Task :app:processReleaseJavaRes
+2026-12-10T15:33:47.6763413Z > Task :app:expandReleaseArtProfileWildcards
+2026-12-10T15:33:48.2763647Z > Task :app:mergeReleaseJavaResource
+2026-12-10T15:33:49.3743854Z > Task :app:generateReleaseLintVitalReportModel
+2026-12-10T15:34:06.8792941Z > Task :app:lintVitalAnalyzeRelease
+2026-12-10T15:34:07.0744389Z > Task :app:lintVitalReportRelease
+2026-12-10T15:34:07.0782578Z > Task :app:lintVitalRelease
+2026-12-10T15:34:19.3763084Z > Task :app:minifyReleaseWithR8
+2026-12-10T15:35:43.5743913Z > Task :app:compileReleaseArtProfile
+2026-12-10T15:35:44.4753165Z > Task :app:packageRelease
+2026-12-10T15:35:44.4753928Z > Task :app:createReleaseApkListingFileRedirect
+2026-12-10T15:35:44.4754628Z > Task :app:assembleRelease
+2026-12-10T15:35:44.4756164Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/native-build-1796916315824.json
+2026-12-10T15:35:44.4757013Z
+2026-12-10T15:35:44.4758781Z [Incubating] Problems report is available at: file:///home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/apps/mobile/android/build/reports/problems/problems-report.html
+2026-12-10T15:35:44.4760006Z
+2026-12-10T15:35:44.4760816Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-10T15:35:44.4761636Z
+2026-12-10T15:35:44.4762887Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-10T15:35:44.4763772Z
+2026-12-10T15:35:44.4765197Z For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-10T15:35:44.4766203Z
+2026-12-10T15:35:44.4766993Z BUILD SUCCESSFUL in 10m 32s
+2026-12-10T15:35:44.4767631Z 324 actionable tasks: 324 executed
+2026-12-10T15:35:44.9842729Z ##[group]Run mkdir -p .local/mobile-builds
+2026-12-10T15:35:44.9843194Z mkdir -p .local/mobile-builds
+2026-12-10T15:35:44.9843836Z cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk .local/mobile-builds/SchoolFlow-preview.apk
+2026-12-10T15:35:44.9844907Z python3 scripts/verify-mobile-apk.py .local/mobile-builds/SchoolFlow-preview.apk --source-commit "$GITHUB_SHA" --output .local/mobile-builds/android-build.json
+2026-12-10T15:35:45.0091095Z shell: /usr/bin/bash -e {0}
+2026-12-10T15:35:45.0091415Z env:
+2026-12-10T15:35:45.0091947Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:35:45.0092231Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:35:45.0092498Z   CI: 1
+2026-12-10T15:35:45.0093122Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:35:45.0093684Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:35:45.0094132Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-10T15:35:45.0094538Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-10T15:35:45.0094906Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-10T15:35:45.0095249Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-10T15:35:45.0095584Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-10T15:35:45.0095941Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-10T15:35:45.0096455Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-10T15:35:45.0096981Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-10T15:35:45.0097352Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-10T15:35:45.0097694Z ##[endgroup]
+2026-12-10T15:35:46.0435759Z {"status": "PASS", "report": ".local/mobile-builds/android-build.json", "error": null}
+2026-12-10T15:35:46.0600652Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T15:35:46.0601014Z with:
+2026-12-10T15:35:46.0601674Z   name: SchoolFlow-android-preview-ebdba593d1fe9c46e010e9ad4ced0063c137bcb3
+2026-12-10T15:35:46.0602262Z   path: .local/mobile-builds/
+2026-12-10T15:35:46.0602578Z   if-no-files-found: error
+2026-12-10T15:35:46.0602872Z   retention-days: 30
+2026-12-10T15:35:46.0603161Z   compression-level: 6
+2026-12-10T15:35:46.0603462Z   overwrite: false
+2026-12-10T15:35:46.0603733Z   include-hidden-files: false
+2026-12-10T15:35:46.0604026Z env:
+2026-12-10T15:35:46.0604268Z   SCHOOLFLOW_MODE: demo
+2026-12-10T15:35:46.0604542Z   EXPO_NO_DOTENV: 1
+2026-12-10T15:35:46.0604804Z   CI: 1
+2026-12-10T15:35:46.0605172Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:35:46.0605723Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-10T15:35:46.0606179Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-10T15:35:46.0606599Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-10T15:35:46.0606982Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-10T15:35:46.0607340Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-10T15:35:46.0607685Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-10T15:35:46.0608034Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-10T15:35:46.0608539Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-10T15:35:46.0609070Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-10T15:35:46.0609452Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-10T15:35:46.0609783Z ##[endgroup]
+2026-12-10T15:35:46.2472746Z (node:6045) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T15:35:46.2475012Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T15:35:46.2675774Z With the provided path, there will be 2 files uploaded
+2026-12-10T15:35:46.2681071Z Artifact name is valid!
+2026-12-10T15:35:46.2682351Z Root directory input is valid!
+2026-12-10T15:35:46.5958771Z Beginning upload of artifact content to blob storage
+2026-12-10T15:35:47.1570387Z (node:6045) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T15:35:47.9411155Z Uploaded bytes 8388608
+2026-12-10T15:35:48.4021919Z Uploaded bytes 16777216
+2026-12-10T15:35:48.7602892Z Uploaded bytes 25165824
+2026-12-10T15:35:49.1479907Z Uploaded bytes 31001028
+2026-12-10T15:35:49.2100887Z Finished uploading artifact content to blob storage!
+2026-12-10T15:35:49.2103107Z SHA256 digest of uploaded artifact zip is 2ff7aa807db8e2a0ff335bb6178d65ba9a396c0523a4ec0c793a18d2783802f6
+2026-12-10T15:35:49.2104230Z Finalizing artifact upload
+2026-12-10T15:35:49.6739504Z Artifact SchoolFlow-android-preview-ebdba593d1fe9c46e010e9ad4ced0063c137bcb3.zip successfully finalized. Artifact ID 16420953481
+2026-12-10T15:35:49.6743169Z Artifact SchoolFlow-android-preview-ebdba593d1fe9c46e010e9ad4ced0063c137bcb3 has been successfully uploaded! Final size is 31001028 bytes. Artifact ID is 16420953481
+2026-12-10T15:35:49.6745938Z Artifact download URL: https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48579868299/artifacts/16420953481
+2026-12-10T15:35:49.7090554Z Post job cleanup.
+2026-12-10T15:35:49.9851576Z In post-action step
+2026-12-10T15:35:49.9864657Z ##[group]Stopping Gradle daemons
+2026-12-10T15:35:49.9866659Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-9.4.1-bin/arn2x92ynaizyzdaamcbpbhtj/gradle-9.4.1
+2026-12-10T15:35:49.9882662Z [command]/home/runner/.gradle/wrapper/dists/gradle-9.4.1-bin/arn2x92ynaizyzdaamcbpbhtj/gradle-9.4.1/bin/gradle --stop
+2026-12-10T15:35:50.8380246Z No Gradle daemons are running.
+2026-12-10T15:35:50.8649874Z ##[endgroup]
+2026-12-10T15:35:50.8684716Z ##[group]Provision Gradle >= 9.4.1
+2026-12-10T15:35:53.9756294Z Gradle version 9.9.3 is available at /usr/bin/gradle and >= 9.4.1. Not installing.
+2026-12-10T15:35:53.9757141Z ##[endgroup]
+2026-12-10T15:35:53.9760204Z ##[group]Executing Gradle to clean up caches
+2026-12-10T15:35:53.9761008Z Cleaning up caches last used before 1796916279156
+2026-12-10T15:35:53.9765007Z [command]/usr/bin/gradle -g /home/runner/.gradle -I init.gradle --info --no-daemon --no-scan --build-cache -DGITHUB_DEPENDENCY_GRAPH_ENABLED=false -DGRADLE_ACTIONS_SKIP_BUILD_RESULT_CAPTURE=true noop
+2026-12-10T15:35:54.4113333Z Initialized native services in: /home/runner/.gradle/native
+2026-12-10T15:35:54.4137225Z Initialized jansi services in: /home/runner/.gradle/native
+2026-12-10T15:35:54.6502989Z The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+2026-12-10T15:35:54.6503803Z
+2026-12-10T15:35:54.9505198Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-10T15:35:55.0528761Z Starting process 'Gradle build daemon'. Working directory: /home/runner/.gradle/daemon/9.9.3 Command: /usr/lib/jvm/temurin-17-jdk-amd64/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -XX:MaxMetaspaceSize=384m -XX:+HeapDumpOnOutOfMemoryError -Xms256m -Xmx512m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant -cp /usr/share/gradle-9.9.3/lib/gradle-daemon-main-9.9.3.jar -javaagent:/usr/share/gradle-9.9.3/lib/agents/gradle-instrumentation-agent-9.9.3.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.9.3
+2026-12-10T15:35:55.1500555Z Successfully started process 'Gradle build daemon'
+2026-12-10T15:35:59.4501193Z An attempt to start the daemon took 4.529 secs.
+2026-12-10T15:35:59.5501940Z The client will now receive all logging from the daemon (pid: 6181). The daemon log file: /home/runner/.gradle/daemon/9.9.3/daemon-6181.out.log
+2026-12-10T15:35:59.5503909Z Daemon will be stopped at the end of the build
+2026-12-10T15:36:00.7500403Z Using 4 worker leases.
+2026-12-10T15:36:00.9503631Z Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, isolatedProjectsDiagnostics=false, isolatedProjectsDangerouslyIgnoreProblems=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, vintage=true}
+2026-12-10T15:36:01.9502714Z Received JVM installation metadata from '/usr/lib/jvm/temurin-17-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64, JAVA_VERSION=17.0.21.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=17.0.21.1+2, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=17.0.21.1+2, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+2026-12-10T15:36:02.3500077Z Watching the file system is configured to be enabled if available
+2026-12-10T15:36:02.4502943Z Now considering [/home/runner/work/_temp/dummy-cleanup-project] as hierarchies to watch
+2026-12-10T15:36:02.4504399Z File system watching is active
+2026-12-10T15:36:03.0503164Z Caching disabled for Groovy DSL script compilation (cp_init) because:
+2026-12-10T15:36:03.0503788Z   Build cache is disabled
+2026-12-10T15:36:03.0504144Z   Not worth caching.
+2026-12-10T15:36:03.0505042Z Compiling initialization script '/home/runner/work/_temp/dummy-cleanup-project/init.gradle' using SubsetScriptTransformer.
+2026-12-10T15:36:04.1526550Z Caching disabled for Groovy DSL script compilation (init) because:
+2026-12-10T15:36:04.1533867Z   Build cache is disabled
+2026-12-10T15:36:04.1534630Z   Not worth caching.
+2026-12-10T15:36:04.1536323Z Compiling initialization script '/home/runner/work/_temp/dummy-cleanup-project/init.gradle' using BuildScriptTransformer.
+2026-12-10T15:36:04.9513212Z gradle/actions: Not capturing build results
+2026-12-10T15:36:05.2502243Z Starting Build
+2026-12-10T15:36:05.2504022Z Settings evaluated using settings file '/home/runner/work/_temp/dummy-cleanup-project/settings.gradle'.
+2026-12-10T15:36:05.3504750Z Using local directory build cache for the root build (location = /home/runner/.gradle/caches/build-cache-1, remove unused entries = older than 2026-12-10 15:24:39 UTC).
+2026-12-10T15:36:05.4500871Z Projects loaded. Root project using build file '/home/runner/work/_temp/dummy-cleanup-project/build.gradle'.
+2026-12-10T15:36:05.4504643Z Included projects: [root project 'dummy-cleanup-project']
+2026-12-10T15:36:05.7506656Z
+2026-12-10T15:36:05.7523794Z > Configure project :
+2026-12-10T15:36:05.7543389Z Evaluating root project 'dummy-cleanup-project' using build file '/home/runner/work/_temp/dummy-cleanup-project/build.gradle'.
+2026-12-10T15:36:05.7546369Z All projects evaluated.
+2026-12-10T15:36:05.7547100Z Task name matched 'noop'
+2026-12-10T15:36:05.7547974Z Selected primary task 'noop' from project :
+2026-12-10T15:36:05.7549305Z Tasks to be executed: [task ':noop']
+2026-12-10T15:36:05.7550134Z Tasks that were excluded: []
+2026-12-10T15:36:05.8510172Z Resolve mutations for :noop (Thread[Execution worker,5,main]) started.
+2026-12-10T15:36:05.8519827Z :noop (Thread[Execution worker,5,main]) started.
+2026-12-10T15:36:05.8520555Z
+2026-12-10T15:36:05.8521107Z > Task :noop UP-TO-DATE
+2026-12-10T15:36:05.8522194Z Skipping task ':noop' as it has no actions.
+2026-12-10T15:36:05.9523095Z
+2026-12-10T15:36:05.9538224Z BUILD SUCCESSFUL in 11s
+2026-12-10T15:36:05.9539857Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.3/userguide/configuration_cache_enabling.html
+2026-12-10T15:36:05.9543372Z Build cache (/home/runner/.gradle/caches/build-cache-1) removing files not accessed on or after Thu Dec 10 15:24:39 UTC 2026.
+2026-12-10T15:36:05.9545104Z Build cache (/home/runner/.gradle/caches/build-cache-1) cleanup deleted 0 files/directories.
+2026-12-10T15:36:05.9546819Z Build cache (/home/runner/.gradle/caches/build-cache-1) cleaned up in 0.002 secs.
+2026-12-10T15:36:05.9548339Z jars (/home/runner/.gradle/caches/jars-9) cleanup deleted 0 files/directories.
+2026-12-10T15:36:05.9549953Z jars (/home/runner/.gradle/caches/jars-9) removing files not accessed on or after Thu Dec 10 15:24:39 UTC 2026.
+2026-12-10T15:36:05.9551131Z jars (/home/runner/.gradle/caches/jars-9) cleanup deleted 1 files/directories.
+2026-12-10T15:36:05.9552687Z jars (/home/runner/.gradle/caches/jars-9) cleaned up in 0.016 secs.
+2026-12-10T15:36:05.9553561Z groovy-dsl removing files not accessed on or after Thu Dec 10 15:24:39 UTC 2026.
+2026-12-10T15:36:05.9554597Z groovy-dsl cleanup deleted 0 files/directories.
+2026-12-10T15:36:05.9555376Z groovy-dsl cleaned up in 0.008 secs.
+2026-12-10T15:36:05.9556851Z artifact cache (/home/runner/.gradle/caches/modules-2) cleanup deleted 0 files/directories.
+2026-12-10T15:36:05.9558328Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/resources-2.1] cleanup deleted 0 files/directories.
+2026-12-10T15:36:05.9561054Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/resources-2.1] removing files not accessed on or after Thu Dec 10 15:24:39 UTC 2026.
+2026-12-10T15:36:05.9563241Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/resources-2.1] cleanup deleted 0 files/directories.
+2026-12-10T15:36:05.9565006Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/files-2.1] cleanup deleted 0 files/directories.
+2026-12-10T15:36:05.9567450Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/files-2.1] removing files not accessed on or after Thu Dec 10 15:24:39 UTC 2026.
+2026-12-10T15:36:06.1510482Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/files-2.1] cleanup deleted 0 files/directories.
+2026-12-10T15:36:06.1543664Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/metadata-2.107] cleanup deleted 0 files/directories.
+2026-12-10T15:36:06.1545683Z artifact cache (/home/runner/.gradle/caches/modules-2) cleanup deleted 0 files/directories.
+2026-12-10T15:36:06.1547114Z artifact cache (/home/runner/.gradle/caches/modules-2) cleaned up in 0.18 secs.
+2026-12-10T15:36:06.2981251Z ##[endgroup]
+2026-12-10T15:36:06.2982302Z ##[group]Caching Gradle state
+2026-12-10T15:36:06.7339175Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --files-from manifest.txt --use-compress-program zstdmt
+2026-12-10T15:36:06.7823933Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --files-from manifest.txt --use-compress-program zstdmt
+2026-12-10T15:36:06.8207008Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --files-from manifest.txt --use-compress-program zstdmt
+2026-12-10T15:36:07.2976949Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --files-from manifest.txt --use-compress-program zstdmt
+2026-12-10T15:36:07.4493681Z Sent 171171 of 171171 (100.0%), 0.4 MBs/sec
+2026-12-10T15:36:07.5214862Z Sent 297638 of 297638 (100.0%), 0.7 MBs/sec
+2026-12-10T15:36:07.6783350Z Sent 224446 of 224446 (100.0%), 0.6 MBs/sec
+2026-12-10T15:36:07.6869092Z Saved cache entry with key gradle-instrumented-jars-v1-63252afeb00cd21be1b43543deecf180 from /home/runner/.gradle/caches/jars-*/*/ in 984ms
+2026-12-10T15:36:07.7269757Z Saved cache entry with key gradle-groovy-dsl-v1-e8044ce5def58cd9a1c0f1e73316afa3 from /home/runner/.gradle/caches/*/groovy-dsl/*/ in 968ms
+2026-12-10T15:36:07.9764843Z Saved cache entry with key gradle-kotlin-dsl-v1-63db5044c6ed7f57467f6042f6b1709a from /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 1253ms
+2026-12-10T15:36:09.0300661Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --files-from manifest.txt --use-compress-program zstdmt
+2026-12-10T15:36:10.4723338Z Sent 0 of 734834266 (0.0%), 0.0 MBs/sec
+2026-12-10T15:36:11.4673477Z Sent 402653184 of 734834266 (54.8%), 191.4 MBs/sec
+2026-12-10T15:36:12.4713977Z Sent 536870912 of 734834266 (73.1%), 170.3 MBs/sec
+2026-12-10T15:36:12.6943716Z Sent 734834266 of 734834266 (100.0%), 216.9 MBs/sec
+2026-12-10T15:36:12.9947975Z Saved cache entry with key gradle-dependencies-v1-da4328a6ac034a04f661720892618869 from /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 6314ms
+2026-12-10T15:36:15.8393184Z Sent 0 of 400092609 (0.0%), 0.0 MBs/sec
+2026-12-10T15:36:16.8329167Z Sent 332983745 of 400092609 (83.2%), 158.7 MBs/sec
+2026-12-10T15:36:16.9234111Z Sent 400092609 of 400092609 (100.0%), 182.4 MBs/sec
+2026-12-10T15:36:17.1781313Z Saved cache entry with key gradle-transforms-v1-ccebdfe989a3405bf084fc69db81c843 from /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 9323ms
+2026-12-10T15:36:18.9360919Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --files-from manifest.txt --use-compress-program zstdmt
+2026-12-10T15:36:20.0757432Z Sent 3341029 of 3341029 (100.0%), 4.7 MBs/sec
+2026-12-10T15:36:20.4185745Z Saved cache entry with key gradle-home-v1|Linux-X64|android-build[4aff278bfbd3f195d289b3371abc9daa]-ebdba593d1fe9c46e010e9ad4ced0063c137bcb3 from /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 1498ms
+2026-12-10T15:36:20.4187147Z ##[endgroup]
+2026-12-10T15:36:20.4193951Z Generating Job Summary
+2026-12-10T15:36:20.4207993Z Completed post-action step
+2026-12-10T15:36:20.4543979Z Post job cleanup.
+2026-12-10T15:36:20.6005637Z (node:6290) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T15:36:20.6006675Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T15:36:20.6181810Z Post job cleanup.
+2026-12-10T15:36:20.7544032Z (node:6298) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T15:36:20.7545775Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T15:36:20.7855742Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --files-from manifest.txt --use-compress-program zstdmt
+2026-12-10T15:36:21.8800598Z (node:6298) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T15:36:22.8674532Z Sent 0 of 314906255 (0.0%), 0.0 MBs/sec
+2026-12-10T15:36:23.6067881Z Sent 314906255 of 314906255 (100.0%), 172.4 MBs/sec
+2026-12-10T15:36:23.9040667Z Cache saved with the key: node-cache-Linux-x64-npm-8503e1a7788855eaf7ff3ad9767ebccffeec34afc01b3500e0e7c168ca9f99f2
+2026-12-10T15:36:23.9265653Z Post job cleanup.
+2026-12-10T15:36:24.0202708Z [command]/usr/bin/git version
+2026-12-10T15:36:24.0280301Z git version 2.56.1
+2026-12-10T15:36:24.0328306Z Temporarily overriding HOME='/home/runner/work/_temp/54d0a517-ceda-4eeb-aecf-249e92335849' before making global git config changes
+2026-12-10T15:36:24.0330360Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T15:36:24.0335030Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow
+2026-12-10T15:36:24.0402381Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T15:36:24.0441830Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T15:36:24.0765867Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T15:36:24.0797839Z http.https://github.com/.extraheader
+2026-12-10T15:36:24.0826044Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T15:36:24.0866548Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T15:36:24.1241980Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T15:36:24.1300046Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T15:36:24.1764050Z Cleaning up orphan processes
+2026-12-10T15:36:24.2257868Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/setup-node@v4, actions/upload-artifact@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

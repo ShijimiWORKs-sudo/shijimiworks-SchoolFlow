@@ -1,0 +1,580 @@
+validate	Set up job	﻿2026-12-10T15:59:40.7118135Z Current runner version: '2.338.2'
+validate	Set up job	2026-12-10T15:59:40.7171850Z ##[group]Runner Image Provisioner
+validate	Set up job	2026-12-10T15:59:40.7172814Z Hosted Compute Agent
+validate	Set up job	2026-12-10T15:59:40.7173382Z Version: 20261207.648
+validate	Set up job	2026-12-10T15:59:40.7173973Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+validate	Set up job	2026-12-10T15:59:40.7174697Z Build Date: 2026-12-07T12:11:09Z
+validate	Set up job	2026-12-10T15:59:40.7175937Z Worker ID: {b4e083d5-f7e4-4c61-a72f-878f420712f8}
+validate	Set up job	2026-12-10T15:59:40.7176702Z Region: eastus
+validate	Set up job	2026-12-10T15:59:40.7177214Z Cloud: Azure
+validate	Set up job	2026-12-10T15:59:40.7177699Z ##[endgroup]
+validate	Set up job	2026-12-10T15:59:40.7179147Z ##[group]Operating System
+validate	Set up job	2026-12-10T15:59:40.7179805Z Microsoft Windows Server 2025
+validate	Set up job	2026-12-10T15:59:40.7180401Z 10.0.26100
+validate	Set up job	2026-12-10T15:59:40.7180911Z Datacenter
+validate	Set up job	2026-12-10T15:59:40.7181412Z ##[endgroup]
+validate	Set up job	2026-12-10T15:59:40.7181940Z ##[group]Runner Image
+validate	Set up job	2026-12-10T15:59:40.7182547Z Image: windows-2025-vs2026
+validate	Set up job	2026-12-10T15:59:40.7183110Z Version: 20261207.335.1
+validate	Set up job	2026-12-10T15:59:40.7184230Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+validate	Set up job	2026-12-10T15:59:40.7186365Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+validate	Set up job	2026-12-10T15:59:40.7187453Z ##[endgroup]
+validate	Set up job	2026-12-10T15:59:40.7188549Z ##[group]GITHUB_TOKEN Permissions
+validate	Set up job	2026-12-10T15:59:40.7190474Z Contents: read
+validate	Set up job	2026-12-10T15:59:40.7191094Z Metadata: read
+validate	Set up job	2026-12-10T15:59:40.7191696Z ##[endgroup]
+validate	Set up job	2026-12-10T15:59:40.7194606Z Secret source: Actions
+validate	Set up job	2026-12-10T15:59:40.7196015Z Cache mode: write
+validate	Set up job	2026-12-10T15:59:40.7196839Z Prepare workflow directory
+validate	Set up job	2026-12-10T15:59:40.7614561Z Prepare all required actions
+validate	Set up job	2026-12-10T15:59:40.7671476Z Getting action download info
+validate	Set up job	2026-12-10T15:59:41.0559767Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+validate	Set up job	2026-12-10T15:59:41.2110277Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+validate	Set up job	2026-12-10T15:59:41.4004955Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+validate	Set up job	2026-12-10T15:59:41.7161060Z Complete job name: validate
+validate	Run actions/checkout@v4	﻿2026-12-10T15:59:41.9338291Z ##[group]Run actions/checkout@v4
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9339735Z with:
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9340356Z   repository: ShijimiWORKs-sudo/shijimiworks-SchoolFlow
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9345645Z   token: ***
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9346118Z   ssh-strict: true
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9346587Z   ssh-user: git
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9347060Z   persist-credentials: true
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9347591Z   clean: true
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9348068Z   sparse-checkout-cone-mode: true
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9348643Z   fetch-depth: 1
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9349097Z   fetch-tags: false
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9349569Z   show-progress: true
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9350052Z   lfs: false
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9350482Z   submodules: false
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9350977Z   set-safe-directory: true
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9351533Z   allow-unsafe-pr-checkout: false
+validate	Run actions/checkout@v4	2026-12-10T15:59:41.9352458Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.0836911Z Syncing repository: ShijimiWORKs-sudo/shijimiworks-SchoolFlow
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.0838942Z ##[group]Getting Git version info
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.0839896Z Working directory is 'D:\a\shijimiworks-SchoolFlow\shijimiworks-SchoolFlow'
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.1939739Z [command]"C:\Program Files\Git\bin\git.exe" version
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.8159472Z git version 2.56.1.windows.2
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.8205638Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.8225821Z Temporarily overriding HOME='D:\a\_temp\8104cfc9-10a6-4713-aed2-5c2f8cc728c3' before making global git config changes
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.8228170Z Adding repository directory to the temporary git global config as a safe directory
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.8236709Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\shijimiworks-SchoolFlow\shijimiworks-SchoolFlow
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.9041444Z Deleting the contents of 'D:\a\shijimiworks-SchoolFlow\shijimiworks-SchoolFlow'
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.9047743Z ##[group]Initializing the repository
+validate	Run actions/checkout@v4	2026-12-10T15:59:42.9056923Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\shijimiworks-SchoolFlow\shijimiworks-SchoolFlow
+validate	Run actions/checkout@v4	2026-12-10T15:59:43.0094078Z Initialized empty Git repository in D:/a/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow/.git/
+validate	Run actions/checkout@v4	2026-12-10T15:59:43.0139129Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow
+validate	Run actions/checkout@v4	2026-12-10T15:59:43.0966954Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-10T15:59:43.0968981Z ##[group]Disabling automatic garbage collection
+validate	Run actions/checkout@v4	2026-12-10T15:59:43.0976862Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+validate	Run actions/checkout@v4	2026-12-10T15:59:43.1443936Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-10T15:59:43.1446486Z ##[group]Setting up auth
+validate	Run actions/checkout@v4	2026-12-10T15:59:43.1458667Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+validate	Run actions/checkout@v4	2026-12-10T15:59:43.1859513Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+validate	Run actions/checkout@v4	2026-12-10T15:59:45.1787129Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+validate	Run actions/checkout@v4	2026-12-10T15:59:45.2200547Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+validate	Run actions/checkout@v4	2026-12-10T15:59:45.7966102Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+validate	Run actions/checkout@v4	2026-12-10T15:59:45.8353456Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+validate	Run actions/checkout@v4	2026-12-10T15:59:46.4316660Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+validate	Run actions/checkout@v4	2026-12-10T15:59:46.4712977Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-10T15:59:46.4714675Z ##[group]Fetching the repository
+validate	Run actions/checkout@v4	2026-12-10T15:59:46.4728515Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d8558c638a95cc71ea2ce17f05d94cf55a03b292:refs/remotes/origin/work/schoolflow-mobile-preview
+validate	Run actions/checkout@v4	2026-12-10T15:59:47.8880362Z From https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow
+validate	Run actions/checkout@v4	2026-12-10T15:59:47.8881777Z  * [new ref]         d8558c638a95cc71ea2ce17f05d94cf55a03b292 -> origin/work/schoolflow-mobile-preview
+validate	Run actions/checkout@v4	2026-12-10T15:59:47.8919856Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-10T15:59:47.8920446Z ##[group]Determining the checkout info
+validate	Run actions/checkout@v4	2026-12-10T15:59:47.8924178Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-10T15:59:47.8938069Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+validate	Run actions/checkout@v4	2026-12-10T15:59:47.9648754Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+validate	Run actions/checkout@v4	2026-12-10T15:59:48.0039988Z ##[group]Checking out the ref
+validate	Run actions/checkout@v4	2026-12-10T15:59:48.0050122Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B work/schoolflow-mobile-preview refs/remotes/origin/work/schoolflow-mobile-preview
+validate	Run actions/checkout@v4	2026-12-10T15:59:48.1693674Z Switched to a new branch 'work/schoolflow-mobile-preview'
+validate	Run actions/checkout@v4	2026-12-10T15:59:48.1882347Z branch 'work/schoolflow-mobile-preview' set up to track 'origin/work/schoolflow-mobile-preview'.
+validate	Run actions/checkout@v4	2026-12-10T15:59:48.1927914Z ##[endgroup]
+validate	Run actions/checkout@v4	2026-12-10T15:59:48.2484078Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+validate	Run actions/checkout@v4	2026-12-10T15:59:48.2842884Z d8558c638a95cc71ea2ce17f05d94cf55a03b292
+validate	Run actions/setup-node@v4	﻿2026-12-10T15:59:48.3390059Z ##[group]Run actions/setup-node@v4
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.3390419Z with:
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.3390606Z   node-version: 24
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.3391358Z   cache: npm
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.3391567Z   always-auth: false
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.3391778Z   check-latest: false
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.3394262Z   token: ***
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.3394477Z ##[endgroup]
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.5328058Z Found in cache @ C:\hostedtoolcache\windows\node\24.23.0\x64
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.5338315Z (node:2940) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.5339035Z (Use `node --trace-deprecation ...` to show where the warning was created)
+validate	Run actions/setup-node@v4	2026-12-10T15:59:48.5344720Z ##[group]Environment details
+validate	Run actions/setup-node@v4	2026-12-10T15:59:54.8394497Z node: v24.23.0
+validate	Run actions/setup-node@v4	2026-12-10T15:59:54.8394792Z npm: 11.21.3
+validate	Run actions/setup-node@v4	2026-12-10T15:59:54.8394967Z yarn: 1.22.22
+validate	Run actions/setup-node@v4	2026-12-10T15:59:54.8395857Z ##[endgroup]
+validate	Run actions/setup-node@v4	2026-12-10T15:59:54.9294554Z [command]C:\Windows\system32\cmd.exe /D /S /C "C:\hostedtoolcache\windows\node\24.23.0\x64\npm.cmd config get cache"
+validate	Run actions/setup-node@v4	2026-12-10T15:59:55.7921990Z C:\npm\cache
+validate	Run actions/setup-node@v4	2026-12-10T15:59:56.1000396Z Cache hit for: node-cache-Windows-x64-npm-8503e1a7788855eaf7ff3ad9767ebccffeec34afc01b3500e0e7c168ca9f99f2
+validate	Run actions/setup-node@v4	2026-12-10T15:59:56.1124607Z (node:2940) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+validate	Run actions/setup-node@v4	2026-12-10T15:59:57.1797304Z Received 142606336 of 330205398 (43.2%), 134.7 MBs/sec
+validate	Run actions/setup-node@v4	2026-12-10T15:59:58.1029894Z Received 330205398 of 330205398 (100.0%), 162.3 MBs/sec
+validate	Run actions/setup-node@v4	2026-12-10T15:59:58.1033374Z Cache Size: ~315 MB (330205398 B)
+validate	Run actions/setup-node@v4	2026-12-10T15:59:58.1127571Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/adc62e21-a9ce-4692-98f9-8eabec038a71/cache.tzst -P -C D:/a/shijimiworks-SchoolFlow/shijimiworks-SchoolFlow --force-local --use-compress-program "zstd -d"
+validate	Run actions/setup-node@v4	2026-12-10T16:00:02.8193479Z Cache restored successfully
+validate	Run actions/setup-node@v4	2026-12-10T16:00:02.8388985Z Cache restored from key: node-cache-Windows-x64-npm-8503e1a7788855eaf7ff3ad9767ebccffeec34afc01b3500e0e7c168ca9f99f2
+validate	Run actions/setup-python@v5	﻿2026-12-10T16:00:02.9311588Z ##[group]Run actions/setup-python@v5
+validate	Run actions/setup-python@v5	2026-12-10T16:00:02.9312502Z with:
+validate	Run actions/setup-python@v5	2026-12-10T16:00:02.9312851Z   python-version: 3.12
+validate	Run actions/setup-python@v5	2026-12-10T16:00:02.9313198Z   check-latest: false
+validate	Run actions/setup-python@v5	2026-12-10T16:00:02.9317666Z   token: ***
+validate	Run actions/setup-python@v5	2026-12-10T16:00:02.9317979Z   update-environment: true
+validate	Run actions/setup-python@v5	2026-12-10T16:00:02.9318343Z   allow-prereleases: false
+validate	Run actions/setup-python@v5	2026-12-10T16:00:02.9318683Z   freethreaded: false
+validate	Run actions/setup-python@v5	2026-12-10T16:00:02.9318992Z ##[endgroup]
+validate	Run actions/setup-python@v5	2026-12-10T16:00:03.1058255Z ##[group]Installed versions
+validate	Run actions/setup-python@v5	2026-12-10T16:00:03.1380839Z (node:6148) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+validate	Run actions/setup-python@v5	2026-12-10T16:00:03.1382301Z (Use `node --trace-deprecation ...` to show where the warning was created)
+validate	Run actions/setup-python@v5	2026-12-10T16:00:03.1383088Z Successfully set up CPython (3.12.10)
+validate	Run actions/setup-python@v5	2026-12-10T16:00:03.1383747Z ##[endgroup]
+validate	Run npm.cmd ci	﻿2026-12-10T16:00:03.1824228Z ##[group]Run npm.cmd ci
+validate	Run npm.cmd ci	2026-12-10T16:00:03.1824857Z ^[[36;1mnpm.cmd ci^[[0m
+validate	Run npm.cmd ci	2026-12-10T16:00:03.2617437Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run npm.cmd ci	2026-12-10T16:00:03.2617984Z env:
+validate	Run npm.cmd ci	2026-12-10T16:00:03.2618371Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd ci	2026-12-10T16:00:03.2619102Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run npm.cmd ci	2026-12-10T16:00:03.2619775Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd ci	2026-12-10T16:00:03.2620407Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd ci	2026-12-10T16:00:03.2621008Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd ci	2026-12-10T16:00:03.2621484Z ##[endgroup]
+validate	Run npm.cmd ci	2026-12-10T16:00:15.8512114Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2725193Z
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2726663Z added 701 packages, and audited 708 packages in 38s
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2727225Z
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2727618Z 84 packages are looking for funding
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2728229Z   run `npm fund` for details
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2812594Z
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2813181Z 3 moderate severity vulnerabilities
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2813685Z
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2814201Z To address all issues (including breaking changes), run:
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2815252Z   npm audit fix --force
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2815491Z
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2815687Z Run `npm audit` for details.
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2825743Z npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2827546Z npm warn install-scripts   @embedded-postgres/windows-x64@17.12.0-beta.19 (postinstall: node scripts/hydrate-symlinks.js)
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2828795Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2829448Z npm warn install-scripts
+validate	Run npm.cmd ci	2026-12-10T16:00:42.2830434Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+validate	Run python -m pip install -r requirements-dev.txt	﻿2026-12-10T16:00:45.2241695Z ##[group]Run python -m pip install -r requirements-dev.txt
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:45.2242552Z ^[[36;1mpython -m pip install -r requirements-dev.txt^[[0m
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:45.2341053Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:45.2341637Z env:
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:45.2342097Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:45.2342898Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:45.2343690Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:45.2344404Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:45.2345110Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:45.2345659Z ##[endgroup]
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.0805241Z Collecting PyYAML==6.0.4 (from -r requirements-dev.txt (line 1))
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.3166307Z   Downloading pyyaml-6.0.4-cp312-cp312-win_amd64.whl.metadata (2.4 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.4302997Z Collecting jsonschema==4.26.0 (from -r requirements-dev.txt (line 2))
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.4358382Z   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.5071910Z Collecting attrs>=22.2.0 (from jsonschema==4.26.0->-r requirements-dev.txt (line 2))
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.5124630Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.5623058Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0->-r requirements-dev.txt (line 2))
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.5672366Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.6445139Z Collecting referencing>=0.28.4 (from jsonschema==4.26.0->-r requirements-dev.txt (line 2))
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:53.6497208Z   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.0264116Z Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0->-r requirements-dev.txt (line 2))
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.0324875Z   Downloading rpds_py-2026.9.1-cp312-cp312-win_amd64.whl.metadata (4.2 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.0917642Z Collecting typing-extensions>=4.4.0 (from referencing>=0.28.4->jsonschema==4.26.0->-r requirements-dev.txt (line 2))
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.0967258Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.1294960Z Downloading pyyaml-6.0.4-cp312-cp312-win_amd64.whl (154 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.2091872Z Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.2477983Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.2879560Z Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.3176417Z Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.3519736Z Downloading rpds_py-2026.9.1-cp312-cp312-win_amd64.whl (222 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.3824040Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:54.9580816Z Installing collected packages: typing-extensions, rpds-py, PyYAML, attrs, referencing, jsonschema-specifications, jsonschema
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:55.6632860Z
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:55.6656141Z Successfully installed PyYAML-6.0.4 attrs-26.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 referencing-0.37.0 rpds-py-2026.9.1 typing-extensions-4.16.0
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:55.6673620Z
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:55.6676201Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+validate	Run python -m pip install -r requirements-dev.txt	2026-12-10T16:00:55.6677523Z [notice] To update, run: python.exe -m pip install --upgrade pip
+validate	Run npm.cmd run setup:local	﻿2026-12-10T16:00:55.8735589Z ##[group]Run npm.cmd run setup:local
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:55.8735978Z ^[[36;1mnpm.cmd run setup:local^[[0m
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:55.8811146Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:55.8811546Z env:
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:55.8811845Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:55.8812361Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:55.8812871Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:55.8813321Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:55.8813771Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:55.8814130Z ##[endgroup]
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:56.4719261Z
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:56.4719945Z > schoolflow@0.1.0 setup:local
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:56.4720368Z > tsx scripts/setup-local.ts
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:56.4720579Z
+validate	Run npm.cmd run setup:local	2026-12-10T16:00:56.7271426Z Created local-only .env with random credentials. Run npm.cmd run db:start, then npm.cmd run db:migrate.
+validate	Run npm.cmd run contracts	﻿2026-12-10T16:00:56.8818800Z ##[group]Run npm.cmd run contracts
+validate	Run npm.cmd run contracts	2026-12-10T16:00:56.8819201Z ^[[36;1mnpm.cmd run contracts^[[0m
+validate	Run npm.cmd run contracts	2026-12-10T16:00:56.8892439Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run npm.cmd run contracts	2026-12-10T16:00:56.8892835Z env:
+validate	Run npm.cmd run contracts	2026-12-10T16:00:56.8893114Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run contracts	2026-12-10T16:00:56.8893601Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run npm.cmd run contracts	2026-12-10T16:00:56.8894094Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run contracts	2026-12-10T16:00:56.8894539Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run contracts	2026-12-10T16:00:56.8894988Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run contracts	2026-12-10T16:00:56.8895347Z ##[endgroup]
+validate	Run npm.cmd run contracts	2026-12-10T16:00:57.4228218Z
+validate	Run npm.cmd run contracts	2026-12-10T16:00:57.4228860Z > schoolflow@0.1.0 contracts
+validate	Run npm.cmd run contracts	2026-12-10T16:00:57.4229401Z > tsx scripts/check-contracts.ts
+validate	Run npm.cmd run contracts	2026-12-10T16:00:57.4229703Z
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8884181Z {
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8884726Z   "status": "PASS",
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8885345Z   "openapi_paths": 67,
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8885899Z   "openapi_operations": 81,
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8886516Z   "openapi_component_schemas": 45,
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8887086Z   "fr_coverage": 29,
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8887541Z   "normal_fixtures": 5,
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8888379Z   "invalid_fixtures": 3,
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8888944Z   "sql_tables": 37,
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8889645Z   "table_level_foreign_keys_checked": 41,
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8890484Z   "traceability_rows": 131,
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8891096Z   "errors": [],
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8891636Z   "not_executed": [
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8892411Z     "Full OpenAPI specification validation",
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8893828Z     "PostgreSQL parser/runtime/migration",
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8894593Z     "RLS real roles/concurrency",
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8895225Z     "HTTP/server integration",
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8895708Z     "Provider integration",
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8896199Z     "iOS/Android device tests",
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8896851Z     "Performance/quality/business validation"
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8897460Z   ]
+validate	Run npm.cmd run contracts	2026-12-10T16:00:58.8897824Z }
+validate	Run npm.cmd run lint	﻿2026-12-10T16:00:59.0620429Z ##[group]Run npm.cmd run lint
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.0620787Z ^[[36;1mnpm.cmd run lint^[[0m
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.0696893Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.0697306Z env:
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.0697618Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.0698151Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.0698682Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.0699938Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.0700408Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.0700780Z ##[endgroup]
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.6212166Z
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.6212705Z > schoolflow@0.1.0 lint
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.6213112Z > eslint .
+validate	Run npm.cmd run lint	2026-12-10T16:00:59.6213285Z
+validate	Run npm.cmd run typecheck	﻿2026-12-10T16:01:04.4157447Z ##[group]Run npm.cmd run typecheck
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.4157840Z ^[[36;1mnpm.cmd run typecheck^[[0m
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.4228574Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.4228946Z env:
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.4229227Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.4229733Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.4230227Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.4230691Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.4231143Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.4231500Z ##[endgroup]
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.9532189Z
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.9533158Z > schoolflow@0.1.0 typecheck
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.9533696Z > tsc --noEmit
+validate	Run npm.cmd run typecheck	2026-12-10T16:01:04.9533911Z
+validate	Run npm.cmd test	﻿2026-12-10T16:01:09.7970813Z ##[group]Run npm.cmd test
+validate	Run npm.cmd test	2026-12-10T16:01:09.7971191Z ^[[36;1mnpm.cmd test^[[0m
+validate	Run npm.cmd test	2026-12-10T16:01:09.8042768Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run npm.cmd test	2026-12-10T16:01:09.8043175Z env:
+validate	Run npm.cmd test	2026-12-10T16:01:09.8043478Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd test	2026-12-10T16:01:09.8044015Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run npm.cmd test	2026-12-10T16:01:09.8044824Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd test	2026-12-10T16:01:09.8045308Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd test	2026-12-10T16:01:09.8045769Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd test	2026-12-10T16:01:09.8046166Z ##[endgroup]
+validate	Run npm.cmd test	2026-12-10T16:01:10.3652435Z
+validate	Run npm.cmd test	2026-12-10T16:01:10.3653065Z > schoolflow@0.1.0 test
+validate	Run npm.cmd test	2026-12-10T16:01:10.3653641Z > tsx --test tests/domain/*.test.ts tests/ingest/*.test.ts tests/worker/*.test.ts
+validate	Run npm.cmd test	2026-12-10T16:01:10.3653998Z
+validate	Run npm.cmd test	2026-12-10T16:01:10.8426504Z ✔ AT-07/21 all-day inclusive range remains date-only and ICS escaped (2.5957ms)
+validate	Run npm.cmd test	2026-12-10T16:01:10.8433324Z ✔ AT-21 datetime end must be user confirmed, UTC and stable UID (46.298ms)
+validate	Run npm.cmd test	2026-12-10T16:01:10.8435262Z ✔ BR-03 unknown/cancelled cannot be exported (0.2573ms)
+validate	Run npm.cmd test	2026-12-10T16:01:10.8446923Z ✔ AT-05/06 calendar validation rejects impossible date and never rolls it (0.5975ms)
+validate	Run npm.cmd test	2026-12-10T16:01:10.8449464Z ✔ UTF8 folding does not split multibyte characters (0.2472ms)
+validate	Run npm.cmd test	2026-12-10T16:01:11.4616488Z ✔ JPEG and PNG decode to metadata-free selected PNG pages (250.8319ms)
+validate	Run npm.cmd test	2026-12-10T16:01:17.1256436Z ✔ 3-page PDF renders only selected source pages, in selected order (5664.2607ms)
+validate	Run npm.cmd test	2026-12-10T16:01:17.5271682Z ✔ content signatures and declared bytes reject spoofing, corrupt media, mixed formats and excess selection (401.3337ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.0072443Z ✔ 20MB, 25MP, 50-page limits are server-enforced (476.9489ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.2945622Z ✔ encrypted PDF fails explicitly before rendering or provider access (288.9848ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3327829Z ✔ private storage streams enforce exact length and immutable objects; deletion includes unregistered objects (39.4325ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3687305Z ✔ stalled upload producer is stopped by the communication deadline (35.9384ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3858151Z ✔ Supabase transport uses private bucket checks, canonical DELETE prefixes and authenticated info (50.1777ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3859964Z ✔ public/versioned buckets and authority errors fail closed rather than report successful deletion (2.7806ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3861614Z ✔ canonical candidate preserves evidence, dates without synthetic times, and unknown raw invalid dates (154.0927ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3863789Z ✔ bad fields/duplicate indices/overflow do not silently become zero candidates (112.3751ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3865407Z ✔ unverified citations are not displayed as source excerpts; weekday mismatch is a distinct issue (27.9606ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3867207Z ✔ local adapter rejects arbitrary uploads; selected fixture pages yield only their own candidates (5.5333ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3868917Z ✔ live adapter missing configuration fails explicitly without mock fallback (0.5331ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3870820Z ✔ all four candidate types remain separate reviewable candidates with source evidence (31.3997ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3872512Z ✔ relative dates without issue date are flagged and conditional/era source wording is retained (21.0074ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3873770Z ✔ worker normal completion validates boundaries and persists only candidates; duplicate task is ignored (94.5206ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3874613Z ✔ revocation after first OCR stops subsequent page and AI submissions (0.7143ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3875446Z ✔ late AI response after deletion or lease loss records cost but never resurrects candidates (54.9426ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3876355Z ✔ budget stop prevents the next external send while an already-returned result can still be saved (38.2878ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3877133Z ✔ deadline abort rejects late results and requests bounded DB retry (60.5728ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3880689Z ✔ unresponsive provider cannot hold worker past its attempt deadline (10.3997ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3881527Z ✔ refusal and unknown cost are retained distinctly from normal zero candidates (0.8794ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3882257Z ✔ outbox failure stays pending and successful delivery is acknowledged (1.5743ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3883040Z ✔ failed physical deletion is not marked complete; orphan-prefix scan runs before purge (7.2ms)
+validate	Run npm.cmd test	2026-12-10T16:01:18.3883543Z ℹ tests 30
+validate	Run npm.cmd test	2026-12-10T16:01:18.3883750Z ℹ suites 0
+validate	Run npm.cmd test	2026-12-10T16:01:18.3883947Z ℹ pass 30
+validate	Run npm.cmd test	2026-12-10T16:01:18.3884167Z ℹ fail 0
+validate	Run npm.cmd test	2026-12-10T16:01:18.3884368Z ℹ cancelled 0
+validate	Run npm.cmd test	2026-12-10T16:01:18.3884584Z ℹ skipped 0
+validate	Run npm.cmd test	2026-12-10T16:01:18.3884785Z ℹ todo 0
+validate	Run npm.cmd test	2026-12-10T16:01:18.3885022Z ℹ duration_ms 7857.1741
+validate	Start isolated local PostgreSQL	﻿2026-12-10T16:01:18.5388092Z ##[group]Run $dbProcess = Start-Process -FilePath (Get-Command node).Source -ArgumentList @('--import','tsx','scripts/local-db.ts') -WorkingDirectory $PWD.Path -WindowStyle Hidden -RedirectStandardOutput '.local/db.log' -RedirectStandardError '.local/db-error.log' -PassThru
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5390299Z ^[[36;1m$dbProcess = Start-Process -FilePath (Get-Command node).Source -ArgumentList @('--import','tsx','scripts/local-db.ts') -WorkingDirectory $PWD.Path -WindowStyle Hidden -RedirectStandardOutput '.local/db.log' -RedirectStandardError '.local/db-error.log' -PassThru^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5391663Z ^[[36;1m$dbReady = $false^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5391965Z ^[[36;1mfor ($attempt=0; $attempt -lt 60; $attempt++) {^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5392345Z ^[[36;1m  if (Test-Path -LiteralPath '.local/db.log') {^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5393477Z ^[[36;1m    if (Select-String -LiteralPath '.local/db.log' -Pattern 'PostgreSQL ready at' -Quiet) { $dbReady = $true; break }^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5394032Z ^[[36;1m  }^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5394292Z ^[[36;1m  if ($dbProcess.HasExited) { break }^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5394596Z ^[[36;1m  Start-Sleep -Seconds 1^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5394832Z ^[[36;1m}^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5395022Z ^[[36;1mif (-not $dbReady) {^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5395475Z ^[[36;1m  Get-Content -LiteralPath '.local/db.log','.local/db-error.log' -ErrorAction SilentlyContinue^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5396037Z ^[[36;1m  throw 'Isolated PostgreSQL did not become ready.'^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5396365Z ^[[36;1m}^[[0m
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5469806Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5470203Z env:
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5470510Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5471067Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5471785Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5472451Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5473014Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Start isolated local PostgreSQL	2026-12-10T16:01:18.5473590Z ##[endgroup]
+validate	Run npm.cmd run db:migrate	﻿2026-12-10T16:01:27.0604866Z ##[group]Run npm.cmd run db:migrate
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.0605274Z ^[[36;1mnpm.cmd run db:migrate^[[0m
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.0677558Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.0677971Z env:
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.0678284Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.0678820Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.0679362Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.0679834Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.0680327Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.0680697Z ##[endgroup]
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.9954555Z
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.9955017Z > schoolflow@0.1.0 db:migrate
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.9955355Z > tsx scripts/migrate.ts
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:27.9955517Z
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:28.4972485Z Applied 0001_reference_schema.sql
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:28.4975979Z Applied 0002_p0_commands.sql
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:28.4976658Z Applied 0003_p0_editing.sql
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:28.4977520Z Applied 0004_p0_authority_metrics.sql
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:28.4979264Z Applied 0005_p0_send_fence.sql
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:28.4980076Z Applied 0006_p0_job_command_fence.sql
+validate	Run npm.cmd run db:migrate	2026-12-10T16:01:28.4981163Z Migrations complete. Runtime logins have limited role grants.
+validate	Run npm.cmd run test:db	﻿2026-12-10T16:01:28.5279180Z ##[group]Run npm.cmd run test:db
+validate	Run npm.cmd run test:db	2026-12-10T16:01:28.5279588Z ^[[36;1mnpm.cmd run test:db^[[0m
+validate	Run npm.cmd run test:db	2026-12-10T16:01:28.5353128Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run npm.cmd run test:db	2026-12-10T16:01:28.5353523Z env:
+validate	Run npm.cmd run test:db	2026-12-10T16:01:28.5353825Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run test:db	2026-12-10T16:01:28.5354338Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run npm.cmd run test:db	2026-12-10T16:01:28.5354847Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run test:db	2026-12-10T16:01:28.5355294Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run test:db	2026-12-10T16:01:28.5355738Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npm.cmd run test:db	2026-12-10T16:01:28.5356083Z ##[endgroup]
+validate	Run npm.cmd run test:db	2026-12-10T16:01:29.5160275Z
+validate	Run npm.cmd run test:db	2026-12-10T16:01:29.5166477Z > schoolflow@0.1.0 test:db
+validate	Run npm.cmd run test:db	2026-12-10T16:01:29.5167144Z > tsx --test tests/db/*.test.ts
+validate	Run npm.cmd run test:db	2026-12-10T16:01:29.5167569Z
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.0711546Z ▶ P0 PostgreSQL migrations and real least-privilege roles
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.0714300Z   ✔ fresh migrations apply against PostgreSQL, auth fixture separate (363.8688ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.1074585Z   ✔ unadmitted and unverified subjects cannot bootstrap (42.6085ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.1420885Z   ✔ atomic household owner, pilot claim, and bounded consent (34.4195ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.2395454Z   ✔ actual API and worker roles deny arbitrary DML, auth reads and capability escalation (97.3233ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.2909737Z   ✔ interrupted upload acquires a distinct private object and rejects the old lease (50.9722ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.3855725Z   ✔ auth upload lease, cross-household original isolation, duplicate task and fenced candidate save (94.5284ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.4755737Z   ✔ selected edited candidates only, atomic confirmation and stable business/idempotency key (89.5757ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.5097216Z   ✔ original deletion revokes read instantly, destroys candidates but retains confirmed item (31.1797ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.5794003Z   ✔ concurrent upload quota reservation accepts at most two, independently of extraction quota (71.8207ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.6761153Z   ✔ cancellation and consent withdrawal fence late responses and preserve incurred costs (96.8303ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.7450382Z   ✔ expired lease recovered; stale worker cannot validate or commit (68.645ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.8558554Z   ✔ budget stop preserves reading, manual entry and deletion (110.7913ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:30.8792813Z   ✔ date validation and unknown explicit review; metrics restricted to consent/allowlist (23.2138ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.0547055Z   ✔ page selection, candidate editing/discard, export snapshot and unknown save result (175.3567ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.1821773Z   ✔ job concurrency and period reservation remain bounded under racing requests (127.297ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.2686838Z   ✔ daily attempts are separate; maximum three external attempts; zero candidates consume allowance (86.1194ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.3838441Z   ✔ job-specific cancel and retry reject old generations and stale versions; exact replay is inert (114.9171ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.4638575Z   ✔ retention deadlines enqueue physical erasure and completed tombstones are reswept (80.0913ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.5051907Z   ✔ account deletion requires recent proof and pilot cannot be reclaimed; logged-out JWT rejected (38.4101ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.7076828Z ✔ P0 PostgreSQL migrations and real least-privilege roles (2207.5168ms)
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.7247762Z ℹ tests 20
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.7248081Z ℹ suites 0
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.7248293Z ℹ pass 20
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.7248498Z ℹ fail 0
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.7248717Z ℹ cancelled 0
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.7249197Z ℹ skipped 0
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.7249422Z ℹ todo 0
+validate	Run npm.cmd run test:db	2026-12-10T16:01:31.7249686Z ℹ duration_ms 2474.5925
+validate	Run npx.cmd playwright install chromium	﻿2026-12-10T16:01:31.8761518Z ##[group]Run npx.cmd playwright install chromium
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:31.8762001Z ^[[36;1mnpx.cmd playwright install chromium^[[0m
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:31.8834435Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:31.8834835Z env:
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:31.8835126Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:31.8835626Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:31.8836154Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:31.8836597Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:31.8837033Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:31.8837377Z ##[endgroup]
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:33.3064629Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255)^[[2m from https://cdn.playwright.dev/builds/cft/159.0.8154.6/win64/chrome-win64.zip^[[22m
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:33.6949607Z |                                                                                |   0% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:33.9211719Z |■■■■■■■■                                                                        |  10% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:34.1168740Z |■■■■■■■■■■■■■■■■                                                                |  20% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:34.3159705Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:34.5216515Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:34.7388778Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:36.8957441Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:37.1205965Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:37.3040420Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:37.4949033Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:37.6695770Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 207.3 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.4300124Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\chromium-1255
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.4309422Z Downloading FFmpeg (playwright ffmpeg v1013)^[[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-win64.zip^[[22m
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.7865488Z |                                                                                |   0% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.7917465Z |■■■■■■■■                                                                        |  10% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.7935515Z |■■■■■■■■■■■■■■■■                                                                |  20% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.7952581Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.7970574Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.7996064Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.8017452Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.8039116Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.8056830Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.8073905Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.8089615Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.6 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.8811971Z FFmpeg (playwright ffmpeg v1013) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\ffmpeg-1013
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:44.8819141Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255)^[[2m from https://cdn.playwright.dev/builds/cft/159.0.8154.6/win64/chrome-headless-shell-win64.zip^[[22m
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:45.2708933Z |                                                                                |   0% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:45.4824559Z |■■■■■■■■                                                                        |  10% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:45.6069947Z |■■■■■■■■■■■■■■■■                                                                |  20% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:45.7079365Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:45.8126809Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:45.9318040Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:46.1117689Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:46.2584363Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:46.3837331Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:46.5163204Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:46.6553213Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 123.8 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.4371956Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\chromium_headless_shell-1255
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.4379516Z Downloading Winldd (playwright winldd v1007)^[[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/winldd/1007/winldd-win64.zip^[[22m
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.7932876Z |■■■■■■■■                                                                        |  12% of 0.1 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.7938359Z |■■■■■■■■■■■■■■■■                                                                |  25% of 0.1 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.7941841Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  38% of 0.1 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.7945596Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 0.1 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.7965329Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  63% of 0.1 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.7967745Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  75% of 0.1 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.7971890Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  88% of 0.1 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.7974437Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 0.1 MiB
+validate	Run npx.cmd playwright install chromium	2026-12-10T16:01:51.8277931Z Winldd (playwright winldd v1007) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\winldd-1007
+validate	Production build, API and browser tests	﻿2026-12-10T16:01:52.0021058Z ##[group]Run npm.cmd run test:integration
+validate	Production build, API and browser tests	2026-12-10T16:01:52.0021488Z ^[[36;1mnpm.cmd run test:integration^[[0m
+validate	Production build, API and browser tests	2026-12-10T16:01:52.0092085Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+validate	Production build, API and browser tests	2026-12-10T16:01:52.0092467Z env:
+validate	Production build, API and browser tests	2026-12-10T16:01:52.0092753Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Production build, API and browser tests	2026-12-10T16:01:52.0093267Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+validate	Production build, API and browser tests	2026-12-10T16:01:52.0093766Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Production build, API and browser tests	2026-12-10T16:01:52.0094222Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Production build, API and browser tests	2026-12-10T16:01:52.0094658Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+validate	Production build, API and browser tests	2026-12-10T16:01:52.0095449Z ##[endgroup]
+validate	Production build, API and browser tests	2026-12-10T16:01:52.5572245Z
+validate	Production build, API and browser tests	2026-12-10T16:01:52.5572922Z > schoolflow@0.1.0 test:integration
+validate	Production build, API and browser tests	2026-12-10T16:01:52.5573383Z > tsx scripts/test-integration.ts all
+validate	Production build, API and browser tests	2026-12-10T16:01:52.5573612Z
+validate	Production build, API and browser tests	2026-12-10T16:01:53.0123011Z [integration] isolated database sf_integration_1796918512867_05fb8c29; web 56828; worker 56829
+validate	Production build, API and browser tests	2026-12-10T16:01:53.0124324Z [integration] migrate
+validate	Production build, API and browser tests	2026-12-10T16:01:53.4203084Z Applied 0001_reference_schema.sql
+validate	Production build, API and browser tests	2026-12-10T16:01:53.4748117Z Applied 0002_p0_commands.sql
+validate	Production build, API and browser tests	2026-12-10T16:01:53.4815764Z Applied 0003_p0_editing.sql
+validate	Production build, API and browser tests	2026-12-10T16:01:53.4935889Z Applied 0004_p0_authority_metrics.sql
+validate	Production build, API and browser tests	2026-12-10T16:01:53.4963004Z Applied 0005_p0_send_fence.sql
+validate	Production build, API and browser tests	2026-12-10T16:01:53.4986395Z Applied 0006_p0_job_command_fence.sql
+validate	Production build, API and browser tests	2026-12-10T16:01:53.5346149Z Migrations complete. Runtime logins have limited role grants.
+validate	Production build, API and browser tests	2026-12-10T16:01:53.5471635Z [integration] production build
+validate	Production build, API and browser tests	2026-12-10T16:01:53.8934542Z ▲ Next.js 16.5.1 (webpack)
+validate	Production build, API and browser tests	2026-12-10T16:01:53.9360391Z ✓ Running next.config.ts took 42ms
+validate	Production build, API and browser tests	2026-12-10T16:01:53.9363879Z ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+validate	Production build, API and browser tests	2026-12-10T16:01:53.9508814Z
+validate	Production build, API and browser tests	2026-12-10T16:01:53.9776689Z   Creating an optimized production build ...
+validate	Production build, API and browser tests	2026-12-10T16:02:03.3849566Z ✓ Compiled successfully in 7.0s
+validate	Production build, API and browser tests	2026-12-10T16:02:03.3850438Z   Running TypeScript ...
+validate	Production build, API and browser tests	2026-12-10T16:02:07.1673079Z   Finished TypeScript in 4.0s ...
+validate	Production build, API and browser tests	2026-12-10T16:02:07.1696383Z   Collecting page data using 3 workers ...
+validate	Production build, API and browser tests	2026-12-10T16:02:09.9538263Z   Generating static pages using 3 workers (0/3) ...
+validate	Production build, API and browser tests	2026-12-10T16:02:10.1867003Z ✓ Generating static pages using 3 workers (3/3) in 233ms
+validate	Production build, API and browser tests	2026-12-10T16:02:10.6998838Z   Finalizing page optimization ...
+validate	Production build, API and browser tests	2026-12-10T16:02:10.6999436Z   Collecting build traces ...
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1551959Z
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1567720Z Route (app)
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1568155Z ┌ ○ /
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1568390Z ├ ○ /_not-found
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1568710Z ├ ƒ /auth/[...path]
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1568958Z └ ƒ /v1/[...path]
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1569086Z
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1569344Z
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1569854Z ○  (Static)   prerendered as static content
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1570373Z ƒ  (Dynamic)  server-rendered on demand
+validate	Production build, API and browser tests	2026-12-10T16:02:12.1570910Z
+validate	Production build, API and browser tests	2026-12-10T16:02:13.1997910Z [integration] API tests
+validate	Production build, API and browser tests	2026-12-10T16:02:15.6915417Z ✔ Disposable PostgreSQL: household then account HTTP deletion physically erases fixture Auth and storage (2117.1269ms)
+validate	Production build, API and browser tests	2026-12-10T16:02:15.6918868Z ℹ Disposable real PostgreSQL + actual Request/Response BFF: recent proof required; household access blocked immediately; raw + orphan page erased; account Auth/session physically erased; old cookie 401; unrelated fixture B preserved.
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7116850Z ▶ Actual HTTP BFF: sessions, CSRF, household isolation, unpublished candidates, private originals and ICS
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7117828Z   ✔ anonymous requests are denied and state changes require Origin plus CSRF (136.7993ms)
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7119161Z   ✔ unknown fields rejected; manual item roundtrip and cross-household paths isolated (197.8118ms)
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7120514Z   ✔ synthetic extraction remains private and unconfirmed candidates cannot enter items or ICS (918.1702ms)
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7125050Z   ✔ deletion invalidates earlier original URL immediately without deleting unrelated manual item (52.8082ms)
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7126273Z   ✔ logout revokes the old cookie while another session remains valid (70.1937ms)
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7127606Z ✔ Actual HTTP BFF: sessions, CSRF, household isolation, unpublished candidates, private originals and ICS (1682.0712ms)
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7133547Z ℹ {"environment":"Windows / HTTP http://127.0.0.1:56828 / real PostgreSQL roles / synthetic local adapter","checks":[{"check":"anonymous_items","status":401},{"check":"missing_csrf","status":403},{"check":"foreign_origin","status":403},{"check":"missing_origin","status":403},{"check":"unknown_field","status":422},{"check":"manual_create","status":201},{"check":"cross_item","status":404},{"check":"cross_ics","status":404},{"check":"cross_delete","status":404},{"check":"own_ics","status":201},{"check":"confirmed_only_ics","status":201},{"check":"candidate_ics","status":404},{"check":"cross_document","status":404},{"check":"cross_candidates","status":404},{"check":"cross_job","status":404},{"check":"cross_candidate_mutation","status":404},{"check":"cross_original_access","status":404},{"check":"own_original","status":200},{"check":"transferred_original_url","status":403},{"check":"deleted_original_url","status":404},{"check":"logout","status":200},{"check":"revoked_cookie","status":401}]}
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7137553Z ✔ Worker scheduler waits for maintenance and reports unavailable DB as retryable HTTP failure (1029.171ms)
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7138396Z ℹ tests 8
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7138956Z ℹ suites 0
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7139500Z ℹ pass 8
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7140027Z ℹ fail 0
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7140576Z ℹ cancelled 0
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7141142Z ℹ skipped 0
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7141666Z ℹ todo 0
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7142294Z ℹ duration_ms 2463.5494
+validate	Production build, API and browser tests	2026-12-10T16:02:15.7211256Z [integration] browser tests
+validate	Production build, API and browser tests	2026-12-10T16:02:16.5441410Z
+validate	Production build, API and browser tests	2026-12-10T16:02:16.5442309Z Running 3 tests using 1 worker
+validate	Production build, API and browser tests	2026-12-10T16:02:16.5443070Z
+validate	Production build, API and browser tests	2026-12-10T16:02:21.0079769Z   ok 1 tests\e2e\p0.spec.ts:44:1 › Windows Chromium: mobile widths 320/390/430 and desktop authenticate, manual-add, and navigate (3.9s)
+validate	Production build, API and browser tests	2026-12-10T16:02:29.4274885Z   ok 2 tests\e2e\p0.spec.ts:225:1 › synthetic PNG: correction, confirmation, reanalysis and original deletion preserve confirmed item (8.4s)
+validate	Production build, API and browser tests	2026-12-10T16:02:34.5935352Z   ok 3 tests\e2e\p0.spec.ts:395:1 › synthetic PDF: selected pages retain source order, document-only save creates no items (5.2s)
+validate	Production build, API and browser tests	2026-12-10T16:02:34.7175898Z
+validate	Production build, API and browser tests	2026-12-10T16:02:34.7181023Z   3 passed (18.4s)
+validate	Production build, API and browser tests	2026-12-10T16:02:34.9872010Z [integration] owned resources cleaned; logs: D:\a\shijimiworks-SchoolFlow\shijimiworks-SchoolFlow\test-results\integration\sf_integration_1796918512867_05fb8c29
+validate	Post Run actions/setup-python@v5	﻿2026-12-10T16:02:35.1477518Z Post job cleanup.
+validate	Post Run actions/setup-python@v5	2026-12-10T16:02:35.2993693Z (node:9128) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+validate	Post Run actions/setup-python@v5	2026-12-10T16:02:35.2994662Z (Use `node --trace-deprecation ...` to show where the warning was created)
+validate	Post Run actions/setup-node@v4	﻿2026-12-10T16:02:35.3307828Z Post job cleanup.
+validate	Post Run actions/setup-node@v4	2026-12-10T16:02:35.4912569Z (node:1424) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+validate	Post Run actions/setup-node@v4	2026-12-10T16:02:35.4914935Z (Use `node --trace-deprecation ...` to show where the warning was created)
+validate	Post Run actions/setup-node@v4	2026-12-10T16:02:35.4920952Z Cache hit occurred on the primary key node-cache-Windows-x64-npm-8503e1a7788855eaf7ff3ad9767ebccffeec34afc01b3500e0e7c168ca9f99f2, not saving cache.
+validate	Post Run actions/checkout@v4	﻿2026-12-10T16:02:35.5249031Z Post job cleanup.
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:35.7359398Z [command]"C:\Program Files\Git\bin\git.exe" version
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:35.7695815Z git version 2.56.1.windows.2
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:35.7758252Z Temporarily overriding HOME='D:\a\_temp\cab69292-e9d5-41ec-b8a5-06dc9af406f8' before making global git config changes
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:35.7759162Z Adding repository directory to the temporary git global config as a safe directory
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:35.7770449Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\shijimiworks-SchoolFlow\shijimiworks-SchoolFlow
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:35.8147885Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:35.8521715Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:36.4429637Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:36.4757173Z http.https://github.com/.extraheader
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:36.4803998Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:36.5168768Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:37.0855271Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+validate	Post Run actions/checkout@v4	2026-12-10T16:02:37.1229552Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+validate	Complete job	﻿2026-12-10T16:02:37.7017850Z Cleaning up orphan processes
+validate	Complete job	2026-12-10T16:02:37.7138583Z Terminate orphan process: pid (6388) (conhost)
+validate	Complete job	2026-12-10T16:02:37.7262726Z Terminate orphan process: pid (5468) (cmd)
+validate	Complete job	2026-12-10T16:02:37.7390169Z Terminate orphan process: pid (1508) (postgres)
+validate	Complete job	2026-12-10T16:02:37.7594022Z Terminate orphan process: pid (6356) (postgres)
+validate	Complete job	2026-12-10T16:02:37.7752063Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

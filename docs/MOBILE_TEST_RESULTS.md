@@ -2,10 +2,12 @@
 
 確認日: 2026-12-10〜11（日本時間）。合成資料だけを使用し、通常P0家庭・利用枠には接続していません。
 
+2026-12-11のbuild 2公開前レビュー・再現ログ・全試験ログは [validation/2026-12-11](validation/2026-12-11/REVIEW.md) に保存。現在のAPK SHA・ネイティブ試験判定は [release-gate.json](validation/2026-12-11/release-gate.json) を正とします。下部のbuild 1試行記録は履歴として残しています。
+
 | 範囲 | 結果 |
 |---|---|
 | root / mobile TypeScript、ESLint | PASS |
-| モバイル単体・永続化adapter・入力境界・合成資料 | 24/24 PASS |
+| モバイル単体・永続化adapter・入力境界・合成資料 | 27/27 PASS。破損・操作上限・原文と訂正の分離を追加 |
 | 既存P0単体（日付/ICS、取込、Worker） | 30/30 PASS |
 | 既存P0 DB回帰試験 | 20/20 PASS。隔離した使い捨てDBで実行 |
 | 既存P0 API回帰試験 | 8/8 PASS。隔離した使い捨てDBで実行 |
@@ -15,8 +17,9 @@
 | Expo SDK互換 `expo install --check` | PASS |
 | Expo Doctor | 19/20。Web React 19.3.1 / mobile 19.3.0の重複警告1件。Metroでmobile側へ固定 |
 | Android / iOS JS・asset出力 | PASS。最新ソース18件一致、各6素材SHA256一致、Hermes bytecode 99、各React 19.3.0単一copy・renderer版一致 |
-| Android署名済みrelease APK | PASS。ソース4a3a58dのrelease APKを生成。検査コード8a999e1で署名・6素材・権限を再検証 |
-| Androidエミュレータ機内モード試験 | 通常文字サイズPASS（Android 16/API36 Pixel 6エミュレータ、機内モード・Wi-Fi/data無効）。130%も同一APKで再試験PASS。本人端末の合格とは区別 |
+| Android署名済みrelease APK | build 2 / ソースd8558c6、署名・6素材・権限PASS。23-android-build.json |
+| Androidエミュレータ機内モード試験 | build 2のAPI30/36・通常/130%・追加JPEG/PDF/手入力の結果はrelease-gate.jsonとAPI別JUnitを参照。本人端末の合格とは区別 |
+| Pages導入ページ | 320/390/768/1280px、サブパス、案内、コンソール・ネットワーク、実APKダウンロードSHA256一致PASS |
 | iOS native / ad hoc署名 | EAS非対話ビルドを試行したが、Expo認証不足で開始前に停止。build ID・IPAなし。Apple資格・端末登録・署名は未確認 |
 | 本人Android / iPhone実機 | 両OS未実施。機種・OS・build ID・結果は本人確認後に追記 |
 

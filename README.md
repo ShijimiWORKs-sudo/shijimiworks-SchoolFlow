@@ -6,6 +6,8 @@
 
 **現在確認できるのは、合成資料を使うローカル経路です。実サービスとの接続、実OCR精度、20家庭の需要検証は未実施です。** ローカル解析は同梱fixtureのSHA-256一致を必須とし、任意資料を解析したように固定結果を返しません。
 
+Android確認版 build 2は [導入ページ](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/) からAPKを取得します。[コードレビューと検証ログ](docs/validation/2026-12-11/REVIEW.md)、[公開手順・検証範囲](docs/MOBILE_PAGES_RELEASE.md) を保存しています。本人の物理端末は未確認です。
+
 ## Windowsで動かす
 
 Node.js 24、npm、Python 3.12以降を用意します。以下は実装ルートで実行します。

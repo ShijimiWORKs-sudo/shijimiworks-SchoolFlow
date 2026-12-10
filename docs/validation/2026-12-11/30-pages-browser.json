@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "testedBasePath": "/shijimiworks-SchoolFlow/",
+  "viewports": [
+    {
+      "width": 320,
+      "status": "PASS",
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "status": "PASS",
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "status": "PASS",
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1280,
+      "status": "PASS",
+      "horizontalOverflow": false
+    }
+  ],
+  "apkDownloadHash": "1944ad1893844206009bdb00f50be9bb251a4709267219a9665b41281ec1c1a7",
+  "errors": []
+}

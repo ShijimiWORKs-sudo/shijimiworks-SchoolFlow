@@ -1,0 +1,5 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-10 16:15:03.651  8111  8137 I ReactNativeJS: Running "main"
+12-10 16:15:44.783  8345  8371 I ReactNativeJS: Running "main"

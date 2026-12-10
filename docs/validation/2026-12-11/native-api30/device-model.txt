@@ -1,0 +1,1 @@
+sdk_gphone_x86_64

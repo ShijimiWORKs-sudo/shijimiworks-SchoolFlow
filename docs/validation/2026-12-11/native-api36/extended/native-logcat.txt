@@ -1,0 +1,2 @@
+12-10 16:15:48.320 I/ReactNativeJS( 5657): Running "main"
+12-10 16:16:32.022 I/ReactNativeJS( 5807): Running "main"

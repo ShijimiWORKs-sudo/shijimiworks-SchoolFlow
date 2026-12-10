@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-10T16:17:53.257Z",
+  "source_commit": "d8558c638a95cc71ea2ce17f05d94cf55a03b292",
+  "apk_sha256": "1944ad1893844206009bdb00f50be9bb251a4709267219a9665b41281ec1c1a7",
+  "build_run": 48587051469,
+  "build_job_conclusion": "success",
+  "native_test_commit": "d8558c638a95cc71ea2ce17f05d94cf55a03b292",
+  "native_workflow_run": 48587051469,
+  "native_workflow_conclusion": "success",
+  "native_workflow_url": "https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48587051469",
+  "p0_workflow_run": 48587051485,
+  "p0_workflow_conclusion": "success",
+  "suites": [
+    {
+      "api": 30,
+      "suite": "results.xml",
+      "status": "PASS",
+      "seconds": 142.402
+    },
+    {
+      "api": 30,
+      "suite": "large-text-results.xml",
+      "status": "PASS",
+      "seconds": 158.509
+    },
+    {
+      "api": 30,
+      "suite": "extended-results.xml",
+      "status": "PASS",
+      "seconds": 49.791
+    },
+    {
+      "api": 36,
+      "suite": "results.xml",
+      "status": "PASS",
+      "seconds": 160.537
+    },
+    {
+      "api": 36,
+      "suite": "large-text-results.xml",
+      "status": "PASS",
+      "seconds": 160.352
+    },
+    {
+      "api": 36,
+      "suite": "extended-results.xml",
+      "status": "PASS",
+      "seconds": 53.925
+    }
+  ],
+  "physical_device_tested": false,
+  "ios_native_tested": false,
+  "known_warnings": [
+    "Expo Doctor React duplicate warning (19/20 checks)",
+    "npm audit: 3 moderate, 0 high, 0 critical"
+  ]
+}

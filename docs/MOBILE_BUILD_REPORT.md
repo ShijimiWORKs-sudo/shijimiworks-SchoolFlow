@@ -1,5 +1,21 @@
 # モバイル確認版ビルド報告
 
+## 現行 Android build 2（2026-12-11）
+
+- ソース: `d8558c638a95cc71ea2ce17f05d94cf55a03b292`。保存破損検査・削除上限・訂正値保存・原文画像の横はみ出しを修正し、SYSTEM_ALERT_WINDOWを除外。
+- ビルド・最終操作試験: [run 48587051469](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48587051469)。最終判定・API30/36の全結果は [release-gate.json](validation/2026-12-11/release-gate.json) を参照。P0回帰は [run 48587051485](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48587051485) でPASS。
+- package: `jp.shijimiworks.schoolflow.preview`、version `0.1.0 (2)`、74,583,212 bytes。
+- APK SHA-256: `1944ad1893844206009bdb00f50be9bb251a4709267219a9665b41281ec1c1a7`。
+- 同じ専用署名証明書を使用。ARM64/ARMv7/x86/x86_64、Hermes99、6素材のSHA-256一致、debuggable false。INTERNET・CAMERA・外部ストレージ・SYSTEM_ALERT_WINDOW権限なし。
+- 公開先: [Android導入ページ](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/)。公開後の到達性・APK全バイト照合は [公開後検証](validation/2026-12-11/40-published.json) に記録する。GitHubログイン・ZIP展開不要。
+- ローカル成果物: `.local/mobile-builds/build2-final/SchoolFlow-preview.apk`。完成APK検査: [23-android-build.json](validation/2026-12-11/23-android-build.json)。
+- レビュー・詳細ログ: [2026-12-11](validation/2026-12-11/README.md)、再現・配布手順: [MOBILE_PAGES_RELEASE.md](MOBILE_PAGES_RELEASE.md)。
+- 本人の物理Android端末は未確認。合成デモ専用。iOSはbuildNumber 2のJS/asset出力までで、IPA・Apple署名・本人実機は未提供／未確認。
+
+初回build 2（ソースebdba59、run 48579868299）はAPI30のOS共有見出し判定で停止。試験コード359f37bのrun 48584301936で両APIの操作は成功したが、最終画面レビューで原文画像の横はみ出しを発見したため、そのAPKを公開対象から外した。旧判定は [SUPERSEDED記録](validation/2026-12-11/release-gate-before-layout-fix.json)、旧APK検査は23-android-before-layout-fix.json。現在の配布対象は画像修正後の上記SHAのみ。
+
+## 旧 build 1 の記録（配布対象は上記 build 2）
+
 更新日: 2026-12-11（日本時間）。ビルド元ソースは `4a3a58d5e1ba74e8a2cad4322fd2571618368b87`。ソースのcommit/push後にクラウドビルドを起動し、この結果文書は別コミットで追記します。
 
 ## Android
