@@ -23,8 +23,19 @@ function run(file:string,args:string[]) {
   return new Promise<void>((resolve,reject)=>{
     const child=spawn(path.join(native,file),args,{cwd:runtime,windowsHide:true,stdio:['ignore','pipe','pipe']});
     let out='';child.stdout.on('data',b=>out+=b);child.stderr.on('data',b=>out+=b);
-    child.on('error',reject);child.on('close',code=>code===0?resolve():reject(new Error(out)));
+    child.on('error',reject);
+    child.on('exit',code=>{
+      // Windows daemon descendants can retain inherited pipe handles even after
+      // pg_ctl exits. Completion follows the controller, not those pipe handles.
+      child.stdout.destroy();child.stderr.destroy();
+      if(code===0)resolve();else reject(new Error(out||`${file} failed (${code})`));
+    });
   });
+}
+if(process.argv.includes('--stop')) {
+  await run('pg_ctl.exe',['-D',dir,'stop','-m','fast']);
+  console.log('PostgreSQL stopped. Local data is preserved.');
+  process.exit(0);
 }
 try {await fs.access(path.join(dir,'PG_VERSION'));} catch {
   const passwordFile=path.join(runtime,'init-password');
@@ -32,18 +43,23 @@ try {await fs.access(path.join(dir,'PG_VERSION'));} catch {
   try {await run('initdb.exe',['-D',dir,'--auth=scram-sha-256','--username=postgres',`--pwfile=${passwordFile}`,'--encoding=UTF8','--locale=C']);}
   finally {await fs.unlink(passwordFile);}
 }
-const server=spawn(path.join(native,'postgres.exe'),['-D',dir,'-p',uri.port,'-h','127.0.0.1'],{cwd:runtime,windowsHide:true,stdio:['ignore','ignore','pipe']});
-server.on('error',error=>{console.error(error.message);process.exitCode=1;});
-let ready=false;
-server.stderr.on('data',b=>{if(b.toString().includes('ready to accept connections'))ready=true;});
-for(let i=0;i<100&&!ready;i++)await new Promise(r=>setTimeout(r,100));
-if(!ready)throw new Error('PostgreSQL did not start; check port 55432');
-const adminUrl=new URL(uri);adminUrl.pathname='/postgres';
-const client=new pg.Client({connectionString:adminUrl.toString()});await client.connect();
-if(!(await client.query("SELECT 1 FROM pg_database WHERE datname='schoolflow'")).rowCount)await client.query('CREATE DATABASE schoolflow');
-await client.end();
+// pg_ctl creates a restricted Windows token when the launcher is elevated.
+// Direct postgres.exe startup is rejected on hosted Windows administrator runners.
+// Its -w readiness check also avoids depending on a localized log message.
+await run('pg_ctl.exe',['-D',dir,'-l','NUL','-w','-t','60','-o',`-p ${uri.port} -h 127.0.0.1`,'start']);
+try {
+  const adminUrl=new URL(uri);adminUrl.pathname='/postgres';
+  const client=new pg.Client({connectionString:adminUrl.toString()});
+  try {
+    await client.connect();
+    if(!(await client.query("SELECT 1 FROM pg_database WHERE datname='schoolflow'")).rowCount)await client.query('CREATE DATABASE schoolflow');
+  } finally {await client.end();}
+} catch(error) {
+  await run('pg_ctl.exe',['-D',dir,'stop','-m','fast']);
+  throw error;
+}
 console.log('PostgreSQL ready at 127.0.0.1:'+uri.port+' (synthetic local data). Ctrl+C to stop.');
+const keepAlive=setInterval(()=>{void fs.access(path.join(dir,'postmaster.pid')).catch(()=>clearInterval(keepAlive));},5000);
 let stopping=false;
-const stop=async()=>{if(stopping)return;stopping=true;await run('pg_ctl.exe',['-D',dir,'stop','-m','fast']);};
-process.on('SIGINT',stop);process.on('SIGTERM',stop);
-server.on('close',code=>{process.exitCode=code??0;});
+const stop=async()=>{if(stopping)return;stopping=true;try{await run('pg_ctl.exe',['-D',dir,'stop','-m','fast']);}finally{clearInterval(keepAlive);}};
+process.on('SIGINT',()=>void stop());process.on('SIGTERM',()=>void stop());

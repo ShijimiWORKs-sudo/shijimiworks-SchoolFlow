@@ -40,5 +40,6 @@
 - [Cloud TasksからCloud Run](https://cloud.google.com/run/docs/triggering/using-tasks)、[Vision full text](https://cloud.google.com/vision/docs/fulltext-annotations)。
 - [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)、[Data controls](https://developers.openai.com/api/docs/guides/your-data)。store=falseを事業者の全保持なしとは扱いません。
 - [RFC5545](https://www.rfc-editor.org/rfc/rfc5545.html)、[PostgreSQL RLS](https://www.postgresql.org/docs/17/ddl-rowsecurity.html)。
+- [PostgreSQL pg_ctl](https://www.postgresql.org/docs/17/app-pg-ctl.html)、[Windows restricted token実装](https://github.com/postgres/postgres/blob/master/src/common/restricted_token.c)。Windows管理者権限のCIでも直接postgres.exeを起動せず、pg_ctlの制限tokenと待機処理を利用する。
 
 Next.js起動が生成したapps/web/AGENTS.mdを読み、同梱ドキュメントに従っています。既存プロジェクトへのフレームワーク置換やストア公開は行っていません。

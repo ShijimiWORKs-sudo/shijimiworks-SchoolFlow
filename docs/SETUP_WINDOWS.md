@@ -87,6 +87,8 @@ Webは `http://127.0.0.1:3000`、Workerは `http://127.0.0.1:3101/health` です
 
 PowerShell BでCtrl+Cを押し、WebとWorkerを停止します。PowerShell AでCtrl+Cを押すとDBをfast shutdownします。再開はdb:start→devの順です。データ・.envは残ります。
 
+起動端末を閉じたあともDBだけ残った場合は、実装ルートで `npm.cmd run db:stop` を実行すると、指定したSchoolFlow DBをpg_ctlで停止できます。起動にもpg_ctlを使用し、Windows管理者権限の端末/CIでは制限tokenへ切り替えて実行します。
+
 起動元の端末が異常終了してプロセスが残った場合は、次で対象PIDを確認します。
 
 ```powershell

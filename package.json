@@ -17,6 +17,7 @@
     "dev:web": "next dev apps/web --hostname 127.0.0.1",
     "dev:worker": "tsx services/worker/src/main.ts",
     "db:start": "tsx scripts/local-db.ts",
+    "db:stop": "tsx scripts/local-db.ts --stop",
     "db:migrate": "tsx scripts/migrate.ts",
     "setup:local": "tsx scripts/setup-local.ts",
     "build": "next build apps/web --webpack",
