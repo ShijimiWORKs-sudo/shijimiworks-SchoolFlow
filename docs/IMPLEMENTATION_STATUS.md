@@ -41,7 +41,7 @@ Windows PowerShell、日本語パス、Node24.21.0/npm11.19.0/Python3.12.0、nat
 | npm.cmd test | 30/30 PASS（日付/ICS5＋取込/Worker25） |
 | npm.cmd run test:db | 20/20 PASS（親testを含む。毎回使い捨てDBへ初期適用） |
 | npm.cmd run test:api | 8/8 PASS（親testを含む。HTTP security 6＋隔離DBで家庭/アカウント削除1＋Scheduler障害応答1） |
-| npm.cmd run test:e2e | 3/3 PASS（実Web/DB/Worker、最終24.2秒） |
+| npm.cmd run test:e2e | 3/3 PASS（実Web/DB/Worker） |
 | npm依存監査 | インストール時0 vulnerabilities。将来の脆弱性を保証しない |
 
 主な確認内容:
@@ -73,7 +73,9 @@ Windows PowerShell、日本語パス、Node24.21.0/npm11.19.0/Python3.12.0、nat
 
 実接続確認済みの外部アプリサービスはありません。GitHubへのコード反映と、アプリの外部サービス結合は別です。テストに実学校資料・児童の個人情報は使用していません。
 
-GitHub ActionsのWindowsチェック定義を同梱しています。上記はこのWindowsで実行した結果です。リモートCIの実行結果はGitHub Actionsで別途確認します。E2E成果物は `test-results/artifacts` と `test-results/browser-report` に出力します。
+GitHub ActionsでもWindowsの新規環境から依存導入・契約・lint・型検査・単体・migration・実DB・buildが成功しました（[run 3](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48469449315)）。E2E成果物は `test-results/artifacts` と `test-results/browser-report` に出力します。
+
+反復試験で通常の検証利用者が20回/日の上限に達したため、API/E2Eの標準コマンドを実行ごとの使い捨てDB・別ポートのproduction Web/Workerへ隔離しました。通常家庭の台帳をリセットせず、有限枠の条件を維持します。通常環境のAは今回の試験で日次上限に達しているため、同日中の画面確認ではBを使用できます。
 
 ## 残る条件と引継ぎ
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 
-const origin='http://127.0.0.1:3000';
+const origin=process.env.SF_TEST_APP_ORIGIN??'http://127.0.0.1:3000';
 type Json=Record<string,any>;
 class BrowserSession {
   cookies=new Map<string,string>();csrf='';
@@ -111,6 +111,6 @@ test('Actual HTTP BFF: sessions, CSRF, household isolation, unpublished candidat
     if(documentId)await removeOwn(a,'document_original',documentId).catch(()=>undefined);
     for(const itemId of ownedItems)await removeOwn(a,'item',itemId);
     await a.request('/v1/auth/logout',{method:'POST',body:{}});await b.request('/v1/auth/logout',{method:'POST',body:{}});
-    t.diagnostic(JSON.stringify({environment:'Windows / HTTP 127.0.0.1:3000 / real PostgreSQL roles / synthetic local adapter',checks}));
+    t.diagnostic(JSON.stringify({environment:`Windows / HTTP ${origin} / real PostgreSQL roles / synthetic local adapter`,checks}));
   }
 });

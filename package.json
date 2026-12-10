@@ -26,8 +26,9 @@
     "lint": "eslint .",
     "test": "tsx --test tests/domain/*.test.ts tests/ingest/*.test.ts tests/worker/*.test.ts",
     "test:db": "tsx --test tests/db/*.test.ts",
-    "test:api": "tsx --test tests/api/*.test.ts",
-    "test:e2e": "playwright test",
+    "test:api": "tsx scripts/test-integration.ts api",
+    "test:e2e": "tsx scripts/test-integration.ts e2e",
+    "test:integration": "tsx scripts/test-integration.ts all",
     "contracts": "tsx scripts/check-contracts.ts"
   },
   "dependencies": {

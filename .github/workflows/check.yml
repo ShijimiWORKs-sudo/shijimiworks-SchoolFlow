@@ -39,4 +39,6 @@ jobs:
           }
       - run: npm.cmd run db:migrate
       - run: npm.cmd run test:db
-      - run: npm.cmd run build
+      - run: npx.cmd playwright install chromium
+      - name: Production build, API and browser tests
+        run: npm.cmd run test:integration

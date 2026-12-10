@@ -100,7 +100,7 @@ PIDのコマンドラインと作業先がSchoolFlowのものかを確認して�
 
 ## 7. 試験とbuild
 
-すべて実装ルートで実行します。test:api/test:e2eにはDBとWeb/Workerを起動しておきます。自動生成する試験データは合成資料のみです。
+すべて実装ルートで実行します。test:db/test:api/test:e2eにはローカルPostgreSQLを起動しておきます。API/E2E用のWeb・Workerは試験runnerが別ポートで起動します。通常の3000/3101を停止する必要はありません。自動生成する試験データは合成資料のみです。
 
 ```powershell
 npm.cmd run contracts
@@ -113,7 +113,9 @@ npm.cmd run test:e2e
 npm.cmd run build
 ```
 
-test:dbは専用名の使い捨てDBを作り、migrationを最初から適用して実ロールで試験し、そのDBだけを終了時に削除します。test:api/test:e2eはlocal用のA/B家庭を使用し、作成した資料・項目を削除します。既存の実資料を入れた環境へ実行しないでください。
+test:dbは専用名の使い捨てDBを作り、migrationを最初から適用して実ロールで試験し、そのDBだけを終了時に削除します。test:api/test:e2eも実行ごとに専用DB・Storage・空きポートを用意し、production buildと起動を経て実行し、所有するプロセスと試験用データだけを片付けます。通常環境のA/B家庭や利用枠は変更しません。20回/日の上限等を緩めずに繰り返し試験できます。実サービスモードでは実行しないでください。
+
+APIとE2Eをまとめて試す場合は `npm.cmd run test:integration` を使うと、1回のbuildと専用環境で両方を実行できます。
 
 build成功後の起動確認はdevを止め、別端末でWorkerを起動して実行します。
 
