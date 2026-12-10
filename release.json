@@ -1,0 +1,11 @@
+{
+  "name": "SchoolFlow",
+  "version": "0.1.0",
+  "build": 2,
+  "source_commit": "d8558c638a95cc71ea2ce17f05d94cf55a03b292",
+  "sha256": "1944ad1893844206009bdb00f50be9bb251a4709267219a9665b41281ec1c1a7",
+  "bytes": 74583212,
+  "signer_sha256": "bea92b17b199504f27f25a1f7772bafbad33acbae24ecb1aa546b0f6a34a869c",
+  "mode": "synthetic-demo",
+  "physical_device_tested": false
+}
