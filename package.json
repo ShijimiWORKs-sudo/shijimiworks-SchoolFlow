@@ -29,7 +29,15 @@
     "test:api": "tsx scripts/test-integration.ts api",
     "test:e2e": "tsx scripts/test-integration.ts e2e",
     "test:integration": "tsx scripts/test-integration.ts all",
-    "contracts": "tsx scripts/check-contracts.ts"
+    "contracts": "tsx scripts/check-contracts.ts",
+    "mobile:typecheck": "npm -w @schoolflow/mobile run typecheck",
+    "mobile:lint": "npm -w @schoolflow/mobile run lint",
+    "mobile:test": "tsx --test tests/mobile/*.test.ts",
+    "mobile:boundary": "tsx scripts/check-mobile-boundary.ts",
+    "mobile:sdk-check": "npm exec --workspace @schoolflow/mobile -- expo install --check",
+    "mobile:doctor": "npm -w @schoolflow/mobile run doctor",
+    "mobile:export": "npm -w @schoolflow/mobile run export:android && npm -w @schoolflow/mobile run export:ios && tsx scripts/check-mobile-bundles.ts",
+    "mobile:assets": "tsx scripts/generate-mobile-assets.ts --check"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1",
@@ -57,9 +65,14 @@
     "@types/react-dom": "19.3.0",
     "embedded-postgres": "17.12.0-beta.19",
     "eslint": "10.16.0",
+    "ignore": "5.3.2",
+    "node-forge": "1.4.4",
     "pdf-lib": "1.17.1",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0"
+  },
+  "overrides": {
+    "ws": "8.23.2"
   }
 }

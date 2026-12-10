@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "notice": "合成サンプル専用・クラウド未接続。候補は同梱fixtureから作成した確認用データであり、実OCR/AIの結果ではありません。",
+  "sourceManifestSha256": "354953ccc2b83ee7b792c417bd92e1cf55698baba6d96c57aa270aad62354848",
+  "samples": [
+    {
+      "id": "notice-png",
+      "title": "遠足のお知らせ（PNG）",
+      "format": "PNG",
+      "mimeType": "image/png",
+      "sourceFilename": "synthetic-notice.png",
+      "sourceSha256": "cef370780fcdb502ba7e6d321bfd6ea7cbdbe13d002c217c30e4f3cf3a00238e",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "imageFile": "synthetic-notice.png",
+          "imageSha256": "cef370780fcdb502ba7e6d321bfd6ea7cbdbe13d002c217c30e4f3cf3a00238e",
+          "width": 900,
+          "height": 1200,
+          "evidenceText": "架空小学校 2027年4月5日。遠足の参加票を4月13日までに提出。",
+          "candidates": [
+            {
+              "candidate_index": 1,
+              "type": "task",
+              "title": "遠足の参加票を提出",
+              "description": "合成資料の動作確認です。",
+              "audience_text": "家庭",
+              "date_mode": "date",
+              "due_date": "2027-04-13",
+              "due_time": null,
+              "start_date": null,
+              "end_date": null,
+              "start_at": null,
+              "end_at": null,
+              "timezone": "Asia/Tokyo",
+              "required_on": null,
+              "prepare_on": null,
+              "date_expression": "4月13日まで",
+              "condition_text": "",
+              "amount_jpy": null,
+              "amount_basis": "not_applicable",
+              "payment_method_note": "",
+              "checklist_labels": [],
+              "evidence": [
+                {
+                  "page_number": 1,
+                  "field": "due_date",
+                  "excerpt": "遠足の参加票を4月13日までに提出",
+                  "block_keys": [
+                    "fixture-page-1"
+                  ]
+                },
+                {
+                  "page_number": 1,
+                  "field": "due_date",
+                  "excerpt": "2027年4月5日",
+                  "block_keys": [
+                    "fixture-page-1"
+                  ]
+                }
+              ],
+              "inference_flags": [
+                "year_inferred"
+              ],
+              "id": "notice-png-p1-c1",
+              "issues": [
+                {
+                  "code": "YEAR_INFERRED",
+                  "field": "due_date",
+                  "severity": "warning",
+                  "message": "締切の年は発行日の2027年から補っています。原文と年を確認してください。"
+                }
+              ],
+              "evidence_verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notice-jpeg",
+      "title": "遠足のお知らせ（JPEG）",
+      "format": "JPEG",
+      "mimeType": "image/jpeg",
+      "sourceFilename": "synthetic-notice.jpg",
+      "sourceSha256": "a390f1877173b0b7d705f4998197de5e60b214289f7cc8a8617c7a1d34b47d5f",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "imageFile": "synthetic-notice.jpg",
+          "imageSha256": "a390f1877173b0b7d705f4998197de5e60b214289f7cc8a8617c7a1d34b47d5f",
+          "width": 900,
+          "height": 1200,
+          "evidenceText": "架空小学校 2027年4月5日。遠足の参加票を4月13日までに提出。",
+          "candidates": [
+            {
+              "candidate_index": 1,
+              "type": "task",
+              "title": "遠足の参加票を提出",
+              "description": "合成資料の動作確認です。",
+              "audience_text": "家庭",
+              "date_mode": "date",
+              "due_date": "2027-04-13",
+              "due_time": null,
+              "start_date": null,
+              "end_date": null,
+              "start_at": null,
+              "end_at": null,
+              "timezone": "Asia/Tokyo",
+              "required_on": null,
+              "prepare_on": null,
+              "date_expression": "4月13日まで",
+              "condition_text": "",
+              "amount_jpy": null,
+              "amount_basis": "not_applicable",
+              "payment_method_note": "",
+              "checklist_labels": [],
+              "evidence": [
+                {
+                  "page_number": 1,
+                  "field": "due_date",
+                  "excerpt": "遠足の参加票を4月13日までに提出",
+                  "block_keys": [
+                    "fixture-page-1"
+                  ]
+                },
+                {
+                  "page_number": 1,
+                  "field": "due_date",
+                  "excerpt": "2027年4月5日",
+                  "block_keys": [
+                    "fixture-page-1"
+                  ]
+                }
+              ],
+              "inference_flags": [
+                "year_inferred"
+              ],
+              "id": "notice-jpeg-p1-c1",
+              "issues": [
+                {
+                  "code": "YEAR_INFERRED",
+                  "field": "due_date",
+                  "severity": "warning",
+                  "message": "締切の年は発行日の2027年から補っています。原文と年を確認してください。"
+                }
+              ],
+              "evidence_verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notice-pdf",
+      "title": "3ページのお知らせ（PDF）",
+      "format": "PDF",
+      "mimeType": "application/pdf",
+      "sourceFilename": "synthetic-notice.pdf",
+      "sourceSha256": "e225ea020b07237489fd4a5761587194e99c00c05c5da16818fa4d3260f34703",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "imageFile": "synthetic-notice-page-1.png",
+          "imageSha256": "d1fed80f2e3794cbbb83fb81bcffdb60acbc8e27cae5fad3e8c34534c0dbac8a",
+          "width": 900,
+          "height": 1200,
+          "evidenceText": "架空小学校 2027年4月5日。遠足の参加票を4月13日までに提出。",
+          "candidates": [
+            {
+              "candidate_index": 1,
+              "type": "task",
+              "title": "遠足の参加票を提出",
+              "description": "合成資料の動作確認です。",
+              "audience_text": "家庭",
+              "date_mode": "date",
+              "due_date": "2027-04-13",
+              "due_time": null,
+              "start_date": null,
+              "end_date": null,
+              "start_at": null,
+              "end_at": null,
+              "timezone": "Asia/Tokyo",
+              "required_on": null,
+              "prepare_on": null,
+              "date_expression": "4月13日まで",
+              "condition_text": "",
+              "amount_jpy": null,
+              "amount_basis": "not_applicable",
+              "payment_method_note": "",
+              "checklist_labels": [],
+              "evidence": [
+                {
+                  "page_number": 1,
+                  "field": "due_date",
+                  "excerpt": "遠足の参加票を4月13日までに提出",
+                  "block_keys": [
+                    "fixture-page-1"
+                  ]
+                },
+                {
+                  "page_number": 1,
+                  "field": "due_date",
+                  "excerpt": "2027年4月5日",
+                  "block_keys": [
+                    "fixture-page-1"
+                  ]
+                }
+              ],
+              "inference_flags": [
+                "year_inferred"
+              ],
+              "id": "notice-pdf-p1-c1",
+              "issues": [
+                {
+                  "code": "YEAR_INFERRED",
+                  "field": "due_date",
+                  "severity": "warning",
+                  "message": "締切の年は発行日の2027年から補っています。原文と年を確認してください。"
+                }
+              ],
+              "evidence_verified": true
+            }
+          ]
+        },
+        {
+          "pageNumber": 2,
+          "imageFile": "synthetic-notice-page-2.png",
+          "imageSha256": "33403df216ac04ae5b3b3638c760cb1964217ffd77b4179cb66acc1d85e62fd2",
+          "width": 900,
+          "height": 1200,
+          "evidenceText": "Pay 500 JPY by 2027-04-15.",
+          "candidates": [
+            {
+              "candidate_index": 1,
+              "type": "payment",
+              "title": "合成教材費を支払う",
+              "description": "合成資料の動作確認です。",
+              "audience_text": "家庭",
+              "date_mode": "date",
+              "due_date": "2027-04-15",
+              "due_time": null,
+              "start_date": null,
+              "end_date": null,
+              "start_at": null,
+              "end_at": null,
+              "timezone": "Asia/Tokyo",
+              "required_on": null,
+              "prepare_on": null,
+              "date_expression": "2027-04-15",
+              "condition_text": "",
+              "amount_jpy": 500,
+              "amount_basis": "household_total",
+              "payment_method_note": "",
+              "checklist_labels": [],
+              "evidence": [
+                {
+                  "page_number": 2,
+                  "field": "due_date",
+                  "excerpt": "Pay 500 JPY by 2027-04-15.",
+                  "block_keys": [
+                    "fixture-page-2"
+                  ]
+                }
+              ],
+              "inference_flags": [],
+              "id": "notice-pdf-p2-c1",
+              "issues": [],
+              "evidence_verified": true
+            }
+          ]
+        },
+        {
+          "pageNumber": 3,
+          "imageFile": "synthetic-notice-page-3.png",
+          "imageSha256": "e81ebaa6657973e86f6a48c7a8f4e822ceb8ccf85c15340c6f837c79a2128039",
+          "width": 900,
+          "height": 1200,
+          "evidenceText": "SYNTHETIC PAGE 3 - No action items. UNSELECTED PAGE MUST NOT LEAVE WORKER.",
+          "candidates": []
+        }
+      ]
+    }
+  ]
+}

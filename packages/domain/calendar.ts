@@ -18,7 +18,7 @@ function nextDay(date:string){if(!validDate(date))throw new AppError('INVALID_DA
 function utc(value:string){const d=new Date(value);if(!Number.isFinite(d.valueOf()))throw new AppError('INVALID_DATE');return d.toISOString().replaceAll('-','').replaceAll(':','').replace(/\.\d{3}/,'');}
 function dateOnly(value:string){return new Date(value).toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});}
 function escapeText(value:string){return value.replaceAll('\\','\\\\').replace(/\r\n|\r|\n/g,'\\n').replaceAll(';','\\;').replaceAll(',','\\,').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'');}
-export function foldLine(value:string){let output='',line='',size=0;for(const char of value){const bytes=Buffer.byteLength(char,'utf8');if(size+bytes>75){output+=line+'\r\n';line=' ';size=1;}line+=char;size+=bytes;}return output+line;}
+export function foldLine(value:string){let output='',line='',size=0;for(const char of value){const point=char.codePointAt(0)!;const bytes=point<=0x7f?1:point<=0x7ff?2:point<=0xffff?3:4;if(size+bytes>75){output+=line+'\r\n';line=' ';size=1;}line+=char;size+=bytes;}return output+line;}
 export function createIcs(item:Action,uid:string,options:CalendarOptions,now=new Date()) {
   if(!calendarPreview(item).eligible)throw new AppError('INVALID_INPUT');
   if(!/^[a-zA-Z0-9@._-]{1,160}$/.test(uid))throw new AppError('INVALID_INPUT');

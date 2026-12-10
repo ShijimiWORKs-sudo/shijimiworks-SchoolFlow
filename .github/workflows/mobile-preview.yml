@@ -1,0 +1,124 @@
+name: Mobile internal preview
+
+on:
+  push:
+    branches: [work/schoolflow-mobile-preview]
+    paths:
+      - 'apps/mobile/**'
+      - 'packages/domain/**'
+      - 'package*.json'
+      - 'scripts/*mobile*'
+      - 'tests/mobile/**'
+      - '.maestro/**'
+      - '.github/workflows/mobile-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SCHOOLFLOW_MODE: demo
+  EXPO_NO_DOTENV: '1'
+  CI: '1'
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.21.0'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Check application and source boundary
+        run: |
+          npm run mobile:typecheck
+          npm run mobile:lint
+          npm run mobile:test
+          python3 -m unittest discover -s tests/mobile -p 'test_*.py'
+          npm run mobile:boundary
+          npm run mobile:sdk-check
+      - name: Generate release native project
+        working-directory: apps/mobile
+        env:
+          SCHOOLFLOW_SIGNING: github
+        run: npx expo prebuild --platform android --no-install
+      - name: Build signed standalone APK
+        working-directory: apps/mobile/android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SCHOOLFLOW_ANDROID_KEYSTORE }}
+          SF_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.SCHOOLFLOW_ANDROID_PASSWORD }}
+          SF_ANDROID_KEY_ALIAS: ${{ secrets.SCHOOLFLOW_ANDROID_ALIAS }}
+        run: |
+          test -n "$KEYSTORE_BASE64"
+          export SF_ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/schoolflow-preview.p12"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$SF_ANDROID_KEYSTORE_PATH"
+          chmod 600 "$SF_ANDROID_KEYSTORE_PATH"
+          trap 'rm -f "$SF_ANDROID_KEYSTORE_PATH"' EXIT
+          ./gradlew :app:assembleRelease --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4g -Pandroid.enablePngCrunchInReleaseBuilds=false
+      - name: Verify signature, permissions and bundled demo
+        run: |
+          mkdir -p .local/mobile-builds
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk .local/mobile-builds/SchoolFlow-preview.apk
+          python3 scripts/verify-mobile-apk.py .local/mobile-builds/SchoolFlow-preview.apk --source-commit "$GITHUB_SHA" --output .local/mobile-builds/android-build.json
+      - name: Upload installable APK
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SchoolFlow-android-preview-${{ github.sha }}
+          path: .local/mobile-builds/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Install pinned Maestro
+        run: |
+          mkdir -p "$RUNNER_TEMP/maestro-download"
+          cd "$RUNNER_TEMP/maestro-download"
+          curl --fail --location --retry 3 -O https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.13.0/maestro.zip
+          curl --fail --location --retry 3 -O https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.13.0/checksums_sha256.txt
+          grep 'maestro.zip$' checksums_sha256.txt | sha256sum --check -
+          unzip -q maestro.zip -d "$RUNNER_TEMP/maestro-cli"
+          echo "$RUNNER_TEMP/maestro-cli/maestro/bin" >> "$GITHUB_PATH"
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Exercise release APK offline
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install .local/mobile-builds/SchoolFlow-preview.apk
+            adb shell cmd connectivity airplane-mode enable
+            adb shell svc wifi disable
+            adb shell svc data disable
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+            mkdir -p .local/mobile-ui
+            maestro test --format junit --output .local/mobile-ui/results.xml --test-output-dir .local/mobile-ui .maestro/offline-preview.yaml
+            adb shell settings put system font_scale 1.3
+            maestro test --format junit --output .local/mobile-ui/large-text-results.xml --test-output-dir .local/mobile-ui/large-text .maestro/offline-preview.yaml
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SchoolFlow-android-emulator-${{ github.sha }}
+          path: .local/mobile-ui/
+          if-no-files-found: ignore
+          retention-days: 30

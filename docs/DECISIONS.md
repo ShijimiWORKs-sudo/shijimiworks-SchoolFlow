@@ -24,5 +24,11 @@
 | D-18 | NFR-16/17/21、AT-25 | Windowsブラウザーと320/390/430pxはWeb検証として記録する | iPhone/Android実機、読み上げ、実OCR精度、50件性能、20家庭需要検証は未実施 |
 | D-19 | DD-06/17、NFR-07 | liveの不信入力parserはDocker network none/read-only/CPU・メモリ制限を要求。local parserは合成fixtureだけを処理 | Docker未導入環境では本番parser隔離を実証済みとしない |
 | D-20 | API-01、FR-05/11、NFR-14、DD-05/07 | 原本OpenAPIは維持し、BFF statusのmode/CSRF/provider情報、文書のmanual_reanalysis_countを実装側の追加応答として返す。job取消/再試行はjob IDとjob versionを現在世代へ拘束する | 画面のモード識別と再解析回数表示に使用。P1操作を開放せず、job要求へ無関係な文書versionを補わないことで冪等再送を保持 |
+| D-21 | モバイル確認版追加指示3〜5 | apps/mobileに本人用の合成サンプル専用アプリを追加。JS・PNG/JPEG/PDFと事前描画全ページを同梱し、更新サーバー・PC・Metro・通常DBを起動時依存にしない | P1全体/実資料解析の完成とは扱わない。最終判定は両OSの機内モード実機試験 |
+| D-22 | 追加指示5/6 | expo-sqlite/kv-storeによる端末専用adapter、schemaVersion 2、version 1移行、直列化・receipt、破損案内・明示初期化を採用。P0家庭/利用枠から独立させる | デモを実環境へ自動移行しない。実サービスのcache/オフライン編集規則と保護保存の認定は変更しない |
+| D-23 | 追加指示6/7 | Expo58.1.2/RN0.88.2/mobile React19.3.0、Web React19.3.1をそれぞれ固定。Metroのreactとreact/*をmobile解決先へ統一。純粋なactions/calendar/errorsのみ共通化 | Doctor19/20のReact重複1件を明示。両OS出力/source mapで解決先を確認し、無条件の全体downgradeを避ける |
+| D-24 | 追加指示5/6/8 | 業務graphのNode/server/API依存・通信・任意資料入力・live切替を静的検査。updates無効、Android INTERNET等を除外。OS共有は同梱原本と確定ICSの送出だけ | framework内部の通信文字列だけで業務通信と判定しない。静的PASSと完成binary/実機PASSは区別 |
+| D-25 | 追加指示8/9/12 | Android署名release APKとiPhone本人端末向けad hocを基本とし、本人用TestFlightは別store profile。EAS CLI28.2.0はnpxでapps/mobileから実行 | Expo未ログイン・実projectId/Apple資格/UDID/profile未確認を仮値で埋めない。Androidの同一署名鍵を保持し、将来EAS移管でも引き継ぐ |
+| D-26 | 追加指示8/10/11 | .easignoreで秘密・ローカルDB/Storage・署名・試験出力を除外し、必要なpure shared code/assets/workspace manifestsを保持。source commit、build ID、配布/期限、本人試験をOS別に記録 | 実機未操作は未確認のまま記録。PC停止・機内モードcold start、強制終了後の保存、削除/resetを必須の本人受入とする |
 
 現在の依存版はpackage-lock.jsonを正とする。一般的な環境差による再解決を避けるため、再開時はnpm.cmd ciを使用する。ローカルDBのWindows日本語パス制約はLOCALAPPDATA内のASCII junction経由でnative executableへ渡す。通常の作業/成果物パスは指定した日本語フォルダを維持する。

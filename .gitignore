@@ -12,3 +12,16 @@ test-results/
 *.log
 __pycache__/
 dist/
+.expo/
+apps/mobile/android/
+apps/mobile/ios/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.p8
+*.mobileprovision
+credentials.json
+*.ipa
+*.apk
+*.aab

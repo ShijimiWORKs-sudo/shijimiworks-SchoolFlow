@@ -27,6 +27,24 @@ TRACEABILITY.csvは原本traceability.csvのFR29件、BR36件、NFR25件、AT29�
 
 実サービスの有料契約、本番公開、mainへのmergeは今回の自動実行範囲に含めない。
 
+## 追加工程: モバイル確認版
+
+2026年12月10日の追加指示により、`work/schoolflow-mobile-preview` の `apps/mobile` にExpo/React Nativeの本人用確認版を追加する。P0を引き継ぎ、本人のiPhone・Androidへ入る配布buildを作成して、PC/Metro/通常DBなしの起動と再起動後の保存を確認する。P1全体の完成とは扱わない。範囲は [MOBILE_SCOPE.md](MOBILE_SCOPE.md)、準備は [MOBILE_SETUP_WINDOWS.md](MOBILE_SETUP_WINDOWS.md)、本人試験は [MOBILE_INSTALL.md](MOBILE_INSTALL.md) に分ける。
+
+| 工程 | 成果物 | 判定 |
+|---|---|---|
+| M-01 本体と共有処理 | 日本語UI、サンプル選択、根拠/確認課題、訂正・選択確定、一覧/詳細、手入力、ICS | モバイル型/lint、既存domain回帰試験。実機表示とは別判定 |
+| M-02 端末内デモ | SQLite adapter、schema版/移行、保存・再読込、二重操作、削除/初期化、破損案内 | 合成データだけの単体試験。P0通常家庭/利用枠へ接続しない |
+| M-03 同梱と境界 | 未改変fixture、PDF全ページ事前描画、static assets、業務import graph、更新無効、source upload除外 | Android/iOSのJS・asset出力、React解決、静的境界。署名buildの成功を意味しない |
+| M-04 本人向けbuild | Android署名release APK、iPhone ad hoc（既存本人用TestFlightなら別store profile）、ソースcommit/署名/導入先 | OS別にnative build、取得可能性、profileの対象端末、有効期限を確認。未設定アカウント・署名を仮値で補わない |
+| M-05 実機受入 | PC停止・機内モードで起動、サンプル訂正確定、強制終了後保存、削除/reset、文字拡大/戻る/復帰 | 本人端末ごとに機種/OS/build IDと結果を記録。実機を操作できない場合は本人確認待ち |
+
+ビルド元のソースcommitを固定してから内部配布buildを実行する。後から結果文書を更新したcommitと区別する。実行済み範囲・残る本人操作は [MOBILE_BUILD_REPORT.md](MOBILE_BUILD_REPORT.md) と [MOBILE_TEST_RESULTS.md](MOBILE_TEST_RESULTS.md) を正とする。
+
+モバイルは合成サンプル専用で、カメラ・任意写真/ファイル選択・共有受信・liveスイッチを提供しない。実資料OCR/AI、ネイティブ認証と公開HTTPS API、家庭隔離、保護token保存、通信失敗時の扱いは後続に残す。今回の端末内デモ編集は、実サービスのオフライン編集規則を変更しない。
+
+本人の利用可能な既存枠による内部build・本人向け導入は今回の対象に含む。新たな有料契約・プラン変更・ストア一般公開・mainへのmergeは行わない。P0のparser隔離、独立journal、backup復元公開ゲート等は実資料利用前の必須条件として維持する。
+
 ## P1への引継ぎ
 
 | 機能群 | 実装内容 | 必須の追加試験 |

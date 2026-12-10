@@ -1,0 +1,219 @@
+# Android native release preview. The runner enables airplane mode before this flow.
+# Only the first launch clears app data. stopApp + subsequent launchApp preserve it.
+# Uses the installed APK; no Expo Go, development client, Metro, API, or PostgreSQL.
+# Reference: https://docs.maestro.dev/reference/commands-available/launchapp
+# Reference: https://docs.maestro.dev/reference/commands-available/scrolluntilvisible
+appId: jp.shijimiworks.schoolflow.preview
+name: SchoolFlow offline native preview persistence
+tags:
+  - android
+  - offline
+  - synthetic-demo
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- assertVisible: "実際の学校資料はまだ解析できません"
+- scrollUntilVisible:
+    element:
+      id: "welcome-start"
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: "01-welcome-offline"
+- tapOn:
+    id: "welcome-start"
+- assertVisible:
+    id: "sample-png"
+- tapOn:
+    id: "sample-png"
+- scrollUntilVisible:
+    element:
+      id: "sample-use"
+    direction: DOWN
+    timeout: 30000
+# Android back returns from the sample detail to the sample catalogue.
+- back
+- assertVisible:
+    id: "sample-png"
+- tapOn:
+    id: "sample-png"
+- scrollUntilVisible:
+    element:
+      id: "sample-use"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "sample-use"
+- scrollUntilVisible:
+    element:
+      id: "candidate-select-1"
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: "02-bundled-candidate-evidence"
+- tapOn:
+    id: "candidate-select-1"
+- scrollUntilVisible:
+    element:
+      id: "candidate-title-input"
+    direction: DOWN
+    timeout: 30000
+    centerElement: true
+- tapOn:
+    id: "candidate-title-input"
+- eraseText
+- inputText: "Mobile demo persistence"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "candidate-ack-scope_unassigned"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "candidate-ack-scope_unassigned"
+- assertVisible:
+    id: "candidate-ack-scope_unassigned"
+    checked: true
+- scrollUntilVisible:
+    element:
+      id: "candidate-ack-inferred_date"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "candidate-ack-inferred_date"
+- assertVisible:
+    id: "candidate-ack-inferred_date"
+    checked: true
+- scrollUntilVisible:
+    element:
+      id: "candidate-confirm-ack"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "candidate-confirm-ack"
+- scrollUntilVisible:
+    element:
+      id: "candidate-confirm"
+    direction: DOWN
+    timeout: 30000
+- assertVisible:
+    id: "candidate-confirm"
+    enabled: true
+- tapOn:
+    id: "candidate-confirm"
+- assertVisible:
+    id: "items-tab"
+    enabled: true
+- tapOn:
+    id: "items-tab"
+- scrollUntilVisible:
+    element:
+      id: "confirmed-item-card"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: ".*Mobile demo persistence.*"
+- takeScreenshot: "03-confirmed-offline"
+# Force stop, then cold-launch the same installed application without clearing storage.
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible:
+      id: "items-tab"
+    timeout: 30000
+- tapOn:
+    id: "items-tab"
+- scrollUntilVisible:
+    element:
+      id: "confirmed-item-card"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: ".*Mobile demo persistence.*"
+- takeScreenshot: "04-persisted-after-force-stop"
+- tapOn:
+    id: "confirmed-item-card"
+- assertVisible:
+    id: "item-title"
+    text: "Mobile demo persistence"
+- takeScreenshot: "05-item-detail-restored"
+# Returning from the OS launcher exercises AppState reload without losing the detail.
+- pressKey: home
+- launchApp:
+    stopApp: false
+- assertVisible:
+    id: "item-title"
+    text: "Mobile demo persistence"
+- back
+- assertVisible: "確定した予定・対応"
+- scrollUntilVisible:
+    element:
+      id: "confirmed-item-card"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "confirmed-item-card"
+- scrollUntilVisible:
+    element:
+      id: "item-delete"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "item-delete"
+- tapOn: "削除する"
+- assertVisible: "まだ確定項目はありません"
+- assertNotVisible: ".*Mobile demo persistence.*"
+- takeScreenshot: "06-item-deleted"
+# Deletion must also survive a force stop.
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible:
+      id: "items-tab"
+    timeout: 30000
+- tapOn:
+    id: "items-tab"
+- assertVisible: "まだ確定項目はありません"
+- tapOn:
+    id: "settings-tab"
+- scrollUntilVisible:
+    element:
+      id: "demo-reset"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "demo-reset"
+- tapOn: "削除する"
+- scrollUntilVisible:
+    element:
+      id: "welcome-start"
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: "07-reset-welcome"
+# A cold launch after the explicit reset must remain empty.
+- stopApp
+- launchApp:
+    clearState: false
+- scrollUntilVisible:
+    element:
+      id: "welcome-start"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "welcome-start"
+- tapOn:
+    id: "documents-tab"
+- assertVisible: "まだ資料はありません"
+- tapOn:
+    id: "items-tab"
+- assertVisible: "まだ確定項目はありません"
+- tapOn:
+    id: "settings-tab"
+- scrollUntilVisible:
+    element:
+      text: "保存した資料：0件"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "保存した資料：0件"
+- assertVisible: "確定項目：0件"
+- takeScreenshot: "08-reset-persisted-empty"
