@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "openapi_paths": 67,
+  "openapi_operations": 81,
+  "openapi_component_schemas": 45,
+  "fr_coverage": 29,
+  "normal_fixtures": 5,
+  "invalid_fixtures": 3,
+  "sql_tables": 37,
+  "table_level_foreign_keys_checked": 41,
+  "traceability_rows": 131,
+  "errors": [],
+  "not_executed": [
+    "Full OpenAPI specification validation",
+    "PostgreSQL parser/runtime/migration",
+    "RLS real roles/concurrency",
+    "HTTP/server integration",
+    "Provider integration",
+    "iOS/Android device tests",
+    "Performance/quality/business validation"
+  ]
+}

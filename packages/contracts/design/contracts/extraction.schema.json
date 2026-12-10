@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schoolflow.example/schemas/extraction/1.0",
+  "title": "SchoolFlow untrusted extraction candidate output",
+  "description": "AIの候補出力。DB IDs、家族権限、確定命令、外部送信先を受け取らない。adapterはprovider対応subsetへ変換し、戻り値は本schemaと意味検査で再検証する。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "issuer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "issue_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "issue_date_expression": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "title",
+        "issuer",
+        "issue_date",
+        "issue_date_expression"
+      ]
+    },
+    "readability": {
+      "type": "string",
+      "enum": [
+        "readable",
+        "partially_readable",
+        "unreadable"
+      ]
+    },
+    "overflow_detected": {
+      "type": "boolean"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "candidate_index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "event",
+              "task",
+              "material",
+              "payment"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "audience_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
+          },
+          "date_mode": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "date",
+              "datetime"
+            ]
+          },
+          "due_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "due_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "end_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "start_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "end_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "timezone": {
+            "type": "string",
+            "const": "Asia/Tokyo"
+          },
+          "required_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "prepare_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "date_expression": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "condition_text": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "amount_jpy": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 99999999
+          },
+          "amount_basis": {
+            "type": "string",
+            "enum": [
+              "per_child",
+              "household_total",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "payment_method_note": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "checklist_labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "maxItems": 50
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "page_number": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "field": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "excerpt": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "block_keys": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^p[1-5]-b[0-9]{1,6}$"
+                  },
+                  "maxItems": 20
+                }
+              },
+              "required": [
+                "page_number",
+                "field",
+                "excerpt",
+                "block_keys"
+              ]
+            },
+            "maxItems": 30
+          },
+          "inference_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "year_inferred",
+                "relative_date",
+                "weekday_mismatch",
+                "date_unknown",
+                "invalid_date",
+                "end_missing",
+                "audience_unknown",
+                "conditional",
+                "amount_unit_unknown",
+                "repeating_unsupported",
+                "evidence_unverified"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 11
+          }
+        },
+        "required": [
+          "candidate_index",
+          "type",
+          "title",
+          "description",
+          "audience_text",
+          "date_mode",
+          "due_date",
+          "due_time",
+          "start_date",
+          "end_date",
+          "start_at",
+          "end_at",
+          "timezone",
+          "required_on",
+          "prepare_on",
+          "date_expression",
+          "condition_text",
+          "amount_jpy",
+          "amount_basis",
+          "payment_method_note",
+          "checklist_labels",
+          "evidence",
+          "inference_flags"
+        ]
+      },
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "schema_version",
+    "document",
+    "readability",
+    "overflow_detected",
+    "candidates"
+  ],
+  "x-semantic-validation": [
+    "candidate_index must be unique and 1..50.",
+    "sum of evidence excerpts per candidate <=500 Unicode code points.",
+    "readability=unreadable cannot produce confirmed actions; never normalize model refusal/incomplete/error into no_candidates.",
+    "overflow_detected=true requires smaller re-import; never silently truncate beyond50.",
+    "All OCR block_keys/page references are checked against supplied selected pages.",
+    "This is the canonical schema. A pre-validation normalizer preserves raw model dates and OCR expressions/evidence, converts impossible date proposals to null/date_mode=unknown, and attaches invalid_date/INVALID_DATE. Such a candidate remains reviewable; the raw invalid payload intentionally fails direct canonical format validation.",
+    "No user profile, household UUID, child database ID, permission, billing state, or confirmation command is sent to the model."
+  ]
+}

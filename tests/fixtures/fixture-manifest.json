@@ -1,0 +1,149 @@
+{
+  "notice": "全件合成。SHA-256一致の同梱fixtureだけをlocal adapterが処理。実OCR・AI精度評価ではない。",
+  "files": [
+    {
+      "name": "synthetic-notice.png",
+      "sha256": "cef370780fcdb502ba7e6d321bfd6ea7cbdbe13d002c217c30e4f3cf3a00238e",
+      "pages": [
+        {
+          "source_page_number": 1,
+          "text": "架空小学校 2027年4月5日。遠足の参加票を4月13日までに提出。",
+          "candidate": {
+            "candidate_index": 1,
+            "type": "task",
+            "title": "遠足の参加票を提出",
+            "description": "合成資料の動作確認です。",
+            "audience_text": "家庭",
+            "date_mode": "date",
+            "due_date": "2027-04-13",
+            "due_time": null,
+            "start_date": null,
+            "end_date": null,
+            "start_at": null,
+            "end_at": null,
+            "timezone": "Asia/Tokyo",
+            "required_on": null,
+            "prepare_on": null,
+            "date_expression": "4月13日まで",
+            "condition_text": "",
+            "amount_jpy": null,
+            "amount_basis": "not_applicable",
+            "payment_method_note": "",
+            "checklist_labels": [],
+            "evidence": [],
+            "inference_flags": [
+              "year_inferred"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "synthetic-notice.jpg",
+      "sha256": "a390f1877173b0b7d705f4998197de5e60b214289f7cc8a8617c7a1d34b47d5f",
+      "pages": [
+        {
+          "source_page_number": 1,
+          "text": "架空小学校 2027年4月5日。遠足の参加票を4月13日までに提出。",
+          "candidate": {
+            "candidate_index": 1,
+            "type": "task",
+            "title": "遠足の参加票を提出",
+            "description": "合成資料の動作確認です。",
+            "audience_text": "家庭",
+            "date_mode": "date",
+            "due_date": "2027-04-13",
+            "due_time": null,
+            "start_date": null,
+            "end_date": null,
+            "start_at": null,
+            "end_at": null,
+            "timezone": "Asia/Tokyo",
+            "required_on": null,
+            "prepare_on": null,
+            "date_expression": "4月13日まで",
+            "condition_text": "",
+            "amount_jpy": null,
+            "amount_basis": "not_applicable",
+            "payment_method_note": "",
+            "checklist_labels": [],
+            "evidence": [],
+            "inference_flags": [
+              "year_inferred"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "synthetic-notice.pdf",
+      "sha256": "e225ea020b07237489fd4a5761587194e99c00c05c5da16818fa4d3260f34703",
+      "pages": [
+        {
+          "source_page_number": 1,
+          "text": "架空小学校 2027年4月5日。遠足の参加票を4月13日までに提出。",
+          "candidate": {
+            "candidate_index": 1,
+            "type": "task",
+            "title": "遠足の参加票を提出",
+            "description": "合成資料の動作確認です。",
+            "audience_text": "家庭",
+            "date_mode": "date",
+            "due_date": "2027-04-13",
+            "due_time": null,
+            "start_date": null,
+            "end_date": null,
+            "start_at": null,
+            "end_at": null,
+            "timezone": "Asia/Tokyo",
+            "required_on": null,
+            "prepare_on": null,
+            "date_expression": "4月13日まで",
+            "condition_text": "",
+            "amount_jpy": null,
+            "amount_basis": "not_applicable",
+            "payment_method_note": "",
+            "checklist_labels": [],
+            "evidence": [],
+            "inference_flags": [
+              "year_inferred"
+            ]
+          }
+        },
+        {
+          "source_page_number": 2,
+          "text": "Pay 500 JPY by 2027-04-15.",
+          "candidate": {
+            "candidate_index": 1,
+            "type": "payment",
+            "title": "合成教材費を支払う",
+            "description": "合成資料の動作確認です。",
+            "audience_text": "家庭",
+            "date_mode": "date",
+            "due_date": "2027-04-15",
+            "due_time": null,
+            "start_date": null,
+            "end_date": null,
+            "start_at": null,
+            "end_at": null,
+            "timezone": "Asia/Tokyo",
+            "required_on": null,
+            "prepare_on": null,
+            "date_expression": "2027-04-15",
+            "condition_text": "",
+            "amount_jpy": 500,
+            "amount_basis": "household_total",
+            "payment_method_note": "",
+            "checklist_labels": [],
+            "evidence": [],
+            "inference_flags": []
+          }
+        },
+        {
+          "source_page_number": 3,
+          "text": "SYNTHETIC PAGE 3 - No action items. UNSELECTED PAGE MUST NOT LEAVE WORKER."
+        }
+      ]
+    }
+  ]
+}

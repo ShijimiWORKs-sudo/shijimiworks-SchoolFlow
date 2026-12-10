@@ -1,0 +1,26 @@
+digraph screen_flow {
+ graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.25", ranksep="0.36", fontname="Noto Sans CJK JP", dpi=170];
+ node [shape=box, style="rounded,filled", fillcolor="#F5F7FA", color="#40546B", fontname="Noto Sans CJK JP", fontsize=15, margin="0.13,0.10"];
+ edge [color="#68788B",arrowsize=0.7];
+ s1 [label="SC-01 認証"];
+ s2 [label="SC-02 家庭設定"];
+ s3 [label="SC-03 ホーム",fillcolor="#E9F1FA"];
+ s4 [label="SC-04 取込"];
+ s5 [label="SC-05 処理状況"];
+ s6 [label="SC-06 結果確認",fillcolor="#EAF3ED"];
+ s7 [label="SC-07 項目詳細"];
+ s8 [label="SC-08 予定"];
+ s9 [label="SC-09 資料"];
+ s10 [label="SC-10 家族管理"];
+ s11 [label="SC-11 設定"];
+ s12 [label="SC-12 ヘルプ"];
+ s1 -> s2 -> s3;
+ s3 -> s4 -> s5 -> s6 -> s7;
+ s3 -> s8 -> s7;
+ s3 -> s9 -> s6;
+ s3 -> s11;
+ s11 -> s10;
+ s11 -> s12;
+ {rank=same;s4;s8;s9;s11;}
+ {rank=same;s5;s10;s12;}
+}

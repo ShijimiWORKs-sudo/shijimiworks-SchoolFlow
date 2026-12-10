@@ -1,0 +1,414 @@
+{
+  "notice": "全件合成データ。schema validationと意味検査は別に実施する。実ユーザーデータではない。",
+  "valid_extraction": {
+    "schema_version": "1.0",
+    "document": {
+      "title": "2年生 遠足のお知らせ",
+      "issuer": "架空小学校",
+      "issue_date": "2027-04-05",
+      "issue_date_expression": "2027年4月5日発行"
+    },
+    "readability": "readable",
+    "overflow_detected": false,
+    "candidates": [
+      {
+        "candidate_index": 1,
+        "type": "task",
+        "title": "遠足の参加票を提出",
+        "description": "登校時に持参する。",
+        "audience_text": "2年生",
+        "date_mode": "date",
+        "due_date": "2027-04-13",
+        "due_time": null,
+        "start_date": null,
+        "end_date": null,
+        "start_at": null,
+        "end_at": null,
+        "timezone": "Asia/Tokyo",
+        "required_on": null,
+        "prepare_on": null,
+        "date_expression": "4月13日の登校時まで",
+        "condition_text": "",
+        "amount_jpy": null,
+        "amount_basis": "not_applicable",
+        "payment_method_note": "",
+        "checklist_labels": [],
+        "evidence": [
+          {
+            "page_number": 1,
+            "field": "due_date",
+            "excerpt": "参加票は4月13日の登校時まで",
+            "block_keys": [
+              "p1-b4"
+            ]
+          }
+        ],
+        "inference_flags": [
+          "year_inferred"
+        ]
+      }
+    ]
+  },
+  "valid_confirmation": {
+    "generation": 1,
+    "acknowledge_document_shared": true,
+    "save_document_only": false,
+    "selections": [
+      {
+        "candidate_id": "60000000-0000-4000-8000-000000000001",
+        "candidate_version": 1,
+        "operation": "create",
+        "target_item_id": null,
+        "expected_item_version": null,
+        "acknowledge_changes": false,
+        "client_item_key": "70000000-0000-4000-8000-000000000001",
+        "variant_key": "child:30000000-0000-4000-8000-000000000001",
+        "value": {
+          "date_mode": "date",
+          "due_date": "2027-04-13",
+          "due_time": null,
+          "start_date": null,
+          "end_date": null,
+          "start_at": null,
+          "end_at": null,
+          "timezone": "Asia/Tokyo",
+          "required_on": null,
+          "prepare_on": null,
+          "date_expression": "4月13日の登校時まで",
+          "type": "task",
+          "title": "遠足の参加票を提出",
+          "description": "登校時に持参する。",
+          "scope": "children",
+          "child_ids": [
+            "30000000-0000-4000-8000-000000000001"
+          ],
+          "assignee_id": "10000000-0000-4000-8000-000000000001",
+          "status": "open",
+          "condition_text": "",
+          "amount_jpy": null,
+          "amount_basis": "not_applicable",
+          "payment_method_note": "",
+          "checklist": [],
+          "acknowledgements": {
+            "inferred_date": true
+          }
+        }
+      }
+    ]
+  },
+  "valid_manual_item": {
+    "client_item_key": "70000000-0000-4000-8000-000000000001",
+    "value": {
+      "date_mode": "date",
+      "due_date": "2027-04-13",
+      "due_time": null,
+      "start_date": null,
+      "end_date": null,
+      "start_at": null,
+      "end_at": null,
+      "timezone": "Asia/Tokyo",
+      "required_on": null,
+      "prepare_on": null,
+      "date_expression": "4月13日の登校時まで",
+      "type": "task",
+      "title": "遠足の参加票を提出",
+      "description": "登校時に持参する。",
+      "scope": "children",
+      "child_ids": [
+        "30000000-0000-4000-8000-000000000001"
+      ],
+      "assignee_id": "10000000-0000-4000-8000-000000000001",
+      "status": "open",
+      "condition_text": "",
+      "amount_jpy": null,
+      "amount_basis": "not_applicable",
+      "payment_method_note": "",
+      "checklist": [],
+      "acknowledgements": {
+        "inferred_date": true
+      }
+    }
+  },
+  "schema_invalid_examples": [
+    {
+      "name": "invalid_calendar_date",
+      "value": {
+        "schema_version": "1.0",
+        "document": {
+          "title": "2年生 遠足のお知らせ",
+          "issuer": "架空小学校",
+          "issue_date": "2027-04-05",
+          "issue_date_expression": "2027年4月5日発行"
+        },
+        "readability": "readable",
+        "overflow_detected": false,
+        "candidates": [
+          {
+            "candidate_index": 1,
+            "type": "task",
+            "title": "遠足の参加票を提出",
+            "description": "登校時に持参する。",
+            "audience_text": "2年生",
+            "date_mode": "date",
+            "due_date": "2027-02-30",
+            "due_time": null,
+            "start_date": null,
+            "end_date": null,
+            "start_at": null,
+            "end_at": null,
+            "timezone": "Asia/Tokyo",
+            "required_on": null,
+            "prepare_on": null,
+            "date_expression": "4月13日の登校時まで",
+            "condition_text": "",
+            "amount_jpy": null,
+            "amount_basis": "not_applicable",
+            "payment_method_note": "",
+            "checklist_labels": [],
+            "evidence": [
+              {
+                "page_number": 1,
+                "field": "due_date",
+                "excerpt": "参加票は4月13日の登校時まで",
+                "block_keys": [
+                  "p1-b4"
+                ]
+              }
+            ],
+            "inference_flags": [
+              "year_inferred"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "forbidden_household_id",
+      "value": {
+        "schema_version": "1.0",
+        "document": {
+          "title": "2年生 遠足のお知らせ",
+          "issuer": "架空小学校",
+          "issue_date": "2027-04-05",
+          "issue_date_expression": "2027年4月5日発行"
+        },
+        "readability": "readable",
+        "overflow_detected": false,
+        "candidates": [
+          {
+            "candidate_index": 1,
+            "type": "task",
+            "title": "遠足の参加票を提出",
+            "description": "登校時に持参する。",
+            "audience_text": "2年生",
+            "date_mode": "date",
+            "due_date": "2027-04-13",
+            "due_time": null,
+            "start_date": null,
+            "end_date": null,
+            "start_at": null,
+            "end_at": null,
+            "timezone": "Asia/Tokyo",
+            "required_on": null,
+            "prepare_on": null,
+            "date_expression": "4月13日の登校時まで",
+            "condition_text": "",
+            "amount_jpy": null,
+            "amount_basis": "not_applicable",
+            "payment_method_note": "",
+            "checklist_labels": [],
+            "evidence": [
+              {
+                "page_number": 1,
+                "field": "due_date",
+                "excerpt": "参加票は4月13日の登校時まで",
+                "block_keys": [
+                  "p1-b4"
+                ]
+              }
+            ],
+            "inference_flags": [
+              "year_inferred"
+            ],
+            "household_id": "20000000-0000-4000-8000-000000000001"
+          }
+        ]
+      }
+    }
+  ],
+  "semantic_cases": [
+    {
+      "name": "event_end_missing",
+      "expected": "Allow confirmed storage with end_at=null and END_MISSING acknowledgement; calendar export requires explicit end or all-day choice.",
+      "source": "4月16日9時集合"
+    },
+    {
+      "name": "weekday_mismatch",
+      "expected": "WEEKDAY_MISMATCH; correct date or explicitly store date_mode=unknown. A checkbox alone cannot override contradiction.",
+      "source": "2026年12月9日（月）"
+    },
+    {
+      "name": "relative_base_missing",
+      "expected": "RELATIVE_BASE_MISSING",
+      "source": "明日までに提出",
+      "issue_date": null
+    },
+    {
+      "name": "unknown_android_save",
+      "expected": "handed_off or unknown; never save_confirmed",
+      "platform": "android",
+      "dialog_action": "done",
+      "event_id": null
+    }
+  ],
+  "valid_normalized_invalid_date": {
+    "schema_version": "1.0",
+    "document": {
+      "title": "2年生 遠足のお知らせ",
+      "issuer": "架空小学校",
+      "issue_date": "2027-04-05",
+      "issue_date_expression": "2027年4月5日発行"
+    },
+    "readability": "readable",
+    "overflow_detected": false,
+    "candidates": [
+      {
+        "candidate_index": 1,
+        "type": "task",
+        "title": "遠足の参加票を提出",
+        "description": "登校時に持参する。",
+        "audience_text": "2年生",
+        "date_mode": "unknown",
+        "due_date": null,
+        "due_time": null,
+        "start_date": null,
+        "end_date": null,
+        "start_at": null,
+        "end_at": null,
+        "timezone": "Asia/Tokyo",
+        "required_on": null,
+        "prepare_on": null,
+        "date_expression": "2027年2月30日まで",
+        "condition_text": "",
+        "amount_jpy": null,
+        "amount_basis": "not_applicable",
+        "payment_method_note": "",
+        "checklist_labels": [],
+        "evidence": [
+          {
+            "page_number": 1,
+            "field": "due_date",
+            "excerpt": "2027年2月30日まで",
+            "block_keys": [
+              "p1-b4"
+            ]
+          }
+        ],
+        "inference_flags": [
+          "invalid_date",
+          "date_unknown"
+        ]
+      }
+    ]
+  },
+  "normalization_note": "invalid_calendar_dateはrawモデル候補をcanonicalへ直接通した異常例。実処理はraw表現と根拠を保持してnull+INVALID_DATEへ正規化しvalid_normalized_invalid_dateとしてレビューを継続する。文書全体を失敗させない。",
+  "valid_update_existing_confirmation": {
+    "generation": 1,
+    "acknowledge_document_shared": true,
+    "save_document_only": false,
+    "selections": [
+      {
+        "candidate_id": "60000000-0000-4000-8000-000000000001",
+        "candidate_version": 1,
+        "operation": "update_existing",
+        "target_item_id": "80000000-0000-4000-8000-000000000001",
+        "expected_item_version": 4,
+        "acknowledge_changes": true,
+        "client_item_key": "70000000-0000-4000-8000-000000000001",
+        "variant_key": "child:30000000-0000-4000-8000-000000000001",
+        "value": {
+          "date_mode": "date",
+          "due_date": "2027-04-13",
+          "due_time": null,
+          "start_date": null,
+          "end_date": null,
+          "start_at": null,
+          "end_at": null,
+          "timezone": "Asia/Tokyo",
+          "required_on": null,
+          "prepare_on": null,
+          "date_expression": "4月13日の登校時まで",
+          "type": "task",
+          "title": "遠足の参加票を提出",
+          "description": "登校時に持参する。",
+          "scope": "children",
+          "child_ids": [
+            "30000000-0000-4000-8000-000000000001"
+          ],
+          "assignee_id": "10000000-0000-4000-8000-000000000001",
+          "status": "cancelled",
+          "condition_text": "",
+          "amount_jpy": null,
+          "amount_basis": "not_applicable",
+          "payment_method_note": "",
+          "checklist": [],
+          "acknowledgements": {
+            "inferred_date": true
+          }
+        }
+      }
+    ]
+  },
+  "schema_invalid_confirmation_examples": [
+    {
+      "name": "update_without_item_version",
+      "value": {
+        "generation": 1,
+        "acknowledge_document_shared": true,
+        "save_document_only": false,
+        "selections": [
+          {
+            "candidate_id": "60000000-0000-4000-8000-000000000001",
+            "candidate_version": 1,
+            "operation": "update_existing",
+            "target_item_id": "80000000-0000-4000-8000-000000000001",
+            "expected_item_version": null,
+            "acknowledge_changes": true,
+            "client_item_key": "70000000-0000-4000-8000-000000000001",
+            "variant_key": "child:30000000-0000-4000-8000-000000000001",
+            "value": {
+              "date_mode": "date",
+              "due_date": "2027-04-13",
+              "due_time": null,
+              "start_date": null,
+              "end_date": null,
+              "start_at": null,
+              "end_at": null,
+              "timezone": "Asia/Tokyo",
+              "required_on": null,
+              "prepare_on": null,
+              "date_expression": "4月13日の登校時まで",
+              "type": "task",
+              "title": "遠足の参加票を提出",
+              "description": "登校時に持参する。",
+              "scope": "children",
+              "child_ids": [
+                "30000000-0000-4000-8000-000000000001"
+              ],
+              "assignee_id": "10000000-0000-4000-8000-000000000001",
+              "status": "cancelled",
+              "condition_text": "",
+              "amount_jpy": null,
+              "amount_basis": "not_applicable",
+              "payment_method_note": "",
+              "checklist": [],
+              "acknowledgements": {
+                "inferred_date": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

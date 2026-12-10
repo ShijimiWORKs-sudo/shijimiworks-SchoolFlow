@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Preserve the supplied design bytes and their source SHA-256 values.
+packages/contracts/design/** -text
+*.png binary
+*.jpg binary
+*.pdf binary

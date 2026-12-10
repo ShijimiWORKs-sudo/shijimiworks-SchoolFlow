@@ -1,0 +1,18 @@
+digraph job_states {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.4", ranksep="0.45", fontname="Noto Sans CJK JP", dpi=170];
+ node [shape=box,style="rounded,filled",fillcolor="#F5F7FA",color="#40546B",fontname="Noto Sans CJK JP",fontsize=15,margin="0.15,0.10"];
+ edge [fontname="Noto Sans CJK JP",fontsize=11,color="#68788B",arrowsize=0.7];
+ queued [label="queued\n受付・枠予約"];
+ running [label="running\n現状態確認・lease取得",fillcolor="#E9F1FA"];
+ success [label="succeeded\n候補保存・枠消費",fillcolor="#EAF3ED"];
+ retry [label="retry_wait\n待機後に再検査"];
+ failed [label="failed\n月間枠解放"];
+ cancelled [label="cancelled / stale\n結果破棄・月間枠解放"];
+ queued -> running;
+ running -> success [label="検証成功"];
+ running -> retry [label="一時障害"];
+ retry -> running [label="再開可能"];
+ running -> failed [label="恒久エラー / 上限"];
+ running -> cancelled [label="削除・取消・失効"];
+ {rank=same;success;retry;failed;}
+}

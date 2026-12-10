@@ -1,0 +1,63 @@
+{
+  "name": "schoolflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/domain",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "dev:web": "next dev apps/web --hostname 127.0.0.1",
+    "dev:worker": "tsx services/worker/src/main.ts",
+    "db:start": "tsx scripts/local-db.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "setup:local": "tsx scripts/setup-local.ts",
+    "build": "next build apps/web --webpack",
+    "start": "next start apps/web --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "tsx --test tests/domain/*.test.ts tests/ingest/*.test.ts tests/worker/*.test.ts",
+    "test:db": "tsx --test tests/db/*.test.ts",
+    "test:api": "tsx --test tests/api/*.test.ts",
+    "test:e2e": "playwright test",
+    "contracts": "tsx scripts/check-contracts.ts"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@supabase/supabase-js": "2.120.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "dotenv": "18.0.10",
+    "google-auth-library": "11.4.0",
+    "jose": "6.3.1",
+    "next": "16.5.1",
+    "openai": "7.72.0",
+    "pdfjs-dist": "6.5.438",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "eslint": "10.16.0",
+    "pdf-lib": "1.17.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

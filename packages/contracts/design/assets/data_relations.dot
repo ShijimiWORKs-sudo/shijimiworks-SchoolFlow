@@ -1,0 +1,24 @@
+digraph data_relations {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.4", ranksep="0.48", fontname="Noto Sans CJK JP", dpi=170];
+ node [shape=box, style="rounded,filled", fillcolor="#F5F7FA", color="#40546B", fontname="Noto Sans CJK JP", fontsize=15, margin="0.15,0.11"];
+ edge [fontname="Noto Sans CJK JP", fontsize=11, color="#68788B", arrowsize=0.7];
+ household [label="家庭",fillcolor="#E9F1FA"];
+ members [label="メンバー / 所有者"];
+ child [label="子ども / 年度履歴"];
+ document [label="資料 / 選択ページ\n共有状態・保存期限"];
+ job [label="解析ジョブ\n世代・lease・利用枠"];
+ candidate [label="AI候補 / 本人の下書き\n投稿者のみ閲覧"];
+ item [label="確定した予定 / TODO\n状態・版・担当",fillcolor="#EAF3ED"];
+ evidence [label="最小根拠 / 変更履歴"];
+ household -> members [label="1 : 多"];
+ household -> child [label="1 : 多"];
+ household -> document [label="1 : 多"];
+ document -> job [label="1 : 多（世代）"];
+ job -> candidate [label="1 : 0〜50"];
+ candidate -> item [label="本人の確定・子別分割"];
+ document -> item [label="任意の出典\n削除は連動しない",style=dashed];
+ child -> item [label="多 : 多",style=dashed];
+ members -> item [label="担当・更新",style=dashed];
+ item -> evidence [label="1 : 多"];
+ {rank=same;members;child;document;}
+}

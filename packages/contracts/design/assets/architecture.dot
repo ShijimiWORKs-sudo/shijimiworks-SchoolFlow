@@ -1,0 +1,29 @@
+digraph architecture {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.48", fontname="Noto Sans CJK JP", dpi=170];
+ node [shape=box, style="rounded,filled", fillcolor="#F5F7FA", color="#40546B", penwidth=1.3, fontname="Noto Sans CJK JP", fontsize=15, margin="0.16,0.12"];
+ edge [fontname="Noto Sans CJK JP", fontsize=11, color="#68788B", arrowsize=0.7];
+ clients [label="スマホWeb / iOS / Android\n取込・確認・家庭の一覧", fillcolor="#E9F1FA"];
+ auth [label="Supabase Auth\nメール認証・セッション"];
+ api [label="Cloud Run API / BFF\n認可・業務コマンド・原本配信", fillcolor="#EAF3ED"];
+ tasks [label="Cloud Tasks\n即時起動・再配送"];
+ scheduler [label="Scheduler\n回収・通知・削除・復旧処理"];
+ worker [label="Cloud Run Worker\n検査・OCR・候補・定期処理", fillcolor="#EAF3ED"];
+ db [label="PostgreSQL / outbox\n家庭・項目・状態・台帳", fillcolor="#FFF5DF"];
+ storage [label="非公開Storage\n選択ページ・期限付き出力", fillcolor="#FFF5DF"];
+ providers [label="OCR / 構造化AI\n必要な画像・文字列のみ"];
+ copies [label="独立バックアップ\n原本・manifest・削除台帳"];
+ clients -> auth [label="認証"];
+ clients -> api [label="業務操作"];
+ api -> tasks [label="受付確定後に配送"];
+ api -> db [label="RLS / 限定書込"];
+ api -> storage [label="現権限で取得"];
+ tasks -> worker;
+ scheduler -> worker [label="OIDC"];
+ worker -> db [label="世代・lease照合"];
+ worker -> storage;
+ worker -> providers;
+ storage -> copies [label="12時間以内ごと"];
+ {rank=same; auth; api;}
+ {rank=same; tasks; scheduler;}
+ {rank=same; db; storage; providers;}
+}
