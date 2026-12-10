@@ -9,13 +9,13 @@ name: Bundled formats and manual offline persistence
 - tapOn: {id: welcome-start}
 - tapOn: {id: sample-jpeg}
 - scrollUntilVisible:
-    element: {text: "元資料 1ページ"}
+    element: {id: sample-page-image-1}
     direction: DOWN
 - takeScreenshot: jpeg-original
 - back
 - tapOn: {id: sample-pdf}
 - scrollUntilVisible:
-    element: {text: "元資料 3ページ"}
+    element: {id: sample-page-image-3}
     direction: DOWN
     timeout: 30000
 - takeScreenshot: pdf-page-three

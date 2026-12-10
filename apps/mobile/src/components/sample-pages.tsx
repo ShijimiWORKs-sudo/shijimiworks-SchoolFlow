@@ -17,11 +17,14 @@ export function SamplePages({
           <Panel key={page.pageNumber}>
             <Heading level={3}>元資料 {page.pageNumber}ページ</Heading>
             <Image
+              testID={`sample-page-image-${page.pageNumber}`}
               source={page.imageAsset}
               accessibilityLabel={`${sample.title}の元資料${page.pageNumber}ページ。下に同じ原文を表示します。`}
               resizeMode="contain"
               style={{
                 width: "100%",
+                // Clear the bundled asset's intrinsic height before applying its ratio.
+                height: undefined,
                 aspectRatio: page.width / page.height,
                 backgroundColor: "#FFF",
               }}

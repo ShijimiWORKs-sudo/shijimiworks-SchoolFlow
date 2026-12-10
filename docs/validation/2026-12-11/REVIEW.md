@@ -12,6 +12,8 @@
 | R4 | 高（検証） | 複数shellコマンドの先行試験が失敗しても、最後の成功でCIが緑になる可能性 | native試験をset -euo pipefailの単一shellへ集約。通常/拡大/追加試験のどれかが失敗すればjob失敗 |
 | R5 | 中（権限） | Expo template由来SYSTEM_ALERT_WINDOWがreleaseに残っていた | 明示除外し完成APK検査の禁止一覧にも追加 |
 | R6 | 中（配布） | Actions artifactは期限付き・GitHubログイン必須で本人のAndroid導入を妨げる | 検証後のAPKとSHA256を静的GitHub Pagesで配布。公開前ローカル試験と公開後HTTP/hash検証を実施 |
+| R7 | 中（試験互換） | API30のOS共有見出しはShareで、API36向けの見出し判定が失敗 | 25-api30-first-ci/resultsとapi30-share-first.pngで実際のchooser表示を確認。PNG/ICSともShareの完全一致を追加し、全フローを再実行。アプリ例外はlogcatにない |
+| R8 | 高（表示） | 操作試験成功後の目視でPDF原文画像の横はみ出しを発見。React Native Imageが同梱画像の固有heightを既定値に足し、widthとaspectRatioだけでは解消しない | pdf-image-before-fix.pngに記録。heightをundefinedで明示解除し、画像自体のtestIDで全体が画面内に見えるまでスクロールする試験へ変更。アプリを再ビルドし、両APIの全操作と画面を再確認してから公開する |
 
 ## 検証範囲と限界
 
@@ -22,3 +24,11 @@
 既知のExpo Doctor React重複1件はWeb19.3.1とnative19.3.0の意図的な分離。bundle検査で各nativeに1copyしか含まれないことを確認する。依存監査の未解決項目は05-npm-audit.jsonを参照。任意資料・実OCR/AI・本番クラウド・P1全体の公開ではない。
 
 公開順序: ローカル/ネイティブ試験とコードレビュー → このフォルダへログ保存 → 実装・結果コミット/push → 検証済み静的サイトをgh-pagesへcommit/push → Pages有効化 → 公開URLとAPKを再検証。
+
+## 配布経路の検証
+
+30-pages-browser.json: 320/390/768/1280pxの横はみ出し、本文・対象OS案内、相対URL、コンソール/通信エラー、ボタンから取得したAPKのSHA256を検査しPASS。390/1280pxのスクリーンショットを目視し、本文・導入ボタン・手順の欠けがないことも確認。33-old-apk-rejected.txtはbuild 1の拒否、34-uncommitted-publication-rejected.txtは未コミット時の公開拒否という期待どおりの負例。
+
+旧APKに固定されていた一時workflow mobile-verify.ymlは、build_run/source_shaを必須入力にする再検証用へ修正。APK生成jobの成功、ビルド元と試験コミット間のアプリ・依存・検査器の差分なしを確認した上で、同じAPKをAPI30/36で再試験する。公開スクリプトは配布対象6ファイル以外を拒否し、試験コミットのGitHub run成功とアプリ差分なしも再照合する。
+
+依存監査はhigh/critical 0、moderate 3（Expo→fingerprint→minimatchの推移依存）。自動修正提案はExpo 52へのメジャーダウングレードのため適用していない。既知の未解消項目として残し、本番化前の依存更新対象とする。Expo Doctorの重複警告も全件成功とは記載しない。

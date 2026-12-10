@@ -1,0 +1,59 @@
+{
+  "status": "SUPERSEDED",
+  "checked_at": "2026-12-10T15:56:00.114Z",
+  "source_commit": "ebdba593d1fe9c46e010e9ad4ced0063c137bcb3",
+  "apk_sha256": "8414c0e87538b000e89c64ccfe659ba326167c569758f698f92184d1ca45f2f5",
+  "build_run": 48579868299,
+  "build_job_conclusion": "success",
+  "native_test_commit": "359f37b36b77c92f8089bb7df6fc62b7f0451452",
+  "native_workflow_run": 48584301936,
+  "native_workflow_conclusion": "success",
+  "native_workflow_url": "https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48584301936",
+  "p0_workflow_run": 48579868273,
+  "p0_workflow_conclusion": "success",
+  "suites": [
+    {
+      "api": 30,
+      "suite": "results.xml",
+      "status": "PASS",
+      "seconds": 150.176
+    },
+    {
+      "api": 30,
+      "suite": "large-text-results.xml",
+      "status": "PASS",
+      "seconds": 164.2
+    },
+    {
+      "api": 30,
+      "suite": "extended-results.xml",
+      "status": "PASS",
+      "seconds": 64.884
+    },
+    {
+      "api": 36,
+      "suite": "results.xml",
+      "status": "PASS",
+      "seconds": 164.315
+    },
+    {
+      "api": 36,
+      "suite": "large-text-results.xml",
+      "status": "PASS",
+      "seconds": 158.803
+    },
+    {
+      "api": 36,
+      "suite": "extended-results.xml",
+      "status": "PASS",
+      "seconds": 67.396
+    }
+  ],
+  "physical_device_tested": false,
+  "ios_native_tested": false,
+  "known_warnings": [
+    "Expo Doctor React duplicate warning (19/20 checks)",
+    "npm audit: 3 moderate, 0 high, 0 critical"
+  ],
+  "reason": "Automated checks passed, but final screenshot review found clipped sample images. Do not publish this APK."
+}

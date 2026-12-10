@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "source_commit": "ebdba593d1fe9c46e010e9ad4ced0063c137bcb3",
+  "source_commit_provenance": "Caller-supplied CI checkout commit; APK bytes alone do not attest source code",
+  "device_execution": "not tested by this verifier",
+  "checks": [
+    {
+      "name": "embedded_bundle_and_offline_fixtures",
+      "status": "PASS"
+    },
+    {
+      "name": "release_manifest_and_permissions",
+      "status": "PASS"
+    },
+    {
+      "name": "apksigner_signature_and_certificate",
+      "status": "PASS"
+    }
+  ],
+  "apk_name": "SchoolFlow-preview.apk",
+  "apk_size_bytes": 74583160,
+  "apk_sha256": "8414c0e87538b000e89c64ccfe659ba326167c569758f698f92184d1ca45f2f5",
+  "embedded_bundle": "assets/index.android.bundle",
+  "hermes_bytecode_version": 99,
+  "abi": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "fixture_count": 6,
+  "fixtures": [
+    {
+      "name": "synthetic-notice.png",
+      "sha256": "cef370780fcdb502ba7e6d321bfd6ea7cbdbe13d002c217c30e4f3cf3a00238e",
+      "apk_paths": [
+        "res/kP.png"
+      ]
+    },
+    {
+      "name": "synthetic-notice-jpeg.jpg",
+      "sha256": "a390f1877173b0b7d705f4998197de5e60b214289f7cc8a8617c7a1d34b47d5f",
+      "apk_paths": [
+        "res/gg.jpg"
+      ]
+    },
+    {
+      "name": "synthetic-notice.pdf",
+      "sha256": "e225ea020b07237489fd4a5761587194e99c00c05c5da16818fa4d3260f34703",
+      "apk_paths": [
+        "res/PO.pdf"
+      ]
+    },
+    {
+      "name": "synthetic-notice-page-1.png",
+      "sha256": "d1fed80f2e3794cbbb83fb81bcffdb60acbc8e27cae5fad3e8c34534c0dbac8a",
+      "apk_paths": [
+        "res/fV.png"
+      ]
+    },
+    {
+      "name": "synthetic-notice-page-2.png",
+      "sha256": "33403df216ac04ae5b3b3638c760cb1964217ffd77b4179cb66acc1d85e62fd2",
+      "apk_paths": [
+        "res/uK.png"
+      ]
+    },
+    {
+      "name": "synthetic-notice-page-3.png",
+      "sha256": "e81ebaa6657973e86f6a48c7a8f4e822ceb8ccf85c15340c6f837c79a2128039",
+      "apk_paths": [
+        "res/xl.png"
+      ]
+    }
+  ],
+  "zip_crc": "verified",
+  "package": "jp.shijimiworks.schoolflow.preview",
+  "version_name": "0.1.0",
+  "version_code": 2,
+  "debuggable": false,
+  "permissions": [
+    "android.permission.VIBRATE",
+    "jp.shijimiworks.schoolflow.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "forbidden_permissions": [],
+  "manifest_abi": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "signer": {
+    "signature_valid": true,
+    "certificate_sha256": "bea92b17b199504f27f25a1f7772bafbad33acbae24ecb1aa546b0f6a34a869c",
+    "matches_expected_preview_certificate": true
+  },
+  "build_tools_version": "37.0.0"
+}

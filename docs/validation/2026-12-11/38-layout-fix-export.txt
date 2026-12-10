@@ -1,0 +1,104 @@
+
+> schoolflow@0.1.0 mobile:export
+> npm -w @schoolflow/mobile run export:android && npm -w @schoolflow/mobile run export:ios && tsx scripts/check-mobile-bundles.ts
+
+
+> @schoolflow/mobile@0.1.0 export:android
+> expo export --platform android --output-dir ../../.local/mobile-export/android --source-maps --dump-assetmap
+
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+| (node:32560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Android Bundled 6043ms apps\mobile\index.ts (687 modules)
+Creating asset map
+
+› Assets (6):
+assets\samples\synthetic-notice-jpeg.jpg (52KB)
+assets\samples\synthetic-notice-page-1.png (67KB)
+assets\samples\synthetic-notice-page-2.png (34KB)
+assets\samples\synthetic-notice-page-3.png (27KB)
+assets\samples\synthetic-notice.pdf (46KB)
+assets\samples\synthetic-notice.png (45KB)
+
+› android bundles (2):
+_expo/static/js/android/index-559cc35c580373a915fdd4027c7303a6.hbc (1.5MB)
+_expo/static/js/android/index-559cc35c580373a915fdd4027c7303a6.hbc.map (4.2MB)
+
+› Files (2):
+assetmap.json (3KB)
+metadata.json (533B)
+
+Exported: ../../.local/mobile-export/android
+
+> @schoolflow/mobile@0.1.0 export:ios
+> expo export --platform ios --output-dir ../../.local/mobile-export/ios --source-maps --dump-assetmap
+
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+| (node:31300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+iOS Bundled 6228ms apps\mobile\index.ts (689 modules)
+Creating asset map
+
+› Assets (6):
+assets\samples\synthetic-notice-jpeg.jpg (52KB)
+assets\samples\synthetic-notice-page-1.png (67KB)
+assets\samples\synthetic-notice-page-2.png (34KB)
+assets\samples\synthetic-notice-page-3.png (27KB)
+assets\samples\synthetic-notice.pdf (46KB)
+assets\samples\synthetic-notice.png (45KB)
+
+› ios bundles (2):
+_expo/static/js/ios/index-375eb001762ced9f84bbaddabc61b41b.hbc (1.5MB)
+_expo/static/js/ios/index-375eb001762ced9f84bbaddabc61b41b.hbc.map (4.2MB)
+
+› Files (2):
+assetmap.json (3KB)
+metadata.json (525B)
+
+Exported: ../../.local/mobile-export/ios
+{
+  "platform": "android",
+  "status": "PASS",
+  "expo": "58.1.2",
+  "reactNative": "0.88.2",
+  "react": "19.3.0",
+  "renderer": "19.3.0",
+  "webReact": "19.3.1",
+  "reactCopies": 1,
+  "reactSourceFiles": 4,
+  "bundles": 1,
+  "hermesBytecodeVersions": [
+    99
+  ],
+  "sourceMaps": 1,
+  "mappedSources": 673,
+  "currentApplicationSources": 18,
+  "metadataAssets": 6,
+  "offlineSampleFiles": 6,
+  "deviceExecution": "not tested"
+}
+{
+  "platform": "ios",
+  "status": "PASS",
+  "expo": "58.1.2",
+  "reactNative": "0.88.2",
+  "react": "19.3.0",
+  "renderer": "19.3.0",
+  "webReact": "19.3.1",
+  "reactCopies": 1,
+  "reactSourceFiles": 4,
+  "bundles": 1,
+  "hermesBytecodeVersions": [
+    99
+  ],
+  "sourceMaps": 1,
+  "mappedSources": 675,
+  "currentApplicationSources": 18,
+  "metadataAssets": 6,
+  "offlineSampleFiles": 6,
+  "deviceExecution": "not tested"
+}
