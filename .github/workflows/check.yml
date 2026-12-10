@@ -24,10 +24,18 @@ jobs:
       - name: Start isolated local PostgreSQL
         shell: pwsh
         run: |
-          Start-Process -FilePath (Get-Command node).Source -ArgumentList @('--import','tsx','scripts/local-db.ts') -WindowStyle Hidden -RedirectStandardOutput '.local/db.log' -RedirectStandardError '.local/db-error.log'
-          for ($attempt=0; $attempt -lt 30; $attempt++) {
-            if (Get-NetTCPConnection -State Listen -LocalPort 55432 -ErrorAction SilentlyContinue) { break }
+          $dbProcess = Start-Process -FilePath (Get-Command node).Source -ArgumentList @('--import','tsx','scripts/local-db.ts') -WorkingDirectory $PWD.Path -WindowStyle Hidden -RedirectStandardOutput '.local/db.log' -RedirectStandardError '.local/db-error.log' -PassThru
+          $dbReady = $false
+          for ($attempt=0; $attempt -lt 60; $attempt++) {
+            if (Test-Path -LiteralPath '.local/db.log') {
+              if (Select-String -LiteralPath '.local/db.log' -Pattern 'PostgreSQL ready at' -Quiet) { $dbReady = $true; break }
+            }
+            if ($dbProcess.HasExited) { break }
             Start-Sleep -Seconds 1
+          }
+          if (-not $dbReady) {
+            Get-Content -LiteralPath '.local/db.log','.local/db-error.log' -ErrorAction SilentlyContinue
+            throw 'Isolated PostgreSQL did not become ready.'
           }
       - run: npm.cmd run db:migrate
       - run: npm.cmd run test:db
