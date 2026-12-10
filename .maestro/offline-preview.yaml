@@ -80,8 +80,12 @@ tags:
     centerElement: true
 - tapOn:
     id: "candidate-title-input"
+    point: "95%,50%"
 - eraseText
 - inputText: "Mobile demo persistence"
+- assertVisible:
+    id: "candidate-title-input"
+    text: "Mobile demo persistence"
 - hideKeyboard
 - scrollUntilVisible:
     element:

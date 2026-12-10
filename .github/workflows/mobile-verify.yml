@@ -5,6 +5,7 @@ on:
       - work/schoolflow-mobile-preview
     paths:
       - .github/workflows/mobile-verify.yml
+      - .maestro/**
   workflow_dispatch: {}
 permissions:
   contents: read
