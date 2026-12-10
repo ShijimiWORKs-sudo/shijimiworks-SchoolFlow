@@ -181,7 +181,7 @@ def parse_manifest(badging: str, xmltree: str) -> dict:
 
 
 def signer_digest(output: str) -> str:
-    digests = re.findall(r"^Signer #\d+ certificate SHA-256 digest:\s*([a-fA-F0-9:]+)\s*$", output, re.MULTILINE)
+    digests = re.findall(r"^(?:Signer #\d+|V2 Signer:|V3 Signer:|V4 Signer:) certificate SHA-256 digest:\s*([a-fA-F0-9:]+)\s*$", output, re.MULTILINE)
     require(len(digests) == 1, "Expected exactly one APK signing certificate; public verifier output: " + output[:6000])
     digest = digests[0].replace(":", "").lower()
     require(digest == EXPECTED_SIGNER_SHA256, "APK signing certificate differs from the registered preview public certificate")

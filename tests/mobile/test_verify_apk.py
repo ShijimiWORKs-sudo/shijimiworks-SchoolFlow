@@ -65,6 +65,7 @@ class ApkVerifierTest(unittest.TestCase):
     def test_only_expected_single_signing_certificate_is_accepted(self):
         output = f"Signer #1 certificate SHA-256 digest: {VERIFIER.EXPECTED_SIGNER_SHA256}\n"
         self.assertEqual(VERIFIER.signer_digest(output), VERIFIER.EXPECTED_SIGNER_SHA256)
+        self.assertEqual(VERIFIER.signer_digest(output.replace("Signer #1", "V2 Signer:")), VERIFIER.EXPECTED_SIGNER_SHA256)
         with self.assertRaisesRegex(VERIFIER.VerificationError, "differs"):
             VERIFIER.signer_digest("Signer #1 certificate SHA-256 digest: " + "0" * 64)
         with self.assertRaisesRegex(VERIFIER.VerificationError, "exactly one"):
