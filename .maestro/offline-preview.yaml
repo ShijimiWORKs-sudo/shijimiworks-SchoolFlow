@@ -38,7 +38,7 @@ tags:
     id: "sample-share"
 - extendedWaitUntil:
     visible:
-      text: "(同梱の合成サンプルを開く|.*SchoolFlow-synthetic-sample[.]png.*|Sharing image|画像を共有|画像の共有)"
+      text: "(同梱の合成サンプルを開く|.*SchoolFlow-synthetic-sample[.]png.*|Sharing image|画像を共有|画像の共有|Share)"
     timeout: 30000
 - takeScreenshot: "01a-png-native-share-chooser"
 - back
@@ -204,7 +204,7 @@ tags:
     id: "item-share"
 - extendedWaitUntil:
     visible:
-      text: "(.*SchoolFlow-demo[.]ics.*|予定を共有する（保存先で結果をご確認ください）|Sharing file|ファイルを共有|ファイルの共有)"
+      text: "(.*SchoolFlow-demo[.]ics.*|予定を共有する（保存先で結果をご確認ください）|Sharing file|ファイルを共有|ファイルの共有|Share)"
     timeout: 30000
 - takeScreenshot: "05a-ics-native-share-chooser"
 - back

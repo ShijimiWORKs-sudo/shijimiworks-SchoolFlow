@@ -1,6 +1,15 @@
 name: Verify existing mobile APK
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Successful android-build job run ID
+        required: true
+        type: string
+      source_sha:
+        description: Full immutable APK source commit
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
@@ -14,9 +23,25 @@ env:
 jobs:
   android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        api:
+          - 30
+          - 36
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+      - name: Verify immutable APK source
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/verify-mobile-build-provenance.mjs "${{ inputs.build_run }}"
+          "${{ inputs.source_sha }}"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,26 +52,17 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - uses: actions/download-artifact@v4
         with:
-          name: SchoolFlow-android-preview-4a3a58d5e1ba74e8a2cad4322fd2571618368b87
+          name: SchoolFlow-android-preview-${{ inputs.source_sha }}
           path: .local/mobile-builds
-          run-id: 48569798445
+          run-id: ${{ inputs.build_run }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Verify existing signed APK
+      - name: Reverify downloaded signed APK
         run: >-
           python3 -m unittest discover -s tests/mobile -p "test_*.py"
 
           python3 scripts/verify-mobile-apk.py
-          .local/mobile-builds/SchoolFlow-preview.apk --source-commit
-          4a3a58d5e1ba74e8a2cad4322fd2571618368b87 --output
-          .local/mobile-builds/android-build.json
-      - name: Upload installable APK
-        id: artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: SchoolFlow-verified-android-4a3a58d
-          path: .local/mobile-builds/
-          if-no-files-found: error
-          retention-days: 30
+          .local/mobile-builds/SchoolFlow-preview.apk --source-commit "${{
+          inputs.source_sha }}" --output .local/mobile-ui/android-build.json
       - name: Install pinned Maestro
         run: |
           mkdir -p "$RUNNER_TEMP/maestro-download"
@@ -68,7 +84,7 @@ jobs:
       - name: Exercise release APK offline
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 36
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -80,7 +96,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: SchoolFlow-android-emulator-${{ github.sha }}
+          name: SchoolFlow-retest-api-${{ matrix.api }}-${{ github.sha }}
           path: .local/mobile-ui/
           if-no-files-found: ignore
           retention-days: 30

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="1" time="43.7" timestamp="2026-12-10T15:38:53">
+    <testcase id="SchoolFlow offline native preview persistence" name="SchoolFlow offline native preview persistence" classname="SchoolFlow offline native preview persistence" file=".maestro/offline-preview.yaml" time="43.662" timestamp="2026-12-10T15:38:53" status="ERROR">
+      <properties>
+        <property name="tags" value="android, offline, synthetic-demo"/>
+      </properties>
+      <failure>Assertion is false: "(同梱の合成サンプルを開く|.*SchoolFlow-synthetic-sample[.]png.*|Sharing image|画像を共有|画像の共有)" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

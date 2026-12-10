@@ -1,0 +1,11 @@
+import {execFileSync} from 'node:child_process';
+import fs from 'node:fs';
+const [runId,source]=process.argv.slice(2);
+if(!/^\d+$/.test(runId??'')||!/^[a-f0-9]{40}$/.test(source??''))throw new Error('Explicit build run and full source SHA required');
+const run=(command,args)=>execFileSync(command,args,{encoding:'utf8',windowsHide:true}).trim();
+const record=JSON.parse(run('gh',['run','view',runId,'--json','headSha,jobs']));
+if(record.headSha!==source||!record.jobs.some(job=>job.name==='android-build'&&job.conclusion==='success'))throw new Error('APK build job/source provenance mismatch');
+run('git',['diff','--exit-code',source,'HEAD','--','apps/mobile','packages/domain','package.json','package-lock.json','scripts/verify-mobile-apk.py']);
+fs.mkdirSync('.local/mobile-ui',{recursive:true});
+fs.writeFileSync('.local/mobile-ui/provenance.json',JSON.stringify({build_run:Number(runId),apk_source_commit:source,test_commit:run('git',['rev-parse','HEAD']),application_source_unchanged:true,build_job:'success'},null,2)+'\n');
+console.log('PASS: exact successful APK build source; application, dependencies and APK verifier unchanged.');
