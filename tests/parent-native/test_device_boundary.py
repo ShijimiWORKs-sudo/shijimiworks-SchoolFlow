@@ -56,6 +56,14 @@ class NativeBoundaryTests(unittest.TestCase):
         self.assertEqual(set(re.findall(r'"([^"]+)"', providers)), {"com.android.externalstorage.documents", "com.android.providers.downloads.documents", "com.android.providers.media.documents"})
         self.assertNotIn("takePersistableUriPermission", source)
 
+    def test_release_keeps_reflectively_constructed_mlkit_registrars(self):
+        gradle = (MODULE / "android/build.gradle").read_text(encoding="utf-8")
+        self.assertRegex(gradle, r"consumerProguardFiles\s+['\"]consumer-rules\.pro['\"]")
+        rules = (MODULE / "android/consumer-rules.pro").read_text(encoding="utf-8")
+        active = re.sub(r"#.*", "", rules)
+        self.assertRegex(active, r"-keep\s+class\s+\*\s+implements\s+com\.google\.firebase\.components\.ComponentRegistrar\s*\{\s*public\s+<init>\(\);\s*\}")
+        self.assertNotRegex(active, r"-dont(?:shrink|optimize|obfuscate)")
+
     def test_untrusted_pdf_receives_descriptors_and_has_a_process_watchdog(self):
         service = self.source("PdfSandboxService.kt")
         for required in ["ParcelFileDescriptor", "Process.killProcess(Process.myPid())", "20_000", "renderer.pageCount in 1..50", "4_000_000.0"]:

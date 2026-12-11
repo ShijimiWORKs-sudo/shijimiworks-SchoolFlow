@@ -1,0 +1,44 @@
+{
+  "status": "FAILED_NATIVE_OCR_INITIALIZATION",
+  "testRun": 48717711977,
+  "testRunUrl": "https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48717711977",
+  "apkBuildRun": 48716333346,
+  "apkSourceCommit": "3a7dca82e7ce9a5b8d97a7d31d6444581bf0b058",
+  "testSourceCommit": "58be30bc52b6d90583b349fcf84f7f3f64944fbe",
+  "scope": "Signed release APK on Android Google APIs x86_64 emulators; bundled synthetic PNG only; airplane mode enabled before first launch",
+  "platforms": [
+    { "androidApi": 30, "jobId": 149756222658, "registrarFailureObservedAt": "2026-12-11T14:05:41+09:00" },
+    { "androidApi": 36, "jobId": 149756222398, "registrarFailureObservedAt": "2026-12-11T14:05:27+09:00" }
+  ],
+  "observedCompleted": [
+    "APK provenance and checksum validation",
+    "Release APK installation and first launch",
+    "Onboarding, home and settings screens",
+    "Bundled PNG import and native image preview"
+  ],
+  "observedFailure": {
+    "stage": "First bundled PNG recognition",
+    "maestroAssertion": "candidate-0 is visible",
+    "exception": "java.lang.NoSuchMethodException: <init> []",
+    "logTag": "ComponentDiscovery",
+    "registrars": [
+      "com.google.mlkit.common.internal.CommonComponentRegistrar",
+      "com.google.mlkit.vision.text.internal.TextRegistrar",
+      "com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+    ],
+    "interpretation": "Reflection could not construct bundled ML Kit component registrars in the minified release. R8 constructor retention is the identified repair target; the repaired APK still requires runtime verification.",
+    "uiObservation": "Recognition failed safely with a generic error. The error banner was above the current viewport and the previous progress text remained visible; a UI correction was requested."
+  },
+  "notReached": [
+    "Successful OCR and extracted candidates",
+    "Candidate confirmation and restart persistence",
+    "PDF, camera and quality-image runtime checks",
+    "Native calendar create/update/delete",
+    "Online network, full log and private-storage runtime audits"
+  ],
+  "evidenceHandling": "Only error identifiers and execution metadata are retained here. No original text, account identifiers, raw logs or document images are copied into this report.",
+  "physicalDeviceTested": false,
+  "googleCrossDeviceSyncTested": false,
+  "lineDisplayTested": false,
+  "realDocumentUseApprovedByThisRun": false
+}
