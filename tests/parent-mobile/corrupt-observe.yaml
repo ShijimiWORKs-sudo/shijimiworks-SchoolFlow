@@ -8,5 +8,9 @@ name: Corrupted encrypted storage fails closed without automatic reset
     timeout: 30000
 - assertNotVisible: {id: home-items}
 - assertNotVisible: {id: onboarding-accept}
+- scrollUntilVisible:
+    element: {text: 保存内容をすべて消して初期化, enabled: true}
+    direction: DOWN
+    timeout: 30000
 - assertVisible: 保存内容をすべて消して初期化
 - stopApp

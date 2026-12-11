@@ -15,7 +15,11 @@ name: Explicit deletion of only the mapped synthetic calendar event
     direction: DOWN
     timeout: 30000
 - tapOn: {id: calendar-approve}
-- tapOn: {id: calendar-execute}
+- scrollUntilVisible:
+    element: {id: calendar-execute, enabled: true}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: calendar-execute, enabled: true}
 - extendedWaitUntil:
     visible: 未登録
     timeout: 30000

@@ -6,7 +6,11 @@ name: Only an explicit reset may discard the corrupted synthetic data
 - extendedWaitUntil:
     visible: 保存内容を開けませんでした
     timeout: 30000
-- tapOn: 保存内容をすべて消して初期化
+- scrollUntilVisible:
+    element: {text: 保存内容をすべて消して初期化, enabled: true}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {text: 保存内容をすべて消して初期化, enabled: true}
 - assertVisible: すべて消去しますか
 - tapOn: 確認して続ける
 # Native startupFailure stays fail-closed until process restart. The shell first

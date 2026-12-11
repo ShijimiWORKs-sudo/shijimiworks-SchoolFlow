@@ -146,5 +146,11 @@ name: Parent beta first-launch offline OCR and persistence
     element: {text: "2ページの文章"}
     direction: DOWN
     timeout: 60000
+- scrollUntilVisible:
+    element: {text: "(?s).*日程変更.*"}
+    direction: DOWN
+    visibilityPercentage: 20
+    centerElement: true
+    timeout: 60000
 - assertVisible: "(?s).*日程変更.*"
 - stopApp

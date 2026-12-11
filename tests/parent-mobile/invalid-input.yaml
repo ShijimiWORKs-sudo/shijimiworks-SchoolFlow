@@ -31,7 +31,13 @@ name: Native PDF parser rejects corrupt encrypted and oversized local documents
     direction: DOWN
     timeout: 30000
 - assertVisible: {id: scan-read, enabled: false}
-- tapOn: 取り込みをやめる
+# The disabled read button can sit at the viewport's bottom; cancellation is
+# the following control and must be brought into view independently.
+- scrollUntilVisible:
+    element: {text: 取り込みをやめる, enabled: true}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {text: 取り込みをやめる, enabled: true}
 - extendedWaitUntil:
     visible: {id: pick-document}
     timeout: 30000

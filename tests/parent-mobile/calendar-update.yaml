@@ -43,7 +43,11 @@ name: Native calendar update with expected original signature
     direction: DOWN
     timeout: 30000
 - tapOn: {id: calendar-approve}
-- tapOn: {id: calendar-execute}
+- scrollUntilVisible:
+    element: {id: calendar-execute, enabled: true}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: calendar-execute, enabled: true}
 - extendedWaitUntil:
     visible: 登録済み（端末）
     timeout: 30000
