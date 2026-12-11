@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Tokyo",
+  "runs": [
+    {
+      "run": 48719498166,
+      "source": "b3832f803b41f4531735838a7581494e85a7d0cb",
+      "status": "cancelled",
+      "reason": "Superseded by additional parent UI corrections before distribution"
+    },
+    {
+      "run": 48719796415,
+      "source": "cb1b873fd8c0b36bba4f31590a9f559ef899d8bc",
+      "status": "success",
+      "verification": "APK includes public ML Kit registrar constructors and passes privacy/model/signature checks",
+      "nativeRuntimeRun": 48721027358,
+      "finalDistribution": false
+    },
+    {
+      "run": 48721399146,
+      "source": "c73d8ab904c77f079a0e6586587b830d0ab2a78e",
+      "status": "failure",
+      "failure": "AGP 9 testReleaseUnitTest task not created for the default debug test build type",
+      "repair": "Set calendar module testBuildType to release; no disabling tests or R8"
+    }
+  ]
+}

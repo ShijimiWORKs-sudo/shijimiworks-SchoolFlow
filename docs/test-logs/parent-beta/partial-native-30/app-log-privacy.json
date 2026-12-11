@@ -1,0 +1,26 @@
+{
+  "status": "FAIL",
+  "syntheticSentinelMatches": 0,
+  "mlKitRegistrarFailureCount": 0,
+  "byteCount": 0,
+  "lineCount": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "levelCounts": {
+    "V": 0,
+    "D": 0,
+    "I": 0,
+    "W": 0,
+    "E": 0,
+    "F": 0,
+    "A": 0
+  },
+  "rawLogsStored": false,
+  "scope": "all logcat buffers/levels filtered to app UID since prelaunch clear; other UIDs excluded",
+  "continuousCapture": true,
+  "durationSeconds": 0.2,
+  "captureComplete": false,
+  "captureLimitExceeded": false,
+  "diagnosticByteCount": 38,
+  "diagnosticSha256": "eef35d891b1cd93a7a5fe8d372c89b57fbb9abdf7ecb0df99e0a2dc50b9f2b7c",
+  "discardedAutomationLogs": []
+}

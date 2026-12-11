@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "syntheticSentinelMatches": 0,
+  "mlKitRegistrarFailureCount": 0,
+  "byteCount": 137099,
+  "lineCount": 1160,
+  "sha256": "e99316809ac448f14d2764388710d6dee2f18af3a43ba31b1d3fe6f409999f48",
+  "levelCounts": {
+    "V": 49,
+    "D": 352,
+    "I": 411,
+    "W": 330,
+    "E": 15,
+    "F": 0,
+    "A": 0
+  },
+  "rawLogsStored": false,
+  "scope": "all logcat buffers/levels filtered to app UID since prelaunch clear; other UIDs excluded",
+  "continuousCapture": true,
+  "durationSeconds": 387.7,
+  "captureComplete": true,
+  "captureLimitExceeded": false,
+  "diagnosticByteCount": 0,
+  "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "discardedAutomationLogs": [
+    {
+      "byteCount": 784080,
+      "sha256": "a7491d005e9bff5616239a528988a1cdff49be75650b0bf360c5f4e4d53e6ea6"
+    },
+    {
+      "byteCount": 17439764,
+      "sha256": "800baccba8b638b7aa71fb8fced09c3bf7d7cf37ed24cbcc449299b1a88fc5e2"
+    },
+    {
+      "byteCount": 4491416,
+      "sha256": "48cbc7b4bc4dd3de7a955420d7715dfc9ed265210fd4cd5c9e1406705186d744"
+    },
+    {
+      "byteCount": 1071200,
+      "sha256": "b38acfb5ae57393ae35c1936207d26551214dee2078ccb217fea627e969170d4"
+    },
+    {
+      "byteCount": 2452658,
+      "sha256": "73dcc359cd7a29d49f32a0bd3598a681345cb3c212fc52f03066019d879f396a"
+    }
+  ]
+}

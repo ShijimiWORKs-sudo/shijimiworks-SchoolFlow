@@ -13,6 +13,8 @@ function audit_exit() {
   elif [ -n "${APP_UID:-}" ]; then
     python3 tests/parent-mobile/log_privacy.py "$APP_UID" || result=1
   fi
+  # Even an early watcher failure must not leave later Maestro raw logs in the artifact.
+  python3 tests/parent-mobile/log_privacy.py --scrub-only || result=1
   exit "$result"
 }
 trap audit_exit EXIT
@@ -22,9 +24,20 @@ adb wait-for-device
 test "$(adb shell id -u | tr -d '\r')" = 0
 APP_UID=$(adb shell cmd package list packages -U "$PACKAGE" | tr -d '\r' | sed -n 's/.*uid:\([0-9][0-9]*\).*/\1/p')
 [[ "$APP_UID" =~ ^[0-9]+$ ]]
+rm -f .local/parent-ui/stop-log-watch .local/parent-ui/log-watch-ready
 adb logcat -c -b all
 python3 tests/parent-mobile/log_privacy.py "$APP_UID" --watch &
 LOG_AUDIT_PID=$!
+# Fixed non-document marker from the adb shell UID proves binary records arrive.
+adb shell log -p i -t SchoolFlowAudit prelaunch-reader-check
+# No app flow may begin unless the continuous reader survived startup.
+log_ready=false
+for attempt in $(seq 1 120); do
+  if ! kill -0 "$LOG_AUDIT_PID" 2>/dev/null; then break; fi
+  if [ -f .local/parent-ui/log-watch-ready ]; then log_ready=true; break; fi
+  sleep 0.25
+done
+test "$log_ready" = true
 adb shell cmd connectivity airplane-mode enable
 adb shell svc wifi disable
 adb shell svc data disable

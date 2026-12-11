@@ -1,0 +1,9 @@
+{
+  "buildRun": 48719796415,
+  "apkSourceCommit": "cb1b873fd8c0b36bba4f31590a9f559ef899d8bc",
+  "testCommit": "b18fd9d492e1bda0a7533a8aacfe248ea815f390",
+  "applicationSourceIdentical": true,
+  "probeOnly": false,
+  "physicalDeviceTested": false,
+  "googleSyncTested": false
+}

@@ -1,0 +1,163 @@
+{
+  "status": "PARTIAL_RUNTIME_PASS_WITH_TEST_FAILURES",
+  "testRun": 48721027358,
+  "testRunUrl": "https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48721027358",
+  "apkBuildRun": 48719796415,
+  "apkSourceCommit": "cb1b873fd8c0b36bba4f31590a9f559ef899d8bc",
+  "testSourceCommit": "b18fd9d492e1bda0a7533a8aacfe248ea815f390",
+  "applicationSourceIdentical": true,
+  "scope": "Signed release APK; Android Google APIs x86_64 emulators; bundled synthetic documents and LOCAL synthetic calendar only; first launch in airplane mode",
+  "platforms": [
+    {
+      "androidApi": 30,
+      "flows": [
+        {
+          "name": "offline",
+          "status": "PASS",
+          "durationSeconds": 161.271,
+          "junitSha256": "d1a51c46f9b1e558fd2f6a58aecfb8fe2001324fe3e5d46d3fcc41384a640af7"
+        },
+        {
+          "name": "calendar-create",
+          "status": "PASS",
+          "durationSeconds": 40.361,
+          "junitSha256": "e30220ee86a5ec79b73af8d99f7ae7a439418408c92b79c717b05487dbdd4a6f"
+        },
+        {
+          "name": "calendar-update",
+          "status": "PASS",
+          "durationSeconds": 58.468,
+          "junitSha256": "d1e1130deee68bc75a185c6a9c4fa9f42cfd60daedb657f283785b249d7018aa"
+        },
+        {
+          "name": "calendar-delete",
+          "status": "PASS",
+          "durationSeconds": 19.53,
+          "junitSha256": "2b1a6076337a7c6d2c27cc3925b1a12c2d137fb2ad7655fa3531522f9f7e14c6"
+        },
+        {
+          "name": "quality",
+          "status": "FAIL",
+          "durationSeconds": 51.967,
+          "junitSha256": "9bd77ed01b1a55789f3aa092e1d861f7cf2c9b21cd0c5bf74a8deaf9160383f5"
+        }
+      ],
+      "calendarProviderEventCounts": {
+        "created": 1,
+        "updated": 1,
+        "deleted": 0
+      },
+      "logAudit": {
+        "status": "FAIL",
+        "continuousCapture": true,
+        "captureComplete": false,
+        "lineCount": 0,
+        "durationSeconds": 0.2,
+        "syntheticSentinelMatches": 0,
+        "mlKitRegistrarFailureCount": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "diagnosticByteCount": 38,
+        "diagnosticSha256": "eef35d891b1cd93a7a5fe8d372c89b57fbb9abdf7ecb0df99e0a2dc50b9f2b7c"
+      }
+    },
+    {
+      "androidApi": 36,
+      "flows": [
+        {
+          "name": "offline",
+          "status": "PASS",
+          "durationSeconds": 163.739,
+          "junitSha256": "f66b2791c8878f6507f1ad3f7e4b7f3e452a12dfa337bd9385da996b67dddad0"
+        },
+        {
+          "name": "calendar-create",
+          "status": "PASS",
+          "durationSeconds": 43.68,
+          "junitSha256": "9e605764baf1558dbdf0e2aa59e39102d1e07fff04a573193ae0304d9c105656"
+        },
+        {
+          "name": "calendar-update",
+          "status": "PASS",
+          "durationSeconds": 59.092,
+          "junitSha256": "ee9dd8824335954a59d196734ac8150865bea66996255925b24e7ccbc7992b8c"
+        },
+        {
+          "name": "calendar-delete",
+          "status": "PASS",
+          "durationSeconds": 19.994,
+          "junitSha256": "6638affaf6dd5ccfc87052de8f6ed2240d8a2f3d66c3e95e2f63d238953987ce"
+        },
+        {
+          "name": "quality",
+          "status": "FAIL",
+          "durationSeconds": 48.581,
+          "junitSha256": "c30098849eaf70796f9f0f215f269d4201cf78b8b5de40ccc083329250d5e78e"
+        }
+      ],
+      "calendarProviderEventCounts": {
+        "created": 1,
+        "updated": 1,
+        "deleted": 0
+      },
+      "logAudit": {
+        "status": "PASS",
+        "continuousCapture": true,
+        "captureComplete": true,
+        "lineCount": 1160,
+        "durationSeconds": 387.7,
+        "syntheticSentinelMatches": 0,
+        "mlKitRegistrarFailureCount": 0,
+        "sha256": "e99316809ac448f14d2764388710d6dee2f18af3a43ba31b1d3fe6f409999f48",
+        "diagnosticByteCount": 0,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "observedCompleted": [
+    "PNG OCR and candidate extraction on the minified release APK",
+    "Explicit candidate edit, acknowledgement and confirmation",
+    "Confirmed item persistence after force-stop and restart",
+    "Calendar permission denial",
+    "Selected PDF pages OCR",
+    "Native local synthetic calendar creation, event registration, all-day update and deletion",
+    "Independent CalendarProvider verification of event values and counts"
+  ],
+  "failures": [
+    {
+      "stage": "quality flow, first deskew adjustment",
+      "platforms": [
+        30,
+        36
+      ],
+      "assertion": "Deskew -1 degree label visible",
+      "observed": "The failure hierarchy shows the page/image/rotate/crop controls, while the deskew controls are below the viewport. Rendering temporarily replaces the 430px image with a short placeholder and moves the scroll position.",
+      "repair": "Re-scroll to enabled controls after rendering before inspecting actual values. Root also owns a fixed-height placeholder UX repair.",
+      "notEstablished": "The tilted/dark/small OCR checks were not reached; the failed visibility assertion does not establish an incorrect transform value."
+    },
+    {
+      "stage": "Continuous app UID log audit startup",
+      "platforms": [
+        30
+      ],
+      "diagnosticCategory": "unsupported_option",
+      "diagnosticLength": 38,
+      "diagnosticSha256": "eef35d891b1cd93a7a5fe8d372c89b57fbb9abdf7ecb0df99e0a2dc50b9f2b7c",
+      "identification": "Hash of the fixed logcat Unknown option --uid diagnostic matches exactly. Android 11 logcat lacks --uid; no raw original diagnostic was retained.",
+      "repair": "Use binary logger_entry_v4 UID selection in memory, validate the header, and require a prelaunch reader handshake. Always scrub automation raw logs on exit.",
+      "source": "https://android.googlesource.com/platform/system/core/+/refs/heads/android11-platform-release/logcat/logcat.cpp"
+    }
+  ],
+  "notReached": [
+    "All three quality-image OCR outcomes",
+    "Native preview/background/private-cache audit",
+    "Malformed/encrypted/oversize/bounds local-picker rejection",
+    "Valid local JPEG/PDF picker and camera capture checks",
+    "Online UID packet counters and large-text repeat",
+    "Source/item deletion, encrypted-state corruption, explicit reset and final storage audit"
+  ],
+  "evidenceHandling": "Execution metadata, fixed error identifiers, counts and hashes only. API30 log capture was not valid; no absence-of-logging claim is made for that platform. API36 log results cover only the completed workload. Uploaded API30 Maestro raw logs are synthetic-only; the subsequent exit-cleanup repair prevents that artifact retention pattern.",
+  "physicalDeviceTested": false,
+  "googleCrossDeviceSyncTested": false,
+  "lineDisplayTested": false,
+  "realDocumentUseApprovedByThisRun": false
+}

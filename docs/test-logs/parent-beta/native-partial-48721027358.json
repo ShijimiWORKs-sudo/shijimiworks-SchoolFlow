@@ -1,0 +1,35 @@
+{
+  "run": 48721027358,
+  "sourceCommit": "cb1b873fd8c0b36bba4f31590a9f559ef899d8bc",
+  "status": "PARTIAL_FAILED",
+  "platforms": {
+    "30": {
+      "flows": {
+        "offline": "PASS",
+        "calendar-create": "PASS",
+        "calendar-update": "PASS",
+        "calendar-delete": "PASS",
+        "quality": "FAIL"
+      },
+      "appLogAudit": "FAIL"
+    },
+    "36": {
+      "flows": {
+        "offline": "PASS",
+        "calendar-create": "PASS",
+        "calendar-update": "PASS",
+        "calendar-delete": "PASS",
+        "quality": "FAIL"
+      },
+      "appLogAudit": "PASS"
+    }
+  },
+  "releaseApproved": false,
+  "findings": [
+    "Native Japanese offline PNG/PDF OCR and corrected confirmation/restart passed on both OSes",
+    "Local CalendarProvider create/update/delete and independent provider assertions passed",
+    "Quality check stopped when preview redraw changed scroll position; app placeholder height and test synchronization corrected",
+    "API30 logcat --uid unsupported, 38-byte diagnostic hash matched fixed AOSP error; continuous UID-compatible monitor required",
+    "API36 UID audit covered completed stages with no synthetic plaintext sentinel or ML Kit registrar failures; online and remaining privacy checks not yet reached"
+  ]
+}

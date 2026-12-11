@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="163.739" timestamp="2026-12-11T05:32:02">
+    <testcase id="Parent beta first-launch offline OCR and persistence" name="Parent beta first-launch offline OCR and persistence" classname="Parent beta first-launch offline OCR and persistence" file="tests/parent-mobile/offline.yaml" time="163.701" timestamp="2026-12-11T05:32:02" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

@@ -24,19 +24,35 @@ name: Recognize one synthetic quality sample without automatic confirmation
       - repeat:
           times: 4
           commands:
+            - scrollUntilVisible:
+                element: {id: scan-rotate, enabled: true}
+                direction: DOWN
+                timeout: 60000
             - extendedWaitUntil:
                 visible: {id: scan-rotate, enabled: true}
                 timeout: 60000
             - tapOn: {id: scan-rotate}
+      - scrollUntilVisible:
+          element: {id: scan-crop, enabled: true}
+          direction: DOWN
+          timeout: 60000
       - extendedWaitUntil:
           visible: {id: scan-crop, enabled: true}
           timeout: 60000
       - tapOn: {id: scan-crop}
+      - scrollUntilVisible:
+          element: {id: scan-crop, enabled: true}
+          direction: DOWN
+          timeout: 60000
       - assertVisible: 切り抜きを戻す
       - extendedWaitUntil:
           visible: {id: scan-crop, enabled: true}
           timeout: 60000
       - tapOn: {id: scan-crop}
+      - scrollUntilVisible:
+          element: {id: scan-crop, enabled: true}
+          direction: DOWN
+          timeout: 60000
       - assertVisible: 周囲を5%切り抜く
       - scrollUntilVisible:
           element: {id: scan-tilt-right}
@@ -48,14 +64,36 @@ name: Recognize one synthetic quality sample without automatic confirmation
       # The fixture has an 8-degree counterclockwise tilt. Android's positive
       # image rotation is clockwise; exercise both adjustment controls.
       - tapOn: {id: scan-tilt-left}
+      # Rendering can change the scroll extent. Re-find the enabled control
+      # before inspecting its actual value; do not assume a fixed viewport.
+      - scrollUntilVisible:
+          element: {id: scan-tilt-left, enabled: true}
+          direction: DOWN
+          timeout: 60000
+      - scrollUntilVisible:
+          element: {text: 傾き補正：-1度（−15〜15度）}
+          direction: UP
+          timeout: 30000
       - assertVisible: 傾き補正：-1度（−15〜15度）
       - repeat:
           times: 9
           commands:
+            - scrollUntilVisible:
+                element: {id: scan-tilt-right, enabled: true}
+                direction: DOWN
+                timeout: 60000
             - extendedWaitUntil:
                 visible: {id: scan-tilt-right, enabled: true}
                 timeout: 60000
             - tapOn: {id: scan-tilt-right}
+      - scrollUntilVisible:
+          element: {id: scan-tilt-right, enabled: true}
+          direction: DOWN
+          timeout: 60000
+      - scrollUntilVisible:
+          element: {text: 傾き補正：8度（−15〜15度）}
+          direction: UP
+          timeout: 30000
       - assertVisible: 傾き補正：8度（−15〜15度）
 - scrollUntilVisible:
     element: {id: scan-read}
@@ -65,40 +103,25 @@ name: Recognize one synthetic quality sample without automatic confirmation
     visible: {id: scan-read, enabled: true}
     timeout: 60000
 - tapOn: {id: scan-read}
-- scrollUntilVisible:
-    element: {text: "プリントを確認|原文と比べ、必要な項目を1件ずつ確認してください。文字を修正した場合は、もう一度内容を整理してください。"}
-    direction: UP
-    timeout: 30000
+# Successful save navigates to the document at the top. A native/storage error
+# is shown beside the read button; do not scroll it out of view or accept it as
+# a poor-image result. Low readability is represented inside a saved document.
 - extendedWaitUntil:
     visible: "原文と比べ、必要な項目を1件ずつ確認してください。文字を修正した場合は、もう一度内容を整理してください。|プリントをうまく読み取れませんでした。画面を開いたまま、明るい場所で撮った画像を使い、保存領域も確認してもう一度試してください。"
     timeout: 120000
+- assertNotVisible: {id: scan-read-error}
+- assertVisible: 原文と比べ、必要な項目を1件ずつ確認してください。文字を修正した場合は、もう一度内容を整理してください。
+- assertVisible: 文字が少ない、または判別しにくい部分があります。撮り直すか、下の文章を修正してください。
 - runFlow:
     when:
-      visible: "原文と比べ、必要な項目を1件ずつ確認してください。文字を修正した場合は、もう一度内容を整理してください。"
-    commands:
-      - assertVisible: 文字が少ない、または判別しにくい部分があります。撮り直すか、下の文章を修正してください。
-      - runFlow:
-          when:
-            true: ${CORRECT_TILT == "true"}
-          commands:
-            - scrollUntilVisible:
-                element: {text: ".*授業参観.*"}
-                direction: DOWN
-                timeout: 30000
-      - back
-      - tapOn: {id: home-items}
-      - assertVisible: ".*Parent native calendar.*"
-      - assertNotVisible: {id: item-1}
-- runFlow:
-    when:
-      visible: "プリントをうまく読み取れませんでした。画面を開いたまま、明るい場所で撮った画像を使い、保存領域も確認してもう一度試してください。"
+      true: ${CORRECT_TILT == "true"}
     commands:
       - scrollUntilVisible:
-          element: {text: 取り込みをやめる}
+          element: {text: ".*授業参観.*"}
           direction: DOWN
           timeout: 30000
-      - tapOn: 取り込みをやめる
-      - extendedWaitUntil:
-          visible: {id: capture-document}
-          timeout: 30000
+- back
+- tapOn: {id: home-items}
+- assertVisible: ".*Parent native calendar.*"
+- assertNotVisible: {id: item-1}
 - stopApp

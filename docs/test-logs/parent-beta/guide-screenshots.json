@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "cb1b873fd8c0b36bba4f31590a9f559ef899d8bc",
+  "nativeRun": 48721027358,
+  "androidApi": 36,
+  "syntheticOnly": true,
+  "screenshots": [
+    {
+      "name": "home.png",
+      "sha256": "63291f0a97db2bb15298cfe2d6cfdd4a484ab8da467e440087df5d6489bb049e"
+    },
+    {
+      "name": "review.png",
+      "sha256": "971022c59f8c325fd892a92a07238b0d3cb26ebd888ee941382bc3a1da5c0468"
+    },
+    {
+      "name": "scan.png",
+      "sha256": "b7b2a1b9b90ddd587eab285796efb7b42ffb6e38ec1a6c731ce8469e0ecacf1c"
+    },
+    {
+      "name": "settings.png",
+      "sha256": "958f1cde5523dc7cae76639701636ff9b907a1404f8d0aadea36d78715b1c8a3"
+    }
+  ],
+  "inspection": "Four original screenshots visually inspected; no generated mockups; final guide still awaits distribution gate"
+}
