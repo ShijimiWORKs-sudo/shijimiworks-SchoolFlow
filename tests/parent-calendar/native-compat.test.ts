@@ -26,3 +26,8 @@ test('native timezone validation rejects unknown IDs instead of TimeZone GMT fal
   assert.match(module,/!CalendarTimeZoneIds\.supports\(zone\)/);
   assert.match(module,/CALENDAR_INVALID_TIME_ZONE/);
 });
+test('AGP9 creates the release host-test task required by the APK workflow',async()=>{
+  const build=await fs.readFile(path.resolve('apps/mobile/modules/schoolflow-calendar/android/build.gradle'),'utf8');
+  assert.match(build,/testBuildType\s*=\s*['"]release['"]/);
+  assert.match(build,/testImplementation\s+['"]junit:junit:4\.13\.2['"]/);
+});

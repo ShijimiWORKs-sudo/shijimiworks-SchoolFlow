@@ -6,6 +6,8 @@ group = 'jp.shijimiworks.schoolflow.calendar'
 version = '0.1.0'
 android {
   namespace 'jp.shijimiworks.schoolflow.calendar'
+  // AGP 9 creates host tests only for the selected test build type.
+  testBuildType = 'release'
   defaultConfig { versionCode 1; versionName '0.1.0' }
 }
 dependencies {

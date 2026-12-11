@@ -4,6 +4,8 @@
 
 `native-compat.test.ts`は自作AndroidカレンダーソースにAPI26のJava日時APIが再混入しないこと、未知timezoneをGMTへ丸めない契約を確認する静的回帰。`CalendarTimeZoneIdsTest.kt`は実際の`java.util.TimeZone`によるUTC/JSTの受入、未知ID・制御文字・長過ぎるIDの拒否をJVMで検証する。Android prebuild後に`apps/mobile/android`で`./gradlew :schoolflow-calendar:testReleaseUnitTest`を実行する。これらはAndroid API24端末上での実行結果を代替せず、最低OSの端末確認は別途記録する。
 
+AGP9ではホスト単体試験が`testBuildType`対象だけに生成されるため、このモジュールだけ`testBuildType = 'release'`を指定する。全プロジェクトのAGPフラグは変更しない。[公式のAGP9既定値変更](https://developer.android.com/build/releases/agp-9-0-0-release-notes)
+
 ## Androidネイティブ合成試験
 
 親アプリの明示的なお試し操作から`createSyntheticCalendar({confirmed:true})`を呼ぶ。作られるカレンダーは`ACCOUNT_TYPE_LOCAL`、`SYNC_EVENTS=0`、名称「SchoolFlow お試し専用（共有されません）」に固定する。Googleへのログインは使わず、実家庭のカレンダーに対するadb直接編集も禁止。
