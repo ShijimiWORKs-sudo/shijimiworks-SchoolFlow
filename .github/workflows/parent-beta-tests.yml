@@ -34,7 +34,9 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: parent-beta-tests-${{ github.ref }}
+  # Every job owns a fresh emulator; a repaired test commit can run while an
+  # older commit finishes collecting its independent failure evidence.
+  group: parent-beta-tests-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 env:
   SCHOOLFLOW_MODE: parent-local

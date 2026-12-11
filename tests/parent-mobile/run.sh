@@ -19,9 +19,9 @@ function audit_exit() {
 }
 trap audit_exit EXIT
 adb install -r .local/parent-build/SchoolFlow-parent-beta.apk
-adb root
-adb wait-for-device
-test "$(adb shell id -u | tr -d '\r')" = 0
+# Retry only known transport disconnects before any app launch/log audit.
+# A denied root request, timeout, or uid other than 0 still fails immediately.
+python3 tests/parent-mobile/adb_root.py
 APP_UID=$(adb shell cmd package list packages -U "$PACKAGE" | tr -d '\r' | sed -n 's/.*uid:\([0-9][0-9]*\).*/\1/p')
 [[ "$APP_UID" =~ ^[0-9]+$ ]]
 rm -f .local/parent-ui/stop-log-watch .local/parent-ui/log-watch-ready
