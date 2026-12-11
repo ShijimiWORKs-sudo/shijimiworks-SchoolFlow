@@ -26,7 +26,7 @@ Keystore 鍵はアプリが raw key として取得しない。hardware-backed�
 
 Apple は backup 除外値を system への指針であり絶対の不包含保証ではないと説明している。このため設定だけで「クラウド backup／移行への流出なしを検証済み」としない。鍵の同期禁止・移行しない class、暗号化、backup 除外、実機 restore 試験を合わせて確認する。[Optimizing Your App’s Data for iCloud Backup](https://developer.apple.com/documentation/foundation/optimizing-your-app-s-data-for-icloud-backup)
 
-iOS file picker は今回 fail-closed、撮影と合成試料だけを扱う。写真ライブラリへの保存 API は呼ばない。Swift 実装は未ビルド・未実機の段階であり、Android の結果を流用しない。
+iOS file picker は今回 fail-closed、撮影と合成試料だけを扱う。写真ライブラリへの保存 API は呼ばない。Swift 実装は [署名なし arm64 Simulator Release compile](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48716333372) を通過した。実機・Keychain の動作・撮影は未検証であり、Android の結果を流用しない。
 
 ## 一時データ、表示、削除
 
@@ -46,4 +46,4 @@ Android は実資料表示中に FLAG_SECURE を有効にして screenshot／rec
 - backup／restore／D2D／アンインストール／初期化と、古い暗号文を現行鍵で開けないこと。
 - logcat・JavaScript error・解析 SDK に原文やファイル名が記録されないこと。
 
-この一覧の未実施項目は `PARENT_BETA_TEST_RESULTS.md` に残す。合成資料による試験が終わる前に、一般保護者へ実資料テストの安全確認済みとは伝えない。
+commit `3a7dca82e7ce9a5b8d97a7d31d6444581bf0b058` の [Android 成果物検査](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48716333346) では禁止通信権限の不在、backup の両経路、非公開 camera／隔離 PDF service、日本語モデル同梱と署名を確認した。これは構造検査であり、端末の backup／移行、ネットワーク実測、削除後の残留確認を代替しない。この一覧の未実施項目は `PARENT_BETA_TEST_RESULTS.md` に残す。合成資料による試験が終わる前に、一般保護者へ実資料テストの安全確認済みとは伝えない。

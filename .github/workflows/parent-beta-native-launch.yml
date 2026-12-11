@@ -1,0 +1,22 @@
+name: Run pinned parent beta native checks
+on:
+  push:
+    branches:
+      - work/schoolflow-parent-beta
+    paths:
+      - .github/workflows/parent-beta-native-launch.yml
+      - .github/workflows/parent-beta-tests.yml
+      - tests/parent-mobile/**
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test-existing-release:
+    # This explicit immutable pair must refer to a completed successful build.
+    # The reusable workflow verifies repository, build name, branch, checksum,
+    # commit and application-source equivalence before installing the APK.
+    uses: ./.github/workflows/parent-beta-tests.yml
+    with:
+      build_run_id: "48716333346"
+      source_sha: "3a7dca82e7ce9a5b8d97a7d31d6444581bf0b058"
+      probe_only: false

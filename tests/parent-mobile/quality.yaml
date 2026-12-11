@@ -1,0 +1,12 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Bundled tilted dark and small-print recognition with explicit uncertainty
+---
+- runFlow:
+    file: quality-sample.yaml
+    env: {SAMPLE_ID: sample-3, CORRECT_TILT: "true"}
+- runFlow:
+    file: quality-sample.yaml
+    env: {SAMPLE_ID: sample-4, CORRECT_TILT: "false"}
+- runFlow:
+    file: quality-sample.yaml
+    env: {SAMPLE_ID: sample-5, CORRECT_TILT: "false"}

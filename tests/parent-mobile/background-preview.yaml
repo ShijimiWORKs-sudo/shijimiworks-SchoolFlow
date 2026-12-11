@@ -1,0 +1,18 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Open an original preview before independent background cleanup inspection
+---
+- launchApp:
+    clearState: false
+- tapOn: {id: home-documents}
+- tapOn: {text: 内容を確認する, index: 0}
+- scrollUntilVisible:
+    element: {text: 1ページの原本を見る}
+    direction: DOWN
+    timeout: 60000
+- tapOn: 1ページの原本を見る
+- scrollUntilVisible:
+    element: {text: 原本の画像}
+    direction: DOWN
+    timeout: 30000
+# Leave this actual preview open. The shell inspects its presence, presses Home,
+# then inspects cleanup independently; force-stop must not substitute for Home.

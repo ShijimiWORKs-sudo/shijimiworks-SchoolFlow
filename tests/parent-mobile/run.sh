@@ -3,6 +3,7 @@ set -euo pipefail
 export MAESTRO_CLI_NO_ANALYTICS=1
 PACKAGE=jp.shijimiworks.schoolflow.preview
 mkdir -p .local/parent-ui
+python3 -m unittest discover -s tests/parent-mobile -p 'test_*.py'
 trap 'adb logcat -d -s ReactNativeJS:W AndroidRuntime:E > .local/parent-ui/native-logcat.txt || true' EXIT
 adb install -r .local/parent-build/SchoolFlow-parent-beta.apk
 adb shell cmd connectivity airplane-mode enable
@@ -35,6 +36,12 @@ maestro test --format junit --output .local/parent-ui/calendar-update.xml --test
 python3 tests/parent-mobile/provider-assert.py updated
 maestro test --format junit --output .local/parent-ui/calendar-delete.xml --test-output-dir .local/parent-ui/calendar-delete tests/parent-mobile/calendar-delete.yaml
 python3 tests/parent-mobile/provider-assert.py deleted
+
+maestro test --format junit --output .local/parent-ui/quality.xml --test-output-dir .local/parent-ui/quality tests/parent-mobile/quality.yaml
+maestro test --format junit --output .local/parent-ui/background-preview.xml --test-output-dir .local/parent-ui/background-preview tests/parent-mobile/background-preview.yaml
+python3 tests/parent-mobile/vault_assert.py foreground
+adb shell input keyevent KEYCODE_HOME
+python3 tests/parent-mobile/vault_assert.py background
 
 python3 tests/parent-mobile/generate-invalid.py
 adb shell mkdir -p /sdcard/Download
@@ -89,3 +96,13 @@ report={'status':'PASS' if all(c['packets']==0 and c['bytes']==0 for c in counts
 (out/'network-observation.json').write_text(json.dumps(report,indent=2)+'\n')
 assert report['status']=='PASS','Unexpected online app UID traffic'
 PY
+
+# Deletions are separate from calendar deletion, and reset is the final action.
+# Inspect actual app-private files only on this rooted synthetic emulator.
+adb shell input keyevent KEYCODE_HOME
+python3 tests/parent-mobile/vault_assert.py before-delete
+maestro test --format junit --output .local/parent-ui/delete-original.xml --test-output-dir .local/parent-ui/delete-original tests/parent-mobile/delete-original.yaml
+python3 tests/parent-mobile/vault_assert.py after-delete
+maestro test --format junit --output .local/parent-ui/reset.xml --test-output-dir .local/parent-ui/reset tests/parent-mobile/delete-item-reset.yaml
+python3 tests/parent-mobile/vault_assert.py reset
+python3 tests/parent-mobile/provider-assert.py deleted

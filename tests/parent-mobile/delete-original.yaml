@@ -1,0 +1,22 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Delete the first original and OCR while retaining its confirmed item
+---
+- launchApp:
+    clearState: false
+- tapOn: {id: home-documents}
+- tapOn: {text: 内容を確認する, index: 0}
+- scrollUntilVisible:
+    element: {text: 原本と読み取った文章を削除}
+    direction: DOWN
+    timeout: 60000
+- tapOn: 原本と読み取った文章を削除
+- assertVisible: 原本と文章を削除しますか
+- tapOn: 確認して続ける
+- extendedWaitUntil:
+    notVisible: 原本と読み取った文章を削除
+    timeout: 30000
+- back
+- tapOn: {id: home-items}
+- assertVisible: ".*Parent native calendar.*"
+- assertVisible: {id: item-0}
+- stopApp

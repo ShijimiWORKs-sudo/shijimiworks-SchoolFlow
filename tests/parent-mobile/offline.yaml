@@ -29,6 +29,9 @@ name: Parent beta first-launch offline OCR and persistence
     element: {id: scan-read}
     direction: DOWN
     timeout: 30000
+- extendedWaitUntil:
+    visible: {id: scan-read, enabled: true}
+    timeout: 60000
 - tapOn: {id: scan-read}
 - extendedWaitUntil:
     visible: {id: candidate-0}
@@ -89,6 +92,8 @@ name: Parent beta first-launch offline OCR and persistence
 - stopApp
 - launchApp:
     clearState: false
+    permissions:
+      all: deny
 - extendedWaitUntil:
     visible: {id: home-items}
     timeout: 30000
@@ -122,11 +127,17 @@ name: Parent beta first-launch offline OCR and persistence
 - tapOn: {id: page-check-2}
 - assertVisible: {id: page-check-1, checked: true}
 - assertVisible: {id: page-check-2, checked: true}
+- extendedWaitUntil:
+    visible: {id: page-view-2, enabled: true}
+    timeout: 60000
 - tapOn: {id: page-view-2}
 - scrollUntilVisible:
     element: {id: scan-read}
     direction: DOWN
     timeout: 30000
+- extendedWaitUntil:
+    visible: {id: scan-read, enabled: true}
+    timeout: 60000
 - tapOn: {id: scan-read}
 - extendedWaitUntil:
     visible: {id: candidate-0}

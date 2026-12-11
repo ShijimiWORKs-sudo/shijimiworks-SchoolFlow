@@ -1,5 +1,20 @@
 name: SchoolFlow parent beta native tests
 on:
+  workflow_call:
+    inputs:
+      build_run_id:
+        description: Successful SchoolFlow parent beta build run ID
+        required: true
+        type: string
+      source_sha:
+        description: Exact 40-character source commit of the APK
+        required: true
+        type: string
+      probe_only:
+        description: Diagnostic offline OCR only; never release approval
+        required: false
+        default: false
+        type: boolean
   workflow_dispatch:
     inputs:
       build_run_id:

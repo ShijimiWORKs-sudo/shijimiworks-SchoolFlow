@@ -1,0 +1,46 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Explicit item deletion and final native vault reset survive restart
+---
+- launchApp:
+    clearState: false
+- tapOn: {id: home-items}
+- tapOn: {id: item-0}
+- scrollUntilVisible:
+    element: {text: この項目をスマートフォンから削除}
+    direction: DOWN
+    timeout: 30000
+- tapOn: この項目をスマートフォンから削除
+- tapOn: 確認して続ける
+- extendedWaitUntil:
+    visible: 確認済みの項目はまだありません。
+    timeout: 30000
+- stopApp
+- launchApp:
+    clearState: false
+- tapOn: {id: home-items}
+- assertVisible: 確認済みの項目はまだありません。
+- back
+- tapOn: {id: home-settings}
+- scrollUntilVisible:
+    element: {text: アプリ内のデータをすべて削除}
+    direction: DOWN
+    timeout: 30000
+- tapOn: アプリ内のデータをすべて削除
+- assertVisible: すべて削除しますか
+- tapOn: 確認して続ける
+- extendedWaitUntil:
+    visible: プリントの予定を、家族へ。
+    timeout: 30000
+- scrollUntilVisible:
+    element: {id: onboarding-accept}
+    direction: DOWN
+    timeout: 30000
+- stopApp
+- launchApp:
+    clearState: false
+- scrollUntilVisible:
+    element: {id: onboarding-accept}
+    direction: DOWN
+    timeout: 30000
+- assertNotVisible: {id: home-items}
+- stopApp

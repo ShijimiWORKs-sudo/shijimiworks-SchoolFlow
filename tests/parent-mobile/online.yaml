@@ -16,6 +16,9 @@ name: Online synthetic JPEG recognition while app UID traffic is monitored
     element: {id: scan-read}
     direction: DOWN
     timeout: 30000
+- extendedWaitUntil:
+    visible: {id: scan-read, enabled: true}
+    timeout: 60000
 - tapOn: {id: scan-read}
 - extendedWaitUntil:
     visible: {id: candidate-0}

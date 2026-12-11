@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "source_commit": "3a7dca82e7ce9a5b8d97a7d31d6444581bf0b058",
+  "source_commit_provenance": "Caller-supplied CI checkout commit; APK bytes alone do not attest source",
+  "runtime_ocr_and_network_observation": "not tested by this static artifact verifier",
+  "checks": [
+    {
+      "name": "hermes_arm64_six_fixtures_and_japanese_model",
+      "status": "PASS"
+    },
+    {
+      "name": "release_permissions_backup_and_private_components",
+      "status": "PASS"
+    },
+    {
+      "name": "signature_and_public_certificate",
+      "status": "PASS"
+    }
+  ],
+  "apk_name": "SchoolFlow-parent-beta.apk",
+  "apk_size_bytes": 69272594,
+  "apk_sha256": "99693292afde9596550cafa8e3f48d43f3fcc69c88fbf43f239de2b6e2a33a3b",
+  "embedded_bundle": "assets/index.android.bundle",
+  "hermes_bytecode_version": 99,
+  "abi": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "fixture_count": 6,
+  "fixtures": [
+    {
+      "name": "parent-notice.png",
+      "sha256": "0d701439a95f626a531f0bece7a37044844ee8b19d981ca7213fdab9e0b02026",
+      "apk_paths": [
+        "assets/schoolflow-test/parent-notice.png"
+      ]
+    },
+    {
+      "name": "parent-notice.jpg",
+      "sha256": "09e9daff3e6b2bda29d00ae7e0094ec652949bdfe08dd4c821d62c3108581e05",
+      "apk_paths": [
+        "assets/schoolflow-test/parent-notice.jpg"
+      ]
+    },
+    {
+      "name": "parent-notice.pdf",
+      "sha256": "b2b421f89be611dd1afd165be2a05679d1e9d9a370d7414a0d0025ebc35287a9",
+      "apk_paths": [
+        "assets/schoolflow-test/parent-notice.pdf"
+      ]
+    },
+    {
+      "name": "parent-dark.png",
+      "sha256": "52a7b569f8b6f283e63d738c31c518b7ae361c3d2764a2976ee1625ffce654d5",
+      "apk_paths": [
+        "assets/schoolflow-test/parent-dark.png"
+      ]
+    },
+    {
+      "name": "parent-tilted.png",
+      "sha256": "1e3c17591302e613b642b033999362a606ef328de6a0b43f17c7ec67ba5cff9b",
+      "apk_paths": [
+        "assets/schoolflow-test/parent-tilted.png"
+      ]
+    },
+    {
+      "name": "parent-small.png",
+      "sha256": "94bcc3e8f7fa440b271dc3cbe09c636dd212fb1573fc63ca5186e8c3890765ab",
+      "apk_paths": [
+        "assets/schoolflow-test/parent-small.png"
+      ]
+    }
+  ],
+  "zip_crc": "verified",
+  "bundled_japanese_model": "com.google.mlkit:text-recognition-japanese:16.0.1",
+  "verified_model_components": 5,
+  "package": "jp.shijimiworks.schoolflow.preview",
+  "version_name": "0.2.0",
+  "version_code": 3,
+  "debuggable": false,
+  "permissions": [
+    "android.permission.CAMERA",
+    "android.permission.READ_CALENDAR",
+    "android.permission.VIBRATE",
+    "android.permission.WRITE_CALENDAR",
+    "jp.shijimiworks.schoolflow.preview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "forbidden_permissions": [],
+  "manifest_abi": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "backup_disabled": true,
+  "pdf_isolated_process": true,
+  "private_camera_activity": true,
+  "backup_xml_configurations_verified": {
+    "legacy": 1,
+    "modern": 1
+  },
+  "signer": {
+    "signature_valid": true,
+    "certificate_sha256": "bea92b17b199504f27f25a1f7772bafbad33acbae24ecb1aa546b0f6a34a869c",
+    "matches_expected_preview_certificate": true
+  },
+  "build_tools_version": "37.0.0"
+}
