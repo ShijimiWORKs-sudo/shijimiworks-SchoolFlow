@@ -1,0 +1,104 @@
+
+> schoolflow@0.1.0 mobile:export
+> npm -w @schoolflow/mobile run export:android && npm -w @schoolflow/mobile run export:ios && tsx scripts/check-mobile-bundles.ts
+
+
+> @schoolflow/mobile@0.1.0 export:android
+> expo export --platform android --output-dir ../../.local/mobile-export/android --source-maps --dump-assetmap
+
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Android Bundled 8114ms apps\mobile\index.ts (742 modules)
+Creating asset map
+
+› android bundles (2):
+_expo/static/js/android/index-bc4ac1d7aacd56e92c91869cbbf406ae.hbc (2MB)
+_expo/static/js/android/index-bc4ac1d7aacd56e92c91869cbbf406ae.hbc.map (5.2MB)
+
+› Files (2):
+assetmap.json (2B)
+metadata.json (150B)
+
+Exported: ../../.local/mobile-export/android
+
+> @schoolflow/mobile@0.1.0 export:ios
+> expo export --platform ios --output-dir ../../.local/mobile-export/ios --source-maps --dump-assetmap
+
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+| (node:11072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:11072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:11072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:11072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+iOS Bundled 8517ms apps\mobile\index.ts (744 modules)
+Creating asset map
+
+› ios bundles (2):
+_expo/static/js/ios/index-0456f2ee9d7e3853c8684b048717fd7e.hbc (2MB)
+_expo/static/js/ios/index-0456f2ee9d7e3853c8684b048717fd7e.hbc.map (5.2MB)
+
+› Files (2):
+assetmap.json (2B)
+metadata.json (142B)
+
+Exported: ../../.local/mobile-export/ios
+{
+  "platform": "android",
+  "mode": "parent-local",
+  "status": "PASS",
+  "expo": "58.1.2",
+  "reactNative": "0.88.2",
+  "react": "19.3.0",
+  "renderer": "19.3.0",
+  "webReact": "19.3.1",
+  "reactCopies": 1,
+  "reactSourceFiles": 4,
+  "bundles": 1,
+  "hermesBytecodeVersions": [
+    99
+  ],
+  "sourceMaps": 1,
+  "mappedSources": 732,
+  "currentApplicationSources": 22,
+  "metadataAssets": 0,
+  "offlineSampleFiles": 0,
+  "nativeAssets": "Not present in Metro metadata; validate bundled OCR model and native synthetic assets in APK/IPA separately",
+  "deviceExecution": "not tested"
+}
+{
+  "platform": "ios",
+  "mode": "parent-local",
+  "status": "PASS",
+  "expo": "58.1.2",
+  "reactNative": "0.88.2",
+  "react": "19.3.0",
+  "renderer": "19.3.0",
+  "webReact": "19.3.1",
+  "reactCopies": 1,
+  "reactSourceFiles": 4,
+  "bundles": 1,
+  "hermesBytecodeVersions": [
+    99
+  ],
+  "sourceMaps": 1,
+  "mappedSources": 734,
+  "currentApplicationSources": 22,
+  "metadataAssets": 0,
+  "offlineSampleFiles": 0,
+  "nativeAssets": "Not present in Metro metadata; validate bundled OCR model and native synthetic assets in APK/IPA separately",
+  "deviceExecution": "not tested"
+}

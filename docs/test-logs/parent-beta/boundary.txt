@@ -1,0 +1,25 @@
+
+> schoolflow@0.1.0 mobile:boundary
+> tsx scripts/check-mobile-boundary.ts
+
+{
+  "status": "PASS",
+  "issues": [],
+  "sourceFiles": 31,
+  "bundledAssets": 7,
+  "externalModules": [
+    "expo",
+    "expo-asset",
+    "expo-crypto",
+    "expo-file-system",
+    "expo-file-system/legacy",
+    "expo-modules-core",
+    "expo-sharing",
+    "react",
+    "react-native",
+    "react-native-safe-area-context",
+    "zod"
+  ],
+  "uploadFiles": 107,
+  "meaning": "Static application graph/configuration/source-archive checks only; not a native-build or real-device result."
+}

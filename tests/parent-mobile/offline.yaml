@@ -1,0 +1,139 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Parent beta first-launch offline OCR and persistence
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- scrollUntilVisible:
+    element: {id: onboarding-accept}
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: 01-parent-onboarding
+- tapOn: {id: onboarding-accept}
+- takeScreenshot: 02-parent-home
+- tapOn: {id: home-settings}
+- takeScreenshot: 03-parent-settings
+- back
+- tapOn: {id: home-read}
+- scrollUntilVisible:
+    element: {id: sample-0}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: sample-0}
+- extendedWaitUntil:
+    visible: {id: page-check-1}
+    timeout: 30000
+- takeScreenshot: 04-parent-synthetic-scan
+- scrollUntilVisible:
+    element: {id: scan-read}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: scan-read}
+- extendedWaitUntil:
+    visible: {id: candidate-0}
+    timeout: 120000
+- assertVisible: ".*授業参観.*"
+- takeScreenshot: 05-native-japanese-ocr-before-edit
+- tapOn: {id: candidate-0}
+- scrollUntilVisible:
+    element: {id: value-title}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: value-title}
+- eraseText
+- inputText: Parent native calendar
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: value-date}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: value-date}
+- eraseText
+- inputText: "2027-01-22"
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: value-startTime}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: value-startTime}
+- eraseText
+- inputText: "14:00"
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: value-endTime}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: value-endTime}
+- eraseText
+- inputText: "15:00"
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: candidate-ack-LOW_READABILITY}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: candidate-ack-LOW_READABILITY}
+- tapOn: {id: candidate-ack-AM_PM_UNKNOWN, optional: true}
+- tapOn: {id: candidate-ack-END_UNKNOWN, optional: true}
+- scrollUntilVisible:
+    element: {id: candidate-confirm}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: candidate-confirm}
+- extendedWaitUntil:
+    visible: {id: candidate-0}
+    timeout: 30000
+- back
+- tapOn: {id: home-items}
+- assertVisible: ".*Parent native calendar.*"
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: {id: home-items}
+    timeout: 30000
+- tapOn: {id: home-items}
+- assertVisible: ".*Parent native calendar.*"
+- assertVisible: {id: item-0}
+- back
+- tapOn: {id: home-settings}
+- scrollUntilVisible:
+    element: {id: calendar-list}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: calendar-list}
+- tapOn:
+    id: ".*:id/permission_deny_button"
+    optional: true
+- scrollUntilVisible:
+    element: {text: "カレンダーへのアクセスが許可されていません。スマートフォンの設定でSchoolFlowの権限を確認してください。"}
+    direction: UP
+    timeout: 30000
+- back
+- tapOn: {id: home-read}
+- scrollUntilVisible:
+    element: {id: sample-2}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: sample-2}
+- extendedWaitUntil:
+    visible: {id: page-check-2}
+    timeout: 30000
+- tapOn: {id: page-check-2}
+- assertVisible: {id: page-check-1, checked: true}
+- assertVisible: {id: page-check-2, checked: true}
+- tapOn: {id: page-view-2}
+- scrollUntilVisible:
+    element: {id: scan-read}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: scan-read}
+- extendedWaitUntil:
+    visible: {id: candidate-0}
+    timeout: 180000
+- scrollUntilVisible:
+    element: {text: "2ページの文章"}
+    direction: DOWN
+    timeout: 60000
+- assertVisible: "(?s).*日程変更.*"
+- stopApp

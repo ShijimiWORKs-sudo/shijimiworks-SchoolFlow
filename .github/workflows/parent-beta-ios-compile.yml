@@ -1,0 +1,79 @@
+name: SchoolFlow parent beta iOS compile
+
+on:
+  push:
+    branches:
+      - work/schoolflow-parent-beta
+    paths:
+      - .github/workflows/parent-beta-ios-compile.yml
+      - apps/mobile/modules/schoolflow-device/ios/**
+      - apps/mobile/modules/schoolflow-calendar/ios/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: parent-beta-ios-compile-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SCHOOLFLOW_MODE: parent-local
+  EXPO_NO_DOTENV: "1"
+  CI: "1"
+  DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
+
+jobs:
+  ios-simulator-compile:
+    # Standard hosted runner; Expo SDK 58 requires Xcode 26.4 or newer.
+    # This job creates no archive, provisioning profile, signed IPA or device build.
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+          cache: npm
+      - name: Record toolchain and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .local/parent-ios-compile
+          git rev-parse HEAD > .local/parent-ios-compile/source-commit.txt
+          xcodebuild -version | tee .local/parent-ios-compile/xcode-version.txt
+          xcrun --sdk iphonesimulator --show-sdk-version
+          pod --version
+      - run: npm ci
+      - name: Generate iOS native project
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform ios --no-install
+      - name: Install native dependencies
+        working-directory: apps/mobile/ios
+        run: pod install
+      - name: Compile unsigned iOS simulator application
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -workspace apps/mobile/ios/SchoolFlow.xcworkspace \
+            -scheme SchoolFlow \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath .local/parent-ios-derived \
+            -resultBundlePath .local/parent-ios-compile/Compile.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            ARCHS=arm64 \
+            build 2>&1 | tee .local/parent-ios-compile/xcodebuild.log
+          test -d .local/parent-ios-derived/Build/Products/Release-iphonesimulator/SchoolFlow.app
+          printf '%s\n' 'Unsigned arm64 iOS Simulator compilation passed. No device installation, OCR execution, Keychain runtime test, signing or IPA distribution was performed.' > .local/parent-ios-compile/RESULT.txt
+      - name: Upload compilation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SchoolFlow-parent-ios-compile-${{ github.sha }}
+          path: .local/parent-ios-compile/
+          if-no-files-found: error
+          retention-days: 14

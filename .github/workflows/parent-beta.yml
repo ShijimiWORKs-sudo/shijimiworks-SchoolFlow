@@ -41,6 +41,12 @@ jobs:
         with:
           cache-read-only: false
       - run: npm ci
+      - name: Check parent source and regression boundaries
+        run: |
+          npm run mobile:typecheck
+          npm run mobile:boundary
+          npx tsx --test tests/mobile/*.test.ts tests/parent/*.test.ts tests/parent-calendar/*.test.ts
+          python -m unittest discover -s tests/parent-native -v
       - name: Generate release native project
         working-directory: apps/mobile
         env:
@@ -53,31 +59,21 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.SCHOOLFLOW_ANDROID_KEYSTORE }}
           SF_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.SCHOOLFLOW_ANDROID_PASSWORD }}
           SF_ANDROID_KEY_ALIAS: ${{ secrets.SCHOOLFLOW_ANDROID_ALIAS }}
-        run: >-
+        run: |
           test -n "$KEYSTORE_BASE64"
-
           export SF_ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/schoolflow-preview.p12"
-
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode >
-          "$SF_ANDROID_KEYSTORE_PATH"
-
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$SF_ANDROID_KEYSTORE_PATH"
           chmod 600 "$SF_ANDROID_KEYSTORE_PATH"
-
           trap 'rm -f "$SF_ANDROID_KEYSTORE_PATH"' EXIT
-
-          ./gradlew :app:assembleRelease --no-daemon --max-workers=2
-          -Dorg.gradle.jvmargs=-Xmx4g
-          -Pandroid.enablePngCrunchInReleaseBuilds=false
-           -PreactNativeArchitectures=arm64-v8a,x86_64
+          ./gradlew :app:assembleRelease --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4g -Pandroid.enablePngCrunchInReleaseBuilds=false -PreactNativeArchitectures=arm64-v8a,x86_64
       - name: Collect signed compilation artifact
-        run: >-
+        run: |-
           mkdir -p .local/parent-build
-
-          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk
-          .local/parent-build/SchoolFlow-parent-beta.apk
-
-          sha256sum .local/parent-build/SchoolFlow-parent-beta.apk >
-          .local/parent-build/SHA256.txt
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk .local/parent-build/SchoolFlow-parent-beta.apk
+          sha256sum .local/parent-build/SchoolFlow-parent-beta.apk > .local/parent-build/SHA256.txt
+      - name: Verify release APK privacy model and signature
+        run: |
+          python scripts/verify-parent-apk.py .local/parent-build/SchoolFlow-parent-beta.apk --source-commit "$GITHUB_SHA" --output .local/parent-build/verification.json
       - name: Upload candidate APK
         uses: actions/upload-artifact@v4
         with:

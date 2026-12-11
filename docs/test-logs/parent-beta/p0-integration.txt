@@ -1,0 +1,69 @@
+
+> schoolflow@0.1.0 test:integration
+> tsx scripts/test-integration.ts all
+
+[integration] isolated database sf_integration_1796962734100_710db2cf; web 54738; worker 54739
+[integration] migrate
+Applied 0001_reference_schema.sql
+Applied 0002_p0_commands.sql
+Applied 0003_p0_editing.sql
+Applied 0004_p0_authority_metrics.sql
+Applied 0005_p0_send_fence.sql
+Applied 0006_p0_job_command_fence.sql
+Migrations complete. Runtime logins have limited role grants.
+[integration] production build
+▲ Next.js 16.5.1 (webpack)
+✓ Running next.config.ts took 54ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.0s
+  Running TypeScript ...
+  Finished TypeScript in 2.9s ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/3) ...
+✓ Generating static pages using 5 workers (3/3) in 975ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /auth/[...path]
+└ ƒ /v1/[...path]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+[integration] API tests
+✔ Disposable PostgreSQL: household then account HTTP deletion physically erases fixture Auth and storage (4390.8011ms)
+ℹ Disposable real PostgreSQL + actual Request/Response BFF: recent proof required; household access blocked immediately; raw + orphan page erased; account Auth/session physically erased; old cookie 401; unrelated fixture B preserved.
+▶ Actual HTTP BFF: sessions, CSRF, household isolation, unpublished candidates, private originals and ICS
+  ✔ anonymous requests are denied and state changes require Origin plus CSRF (109.0716ms)
+  ✔ unknown fields rejected; manual item roundtrip and cross-household paths isolated (198.3238ms)
+  ✔ synthetic extraction remains private and unconfirmed candidates cannot enter items or ICS (1476.1836ms)
+  ✔ deletion invalidates earlier original URL immediately without deleting unrelated manual item (61.175ms)
+  ✔ logout revokes the old cookie while another session remains valid (76.6104ms)
+✔ Actual HTTP BFF: sessions, CSRF, household isolation, unpublished candidates, private originals and ICS (2340.957ms)
+ℹ {"environment":"Windows / HTTP http://127.0.0.1:54738 / real PostgreSQL roles / synthetic local adapter","checks":[{"check":"anonymous_items","status":401},{"check":"missing_csrf","status":403},{"check":"foreign_origin","status":403},{"check":"missing_origin","status":403},{"check":"unknown_field","status":422},{"check":"manual_create","status":201},{"check":"cross_item","status":404},{"check":"cross_ics","status":404},{"check":"cross_delete","status":404},{"check":"own_ics","status":201},{"check":"confirmed_only_ics","status":201},{"check":"candidate_ics","status":404},{"check":"cross_document","status":404},{"check":"cross_candidates","status":404},{"check":"cross_job","status":404},{"check":"cross_candidate_mutation","status":404},{"check":"cross_original_access","status":404},{"check":"own_original","status":200},{"check":"transferred_original_url","status":403},{"check":"deleted_original_url","status":404},{"check":"logout","status":200},{"check":"revoked_cookie","status":401}]}
+✔ Worker scheduler waits for maintenance and reports unavailable DB as retryable HTTP failure (2004.7048ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4699.9466
+[integration] browser tests
+
+Running 3 tests using 1 worker
+
+(node:29168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\p0.spec.ts:44:1 › Windows Chromium: mobile widths 320/390/430 and desktop authenticate, manual-add, and navigate (3.5s)
+  ok 2 tests\e2e\p0.spec.ts:225:1 › synthetic PNG: correction, confirmation, reanalysis and original deletion preserve confirmed item (8.9s)
+  ok 3 tests\e2e\p0.spec.ts:395:1 › synthetic PDF: selected pages retain source order, document-only save creates no items (6.5s)
+
+  3 passed (19.9s)
+[integration] owned resources cleaned; logs: C:\制作データ\25_SchoolFlow\schoolflow\test-results\integration\sf_integration_1796962734100_710db2cf

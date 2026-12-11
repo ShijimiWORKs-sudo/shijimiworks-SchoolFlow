@@ -1,10 +1,13 @@
 import {candidateFingerprint,canonical,emptyParentValue,extractSchoolText} from './extraction';
 import {digestText} from './digest';
+import {approvedCalendarPayload} from '../../modules/schoolflow-calendar/payload';
 import {mediaSchema,pageSchema,parseState,payloadSchema,targetSchema,validValue} from './schema';
 import type {CalendarOperation,CalendarPayload,ParentCandidate,ParentDocument,ParentItem,ParentLoadResult,ParentRepository,ParentResult,ParentRuntime,ParentState,ParentValue,StringStore} from './types';
 export * from './types';
 export {emptyParentValue,extractSchoolText,candidateFingerprint};
 export const PARENT_STORAGE_KEY='schoolflow.parent.private.v1';
+const STORAGE_LIMIT_BYTES=8*1024*1024;
+function utf8Length(text:string):number{let length=0;for(const character of text){const code=character.codePointAt(0)!;length+=code<=0x7f?1:code<=0x7ff?2:code<=0xffff?3:4;}return length;}
 export class ParentError extends Error{constructor(public readonly code:string,message:string){super(message);this.name='ParentError';}}
 function fail(code:string,message:string):never{throw new ParentError(code,message);}
 const copy=<T>(value:T):T=>JSON.parse(JSON.stringify(value)) as T;
@@ -32,7 +35,16 @@ export function calendarPayload(value:ParentValue,includeLocation=false,includeN
   const startMs=Date.parse(value.date+(allDay?'T00:00:00Z':`T${value.startTime}:00+09:00`));
   const endMs=Date.parse((value.endDate??value.date)+(allDay?'T00:00:00Z':`T${value.endTime}:00+09:00`))+(allDay?86_400_000:0);
   const result:CalendarPayload={title:value.title,startMs,endMs,allDay,timeZone:allDay?'UTC':'Asia/Tokyo',locationApproved:includeLocation,notesApproved:includeNotes,...(includeLocation?{location:value.location}:{}),...(includeNotes?{notes:value.notes}:{})};
-  if(!payloadSchema.safeParse(result).success)fail('INVALID_CALENDAR_TIME','開始と終了の日付・時刻を確認してください。');return result;
+  if(!payloadSchema.safeParse(result).success)fail('INVALID_CALENDAR_TIME','開始と終了の日付・時刻を確認してください。');
+  try{
+    const approved=approvedCalendarPayload(result);
+    return{...approved,locationApproved:approved.locationApproved===true,notesApproved:approved.notesApproved===true};
+  }catch(error){
+    const reason=error instanceof Error?error.message:'';
+    if(reason==='CALENDAR_INVALID_LOCATION')fail('CALENDAR_PAYLOAD_INVALID','送信する場所を200文字以内にし、改行や特殊な制御文字を取り除いてください。');
+    if(reason==='CALENDAR_INVALID_NOTES')fail('CALENDAR_PAYLOAD_INVALID','送信する補足を1,000文字以内にし、特殊な制御文字を取り除いてください。');
+    fail('CALENDAR_PAYLOAD_INVALID','予定名と日時を確認してください。改行のない120文字以内の予定名、2000年以降・2101年より前の日時、366日以内の期間に対応しています。');
+  }
 }
 
 /** Inject the native encrypted vault. This module never persists plaintext itself. */
@@ -40,18 +52,18 @@ export function createParentRepository(store:StringStore,runtime:ParentRuntime):
   async function load():Promise<ParentLoadResult>{
     let raw:string|null;try{raw=await store.getItem(PARENT_STORAGE_KEY);}catch{return{status:'unavailable',message:'スマートフォンの保存領域を開けませんでした。もう一度試してください。',rawPreserved:true};}
     if(raw===null)return{status:'ready',state:initial(runtime)};
-    if(raw.length>12_000_000)return{status:'corrupt',message:'保存内容の大きさを確認できません。自動では消去しません。',rawPreserved:true};
+    if(raw.length>STORAGE_LIMIT_BYTES||utf8Length(raw)>STORAGE_LIMIT_BYTES)return{status:'corrupt',message:'保存内容の大きさを確認できません。自動では消去しません。',rawPreserved:true};
     try{const input=JSON.parse(raw);if(input&&typeof input==='object'&&input.schemaVersion!==1)return{status:'unsupported',message:'未対応の保存形式です。内容を消さず、アプリの更新を確認してください。',rawPreserved:true};const state=parseState(input);if(!state)throw new Error('shape');return{status:'ready',state};}catch{return{status:'corrupt',message:'保存内容を読み取れませんでした。自動では初期化しません。',rawPreserved:true};}
   }
   async function current(){const result=await load();if(result.status!=='ready')fail('STORAGE_UNAVAILABLE',result.message);return result.state;}
-  async function save(state:ParentState){state.revision++;state.updatedAt=runtime.now();if(!parseState(state))fail('INVALID_STATE','内容を安全に保存できません。入力を確認してください。');const encoded=JSON.stringify(state);if(encoded.length>12_000_000)fail('STORAGE_LIMIT','保存上限に達しました。不要なプリントを削除してください。');try{await store.setItem(PARENT_STORAGE_KEY,encoded);}catch{fail('SAVE_FAILED','保存できませんでした。操作は完了していません。もう一度試してください。');}}
+  async function save(state:ParentState){state.revision++;state.updatedAt=runtime.now();if(!parseState(state))fail('INVALID_STATE','内容を安全に保存できません。入力を確認してください。');const encoded=JSON.stringify(state);if(encoded.length>STORAGE_LIMIT_BYTES||utf8Length(encoded)>STORAGE_LIMIT_BYTES)fail('STORAGE_LIMIT','スマートフォン内の保存上限に達しました。不要な原本や項目を削除してから、もう一度試してください。');try{await store.setItem(PARENT_STORAGE_KEY,encoded);}catch{fail('SAVE_FAILED','保存できませんでした。操作は完了していません。もう一度試してください。');}}
   const document=(state:ParentState,id:string)=>state.documents.find(doc=>doc.id===id)??fail('NOT_FOUND','プリントが見つかりません。');
   const item=(state:ParentState,id:string)=>state.items.find(entry=>entry.id===id)??fail('NOT_FOUND','項目が見つかりません。');
   const expected=(actual:number,wanted:number)=>{if(actual!==wanted)fail('REVISION_CONFLICT','内容が更新されています。画面を開き直してください。');};
   const pending=(state:ParentState,itemId:string)=>state.batches.some(batch=>batch.operations.some(op=>op.itemId===itemId&&op.status==='pending'));
   async function change(operationId:string,request:unknown,run:(state:ParentState)=>Omit<ParentResult,'state'>):Promise<ParentResult>{return serial(store,async()=>{
     if(!identity(operationId))fail('INVALID_OPERATION','操作を確認できません。');const state=await current(),hash=digestText(canonical(request)),receipt=state.receipts.find(entry=>entry.id===operationId);
-    if(receipt){if(receipt.request!==hash)fail('OPERATION_CONFLICT','前の操作と内容が違います。画面を開き直してください。');if(receipt.batchId)fail('CALENDAR_ALREADY_PLANNED','このカレンダー操作は準備済みです。前の登録結果を確認してください。');return{state:copy(state),...(receipt.documentId?{documentId:receipt.documentId}:{}),itemIds:receipt.itemIds.filter(id=>state.items.some(entry=>entry.id===id))};}
+    if(receipt){if(receipt.request!==hash)fail('OPERATION_CONFLICT','前の操作と内容が違います。画面を開き直してください。');if(receipt.batchId||(request as {action?:unknown})?.action==='calendarHandOff')fail('CALENDAR_ALREADY_PLANNED','このカレンダー操作は準備済みです。前の登録結果を確認してください。');return{state:copy(state),...(receipt.documentId?{documentId:receipt.documentId}:{}),itemIds:receipt.itemIds.filter(id=>state.items.some(entry=>entry.id===id))};}
     const result=run(state);state.receipts.push({id:operationId,request:hash,documentId:result.documentId??null,itemIds:result.itemIds??[],batchId:result.batchId??null});await save(state);return{state:copy(state),...result};
   });}
   function makeItem(value:ParentValue,doc:ParentDocument|null,candidate:ParentCandidate|null):ParentItem{
@@ -79,7 +91,7 @@ export function createParentRepository(store:StringStore,runtime:ParentRuntime):
     deleteOriginals(documentId,operationId){return change(operationId,{action:'deleteOriginals',documentId},state=>{const doc=document(state,documentId);state.pendingMediaDeletion=[...new Set([...state.pendingMediaDeletion,...doc.media.map(media=>media.id)])];doc.media=[];doc.pages=[];doc.originalPages=[];doc.textEdits=[];doc.candidateEdits=[];doc.title='削除済みプリント';doc.originalState='deleted';doc.extraction={readability:'readable',candidates:[],issues:[]};doc.revision++;for(const saved of state.items.filter(entry=>entry.documentId===doc.id))saved.evidence=[];return{documentId};});},
     completeMediaDeletion(mediaIds){return serial(store,async()=>{const state=await current();state.pendingMediaDeletion=state.pendingMediaDeletion.filter(id=>!mediaIds.includes(id));await save(state);return{state};});},
     deleteItem(itemId,revision,operationId){return change(operationId,{action:'deleteItem',itemId,revision},state=>{const saved=item(state,itemId);expected(saved.revision,revision);if(pending(state,itemId))fail('CALENDAR_PENDING','進行中のカレンダー操作を先に確認してください。');state.items=state.items.filter(entry=>entry.id!==itemId);for(const batch of state.batches)batch.operations=batch.operations.filter(op=>op.itemId!==itemId);state.batches=state.batches.filter(batch=>batch.operations.length);return{};});},
-    setCalendarSettings(target,consent,offlineOnly){return serial(store,async()=>{const state=await current();if(target&&!targetSchema.safeParse(target).success||typeof consent!=='boolean'||typeof offlineOnly!=='boolean')fail('INVALID_TARGET','登録先カレンダーを確認してください。');if(state.batches.some(batch=>batch.operations.some(op=>op.status==='pending')))fail('CALENDAR_PENDING','進行中の操作を確認してから登録先を変更してください。');state.settings={calendarTarget:copy(target),calendarConsent:consent,offlineOnly};await save(state);return{state};});},
+    setCalendarSettings(target,consent,offlineOnly){return serial(store,async()=>{const state=await current();if(target&&!targetSchema.safeParse(target).success||typeof consent!=='boolean'||typeof offlineOnly!=='boolean')fail('INVALID_TARGET','登録先カレンダーを確認してください。');const stopping=(!consent||offlineOnly)&&(target===null||canonical(target)===canonical(state.settings.calendarTarget));if(!stopping&&state.batches.some(batch=>batch.operations.some(op=>op.status==='pending')))fail('CALENDAR_PENDING','進行中の操作を確認してから登録先を変更してください。');state.settings={calendarTarget:copy(target),calendarConsent:consent,offlineOnly};await save(state);return{state};});},
     planCalendarBatch(plan,operationId){return change(operationId,{action:'calendarPlan',plan},state=>{
       if(plan.consent!==true||!state.settings.calendarConsent||state.settings.offlineOnly)fail('CALENDAR_CONSENT','外部カレンダーへの保存内容と連携設定を確認してください。');
       if(!targetSchema.safeParse(plan.target).success||canonical(state.settings.calendarTarget)!==canonical(plan.target))fail('CALENDAR_TARGET_CHANGED','登録先が設定と一致しません。家族のカレンダーを選び直してください。');
@@ -95,6 +107,14 @@ export function createParentRepository(store:StringStore,runtime:ParentRuntime):
         const operation:CalendarOperation={id:runtime.id(),itemId,itemRevision:saved.revision,action:plan.action,marker:calendar.marker,target:copy(plan.target),payload:plan.action==='delete'?null:calendarPayload(saved.value,plan.includeLocation,plan.includeNotes),eventId:calendar.eventId,expectedSignature:calendar.signature,status:'pending',resultEventId:null,resultSignature:null,errorCode:null};
         calendar.status='unknown';calendar.target=copy(plan.target);calendar.lastOperationId=operation.id;return operation;
       });const batch={id:runtime.id(),createdAt:runtime.now(),operations};state.batches.push(batch);return{batchId:batch.id,itemIds:plan.itemIds};
+    });},
+    recordCalendarHandOff(itemId,revision,operationId){return change(operationId,{action:'calendarHandOff',itemId,revision},state=>{
+      if(!state.settings.calendarConsent||state.settings.offlineOnly)fail('CALENDAR_CONSENT','外部カレンダーへの保存内容と連携設定を確認してください。');
+      const saved=item(state,itemId);expected(saved.revision,revision);
+      if(pending(state,itemId)||saved.calendar.status==='unknown')fail('CALENDAR_UNKNOWN','前の登録結果を確認してから続けてください。');
+      if(saved.calendar.status==='registered'||saved.calendar.eventId)fail('CALENDAR_ALREADY_REGISTERED','登録済みの予定を新しく重複登録しません。');
+      calendarPayload(saved.value);
+      saved.calendar.status='unknown';saved.calendar.target=copy(state.settings.calendarTarget);saved.calendar.lastOperationId=null;return{itemIds:[itemId]};
     });},
     settleCalendarOperation(batchId,operationId,outcome){return serial(store,async()=>{const state=await current(),batch=state.batches.find(entry=>entry.id===batchId)??fail('NOT_FOUND','操作記録が見つかりません。'),op=batch.operations.find(entry=>entry.id===operationId)??fail('NOT_FOUND','操作記録が見つかりません。');
       if(!['registered','deleted','failed','unknown'].includes(outcome.status)||outcome.errorCode&&!identity(outcome.errorCode))fail('INVALID_OUTCOME','カレンダーの結果を確認できません。');
@@ -112,6 +132,7 @@ export function createParentRepository(store:StringStore,runtime:ParentRuntime):
       if(result.confirmed!==true||!['registered','missing','unknown'].includes(result.status))fail('RECONCILE_CONFIRMATION','カレンダーで結果を確認してください。');
       if(saved.calendar.status!=='unknown')fail('RECONCILE_NOT_REQUIRED','結果不明の予定だけを確認できます。');
       if(result.status==='registered'){
+        if(saved.calendar.lastOperationId===null)fail('EXTERNAL_RESULT_UNVERIFIED','外部の登録画面やファイルで保存した予定の登録先は、自動で照合できません。カレンダーで確認してください。');
         if(!result.eventId||!result.signature)fail('INVALID_OUTCOME','既存予定の照合結果を確認できません。');
         if(saved.calendar.eventId&&saved.calendar.eventId!==result.eventId)fail('CALENDAR_MAPPING','以前とは別の予定です。登録結果を確認してください。');
         if(saved.calendar.signature&&saved.calendar.signature!==result.signature&&result.reviewedExternalChange!==true)fail('CALENDAR_EXTERNAL_CHANGED','カレンダーの予定が変わっています。内容を確認してから反映してください。');

@@ -1,3 +1,7 @@
 
+> schoolflow@0.1.0 mobile:typecheck
+> npm -w @schoolflow/mobile run typecheck
+
+
 > @schoolflow/mobile@0.1.0 typecheck
 > tsc --noEmit -p tsconfig.json

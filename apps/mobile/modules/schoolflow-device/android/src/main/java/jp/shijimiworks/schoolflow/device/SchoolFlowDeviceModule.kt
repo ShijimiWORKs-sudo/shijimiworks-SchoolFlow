@@ -146,9 +146,10 @@ class SchoolFlowDeviceModule : Module() {
     checkDevice(uri.scheme=="content"&&uri.authority in providers&&DocumentsContract.isDocumentUri(context,uri),"LOCAL_FILE_REQUIRED")
     val provider=context.packageManager.resolveContentProvider(uri.authority!!,0)?:throw DeviceFailure("LOCAL_FILE_REQUIRED")
     checkDevice(provider.applicationInfo.flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)!=0,"LOCAL_FILE_REQUIRED")
-    context.contentResolver.query(uri,arrayOf(DocumentsContract.Document.COLUMN_FLAGS),null,null,null)?.use{cursor->if(cursor.moveToFirst()){val flags=cursor.getInt(0);checkDevice(flags and (DocumentsContract.Document.FLAG_VIRTUAL_DOCUMENT or DocumentsContract.Document.FLAG_PARTIAL)==0,"LOCAL_FILE_REQUIRED")}}
+    val metadata=context.contentResolver.query(uri,arrayOf(DocumentsContract.Document.COLUMN_FLAGS),null,null,null)?:throw DeviceFailure("LOCAL_FILE_REQUIRED")
+    metadata.use{cursor->val column=cursor.getColumnIndex(DocumentsContract.Document.COLUMN_FLAGS);checkDevice(cursor.moveToFirst()&&column>=0&&!cursor.isNull(column),"LOCAL_FILE_REQUIRED");val flags=cursor.getInt(column);checkDevice(flags and (DocumentsContract.Document.FLAG_VIRTUAL_DOCUMENT or DocumentsContract.Document.FLAG_PARTIAL)==0,"LOCAL_FILE_REQUIRED")}
     val descriptor=context.contentResolver.openFileDescriptor(uri,"r")?:throw DeviceFailure("FILE_UNAVAILABLE")
-    descriptor.use{checkDevice((Os.fstat(it.fileDescriptor).st_mode and OsConstants.S_IFMT)==OsConstants.S_IFREG,"LOCAL_FILE_REQUIRED");checkDevice(it.statSize in 1..MAX_BYTES.toLong(),"FILE_TOO_LARGE");ParcelFileDescriptor.AutoCloseInputStream(it).use{stream->return ingest(readBounded(stream),false)}}
+    ParcelFileDescriptor.AutoCloseInputStream(descriptor).use{stream->checkDevice((Os.fstat(descriptor.fileDescriptor).st_mode and OsConstants.S_IFMT)==OsConstants.S_IFREG,"LOCAL_FILE_REQUIRED");checkDevice(descriptor.statSize in 1..MAX_BYTES.toLong(),"FILE_TOO_LARGE");return ingest(readBounded(stream),false)}
   }
   private fun readBounded(input:InputStream):ByteArray {val out=ByteArrayOutputStream();val buffer=ByteArray(64*1024);val start=SystemClock.elapsedRealtime();while(true){checkDevice(SystemClock.elapsedRealtime()-start<15_000,"READ_TIMEOUT");val read=input.read(buffer);if(read<0)break;checkDevice(out.size()+read<=MAX_BYTES,"FILE_TOO_LARGE");out.write(buffer,0,read)};checkDevice(out.size()>0,"EMPTY_FILE");return out.toByteArray()}
   private fun ingest(bytes:ByteArray,synthetic:Boolean):Map<String,Any?>{

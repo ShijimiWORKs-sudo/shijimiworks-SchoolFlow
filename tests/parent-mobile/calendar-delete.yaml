@@ -1,0 +1,23 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Explicit deletion of only the mapped synthetic calendar event
+---
+- launchApp:
+    clearState: false
+- tapOn: {id: home-items}
+- tapOn: {id: item-0}
+- scrollUntilVisible:
+    element: {text: 外部カレンダーの予定を削除}
+    direction: DOWN
+    timeout: 30000
+- tapOn: 外部カレンダーの予定を削除
+- scrollUntilVisible:
+    element: {id: calendar-approve}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: calendar-approve}
+- tapOn: {id: calendar-execute}
+- extendedWaitUntil:
+    visible: 未登録
+    timeout: 30000
+- assertVisible: ".*Parent native calendar.*"
+- stopApp

@@ -61,3 +61,20 @@ TRACEABILITY.csvは原本traceability.csvのFR29件、BR36件、NFR25件、AT29�
 ## P2への引継ぎ
 
 家庭単位の課金、購入復元、元契約家庭の固定、返金/猶予/通知逆転、契約別枠、共有メニュー受信、ストア公開を実装する。共有受信は両OS実機で冷起動/復帰/連打/取消を試験してから有効にする。ストア審査・販売者設定・会計保持期間・監視SLOを確定し、商用公開判定を別途行う。AT-26はP2だが、AT-27/28のP0利用枠・日次試行・原価停止・削除非復活部分は今回から実行する。
+
+
+## 一般保護者向け端末内テスト版の追加工程
+
+2026-12-11の追加指示は docs/requirements/PARENT_BETA_INSTRUCTION_v1.0.md を正とする。原本119要件の削除やP0 cloud経路の置換はしない。
+
+| 工程 | 実装・成果物 | 完了判定 |
+|---|---|---|
+| A 調査・追加設計 | LOCAL_OCR_DESIGN / LOCAL_DATA_PRIVACY / CALENDAR_INTEGRATION_RESEARCH・DESIGN / REQUIREMENTS_CHANGE_LOG | 公式出典・権限・費用・未対応を明記 |
+| B 文字読み取り・抽出 | schoolflow-device、src/parent | 合成画像・PDFを実native OCRで処理し、不明年/曜日矛盾を保留 |
+| C 保存・削除 | Keystore/Keychain暗号vault、削除journal、backup除外 | 再起動・破損・一時ファイル・原本削除・全消去・オンライン通信観測 |
+| D 家族カレンダー | CalendarContract/EventKit、最小payload、権限・同意・CAS | 重複・未知結果・権限拒否・変更/削除・登録先誤りを確認。本人Google共有/両OS/LINEは実機受入 |
+| E 一般保護者UI | parent-ui、手順書MD/PDF、任意アンケート | 合成資料のみの実画面を掲載し、専門操作を要求しない |
+| F 試験・Android | unit/native境界/実APKエミュレータ/既存P0回帰 | 署名releaseと試験ログを照合し、実資料投入の安全ゲートを判定 |
+| G iOS・Git | iOS counterpart、branch commit/push、最終報告 | Apple署名なしを仮値で補わず未ビルドと明記。mainにmergeしない |
+
+Google共有カレンダーが未設定のため、PARENT_CALENDAR_SETUP.md の作成・共有・承諾・両端末同期を本人が行う。アカウントのパスワード、実学校資料、児童名を開発者へ渡さない。必要な設定と実機確認だけを残し、実装可能な工程は継続する。

@@ -31,6 +31,7 @@ class PrivateCaptureActivity : ComponentActivity() {
   private var capture: ImageCapture? = null
   private lateinit var preview: PreviewView
   private lateinit var status: TextView
+  private lateinit var captureButton: Button
   private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
     if(allowed)startCamera() else finishError("CAMERA_PERMISSION_DENIED")
   }
@@ -40,9 +41,10 @@ class PrivateCaptureActivity : ComponentActivity() {
     val directory=File(noBackupFilesDir,"schoolflow-parent-v1/staging").apply{mkdirs()}
     target=File(directory,"capture-${UUID.randomUUID()}.jpg")
     preview=PreviewView(this)
-    status=TextView(this).apply{text="プリント全体を写してください。写真はこのアプリ内だけに保存します。";setPadding(20,20,20,20);setBackgroundColor(0xffffffff.toInt());setTextColor(0xff222222.toInt())}
+    status=TextView(this).apply{text="カメラを準備しています。写真はこのアプリ内だけに保存します。";setPadding(20,20,20,20);setBackgroundColor(0xffffffff.toInt());setTextColor(0xff222222.toInt())}
     val controls=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;addView(status)}
-    controls.addView(Button(this).apply{text="撮影する";setOnClickListener{takePhoto(this)}})
+    captureButton=Button(this).apply{text="撮影する";isEnabled=false;setOnClickListener{takePhoto(this)}}
+    controls.addView(captureButton)
     controls.addView(Button(this).apply{text="やめる";setOnClickListener{setResult(Activity.RESULT_CANCELED);finish()}})
     setContentView(FrameLayout(this).apply{addView(preview);addView(controls,FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM))})
     if(ContextCompat.checkSelfPermission(this,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)startCamera()
@@ -57,6 +59,8 @@ class PrivateCaptureActivity : ComponentActivity() {
         val cameraPreview=Preview.Builder().build().also{it.setSurfaceProvider(preview.surfaceProvider)}
         provider.unbindAll();provider.bindToLifecycle(this,CameraSelector.DEFAULT_BACK_CAMERA,cameraPreview,imageCapture)
         capture=imageCapture
+        status.text="撮影できます。プリント全体を写してください。写真はこのアプリ内だけに保存します。"
+        captureButton.isEnabled=true
       }catch(_:Exception){finishError("CAMERA_UNAVAILABLE")}
     },ContextCompat.getMainExecutor(this))
   }

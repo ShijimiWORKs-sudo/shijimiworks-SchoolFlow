@@ -1,0 +1,53 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Synthetic local calendar creation and native registration
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: {id: home-settings}
+    timeout: 30000
+- tapOn: {id: home-settings}
+- scrollUntilVisible:
+    element: {id: calendar-offline}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: calendar-offline}
+- tapOn: 確認して続ける
+- scrollUntilVisible:
+    element: {id: synthetic-calendar}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: synthetic-calendar}
+- tapOn: 確認して続ける
+- scrollUntilVisible:
+    element: {id: calendar-target-0}
+    direction: UP
+    timeout: 30000
+- assertVisible: ".*お試し専用.*"
+- tapOn: {id: calendar-target-0}
+- tapOn: 確認して続ける
+- back
+- tapOn: {id: home-items}
+- tapOn: {id: item-0}
+- scrollUntilVisible:
+    element: {text: 家族のカレンダーに登録}
+    direction: DOWN
+    timeout: 30000
+- tapOn: 家族のカレンダーに登録
+- assertVisible: この登録先は端末専用です。家族には同期されません。
+- scrollUntilVisible:
+    element: {id: calendar-approve}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: calendar-approve}
+- tapOn: {id: calendar-execute}
+- extendedWaitUntil:
+    visible: 登録済み（端末）
+    timeout: 30000
+- stopApp
+- launchApp:
+    clearState: false
+- tapOn: {id: home-items}
+- assertVisible: 登録済み（端末）
+- assertVisible: ".*Parent native calendar.*"
+- stopApp

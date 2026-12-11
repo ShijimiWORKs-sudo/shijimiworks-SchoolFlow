@@ -96,7 +96,9 @@ final class PrivateVault {
   }
   func cleanup() throws { try clear(previews) }
   func recoverKeys() throws {
-    let active = Set(try manager.contentsOfDirectory(at: objects, includingPropertiesForKeys: nil).compactMap { url -> String? in try? keyId(Data(contentsOf: url)) })
+    // Read every object successfully before deleting any key. Locked/corrupt
+    // objects must not be misclassified as unreferenced and irreversibly erased.
+    let active = Set(try manager.contentsOfDirectory(at: objects, includingPropertiesForKeys: nil).map { url in try keyId(Data(contentsOf: url)) })
     var request: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrSynchronizable as String: false, kSecReturnAttributes as String: true, kSecMatchLimit as String: kSecMatchLimitAll]
     request[kSecReturnData as String] = false
     var result: CFTypeRef?; let status = SecItemCopyMatching(request as CFDictionary, &result)

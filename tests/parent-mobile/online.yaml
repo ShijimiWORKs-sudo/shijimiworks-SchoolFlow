@@ -1,0 +1,29 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Online synthetic JPEG recognition while app UID traffic is monitored
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: {id: home-read}
+    timeout: 30000
+- tapOn: {id: home-read}
+- scrollUntilVisible:
+    element: {id: sample-1}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: sample-1}
+- scrollUntilVisible:
+    element: {id: scan-read}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: scan-read}
+- extendedWaitUntil:
+    visible: {id: candidate-0}
+    timeout: 120000
+- assertVisible: ".*授業参観.*"
+- scrollUntilVisible:
+    element: {text: "1ページの文章"}
+    direction: DOWN
+    timeout: 60000
+- assertVisible: "(?s).*参加票.*"
+- stopApp

@@ -1,0 +1,32 @@
+# 保護者向け端末内テスト版 ビルド報告
+
+更新日：2026-12-11。現在は実装・検証の途中であり、実資料テスターの配布開始前。
+
+| 項目 | 内容 |
+|---|---|
+| ブランチ | work/schoolflow-parent-beta |
+| Android package | jp.shijimiworks.schoolflow.preview |
+| バージョン | 0.2.0 / versionCode 3 |
+| 対応ABI | arm64-v8a / x86_64（64bit Android） |
+| 実行 | standalone release。Metro/PC/通常DB/APIに依存しない |
+| OCR | 日本語ML Kit 16.0.1をnative APKに同梱 |
+| 保存 | アプリ専用領域・AES-GCM・Android Keystore、backup/端末移行除外 |
+| 共有 | 本人が選んだ端末の書込可能カレンダー。最小payloadと別途同意 |
+| iPhone | Vision/PDFKit/EventKit/Keychainソースあり。署名ビルド/本人実機は未確認 |
+
+## ビルド履歴
+
+- checkpoint `5189671`：native module導入。GitHub Actions run `48710776299` は最低OS設定の不整合で失敗。一般配布していない。
+- checkpoint `6ce7548`：保護者UI・原文確認・保存・カレンダー確認を接続。run `48712267240` でnative compile/assembleRelease成功。後続shell引数の改行不具合でAPK回収が失敗し、手順を修正した。
+
+最終APKの取得先・SHA256・署名・対象コミット・エミュレータ試験は完成後にここへ追記する。既存GitHub Pagesの合成資料専用APKを、今回の実資料対応APKと案内しない。
+
+## 家族共有を始める前の本人操作
+
+AndroidとiPhoneは用意済み、共有カレンダーは未設定。[Google共有カレンダーの準備手順](PARENT_CALENDAR_SETUP.md) に沿って家族用カレンダーを作り、相手に予定変更権限を付け、招待承諾・両端末同期を確認する。それぞれのLINEで外部カレンダー表示を設定する。LINEトークルームの共有カレンダーへの直接登録ではない。
+
+## 成果物と検証
+
+[保護者向け手順書](PARENT_TEST_GUIDE.md)、[アンケート](PARENT_TEST_QUESTIONNAIRE.md)、[開発者試験結果](PARENT_BETA_TEST_RESULTS.md)、[個人情報保護](LOCAL_DATA_PRIVACY.md)、[OCR設計](LOCAL_OCR_DESIGN.md)、[カレンダー調査](CALENDAR_INTEGRATION_RESEARCH.md)、[カレンダー設計](CALENDAR_INTEGRATION_DESIGN.md)を参照。実資料・児童名・学校名を開発者へ提出する必要はない。
+
+新規有料契約、ストア一般公開、mainへのmergeは行わない。検証ログを保存した後に作業ブランチへcommit/pushする。

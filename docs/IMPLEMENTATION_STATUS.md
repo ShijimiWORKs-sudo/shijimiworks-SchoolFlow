@@ -1,5 +1,13 @@
 # SchoolFlow 実装・検証状況
 
+## 一般保護者向け端末内テスト版（2026-12-11）
+
+`work/schoolflow-parent-beta` で v0.2.0 / Android build 3 を開発しています。前工程の合成資料専用UIは `DemoApp.tsx` に残し、起動先を保護者向け画面へ変更しました。ML Kit日本語同梱モデル、暗号化された原本・読み取り文章・修正履歴、原文と画像の照合、端末カレンダーの登録・更新・削除確認を実装しています。P0 Web/API/Worker/通常DBの実装は変更していません。
+
+現時点の配布判定、署名APK、通信試験、OS別の未検証条件は [PARENT_BETA_BUILD_REPORT.md](PARENT_BETA_BUILD_REPORT.md) と [PARENT_BETA_TEST_RESULTS.md](PARENT_BETA_TEST_RESULTS.md) を正とします。端末での登録成功を家族・Google・LINE同期成功とは扱いません。本人はAndroidとiPhoneを所有していますが、Google共有カレンダーは未設定です。
+
+
+
 ## モバイル確認版（2026-12-10追記）
 
 `work/schoolflow-mobile-preview` で既存P0コミット `3da5b54d95d57cb57d0d055ac6786d71a21d46b9` を引き継ぎ、`apps/mobile` にExpoの合成サンプル専用アプリを追加しています。日本語の根拠・訂正・選択確定・一覧・手入力・端末内永続化・削除・初期化・ICS共有を実装。P0 API/通常DBには接続しません。

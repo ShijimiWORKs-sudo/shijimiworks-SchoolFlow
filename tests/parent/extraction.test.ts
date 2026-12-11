@@ -49,6 +49,12 @@ test('meeting time and event start/end on the same line are separate confirmed c
   assert.equal(event.original.startTime,'09:00');assert.equal(event.original.endTime,'15:00');assert.equal(meeting.original.startTime,'08:30');assert.equal(meeting.original.endTime,null);assert.equal(meeting.original.date,event.original.date);
 });
 
+test('dedicated adjacent time and place lines attach with exact evidence, not across intervening prose',()=>{
+  const text='授業参観 令和9年1月22日(金)\n午後2時から午後3時まで\n場所：体育館';const result=extract(text);assert.equal(result.candidates.length,1);const c=result.candidates[0];assert.equal(c.original.startTime,'14:00');assert.equal(c.original.endTime,'15:00');assert.equal(c.original.location,'体育館');assert.ok(c.evidence.some(e=>e.field==='time'));assert.ok(c.evidence.some(e=>e.field==='location'));for(const e of c.evidence)assert.equal(text.slice(e.start,e.end),e.excerpt);
+  const disconnected=extract('授業参観 2027年1月22日\nここから別の説明になります\n午後2時から午後3時まで');assert.equal(disconnected.candidates[0].original.startTime,null);
+  const separate=extract('授業参観 2027年1月22日\n午後2時から午後3時まで\n保護者会 2027年1月29日\n午前9時から午前10時まで');assert.deepEqual(separate.candidates.map(c=>c.original.startTime),['14:00','09:00']);
+});
+
 test('cancellation, date change and conditional notices do not silently change an external event',()=>{
   const result=extract('運動会の日程変更のお知らせ\n運動会 2027年5月22日\n雨天の場合は延期します\n開催中止が決定しました');
   assert.ok(result.candidates.every(c=>c.original.changed));assert.ok(result.candidates.every(c=>c.original.cancelled));assert.ok(result.candidates.some(c=>c.issues.some(i=>i.code==='CONDITIONAL')));
@@ -77,3 +83,20 @@ test('calendar payload uses confirmed values and opt-in notes/location only',()=
 });
 
 test('private receipt digest is SHA-256 for Unicode and standard test vectors',()=>{for(const value of ['', 'abc', 'a'.repeat(1000),'修学旅行 🌸\n保護者会','\ud800'])assert.equal(digestText(value),createHash('sha256').update(value).digest('hex'));});
+
+test('calendar preflight exactly matches native location/notes bounds and normalization before any side effect',()=>{
+  const base={...emptyParentValue(),title:'  家族の行事  ',date:'2027-01-22',location:'場'.repeat(200),notes:'補'.repeat(1000)};
+  const approved=calendarPayload(base,true,true);assert.equal(approved.title,'家族の行事');assert.equal(approved.location?.length,200);assert.equal(approved.notes?.length,1000);assert.equal(approved.locationApproved,true);
+  assert.throws(()=>calendarPayload({...base,location:'場'.repeat(201)},true,true),/200文字/);
+  assert.throws(()=>calendarPayload({...base,notes:'補'.repeat(1001)},true,true),/1,000文字/);
+  const privateOnly=calendarPayload({...base,location:'場'.repeat(300),notes:'補'.repeat(4000)});assert.ok(!('location'in privateOnly));assert.ok(!('notes'in privateOnly));
+  const blank=calendarPayload({...base,location:' ',notes:'\n'},true,true);assert.equal(blank.locationApproved,false);assert.equal(blank.notesApproved,false);assert.ok(!('notes'in blank));
+  assert.throws(()=>calendarPayload({...base,title:'題名\n次の行'}),/予定名/);assert.throws(()=>calendarPayload({...base,location:'体育館\n入口'},true),/200文字/);assert.throws(()=>calendarPayload({...base,notes:'注意\u0000'},false,true),/1,000文字/);
+});
+
+test('calendar preflight rejects native date and duration boundaries before planning',()=>{
+  const base={...emptyParentValue(),title:'行事',date:'2000-01-01'};assert.equal(calendarPayload(base).startMs,Date.parse('2000-01-01T00:00:00Z'));
+  assert.throws(()=>calendarPayload({...base,date:'1999-12-31'}),/2000年/);assert.throws(()=>calendarPayload({...base,date:'2101-01-01'}),/2101年/);
+  assert.equal(calendarPayload({...base,date:'2027-01-01',endDate:'2028-01-01'}).endMs-Date.parse('2027-01-01T00:00:00Z'),366*86400000);
+  assert.throws(()=>calendarPayload({...base,date:'2027-01-01',endDate:'2028-01-02'}),/366日/);
+});

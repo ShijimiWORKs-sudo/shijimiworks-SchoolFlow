@@ -32,3 +32,17 @@
 | D-26 | 追加指示8/10/11 | .easignoreで秘密・ローカルDB/Storage・署名・試験出力を除外し、必要なpure shared code/assets/workspace manifestsを保持。source commit、build ID、配布/期限、本人試験をOS別に記録 | 実機未操作は未確認のまま記録。PC停止・機内モードcold start、強制終了後の保存、削除/resetを必須の本人受入とする |
 
 現在の依存版はpackage-lock.jsonを正とする。一般的な環境差による再解決を避けるため、再開時はnpm.cmd ciを使用する。ローカルDBのWindows日本語パス制約はLOCALAPPDATA内のASCII junction経由でnative executableへ渡す。通常の作業/成果物パスは指定した日本語フォルダを維持する。
+
+
+## 保護者向け端末内モードの追加判断（2026-12-11）
+
+| ID | 判断 | 制限・根拠 |
+|---|---|---|
+| D-27 | parent-localを独立起動先にし、旧demoとP0を維持 | 新指示で実資料入力を許可。外部OCR/AI/DBへの入力経路は追加しない |
+| D-28 | Android ML Kit日本語モデルをAPK同梱、iOSはApple Vision | 初回offline処理のためdownload版を避ける。SDK診断仕様と実APK通信観測を別途記録 |
+| D-29 | OS鍵庫の鍵とAES-GCMで原本・文章・状態を保護 | backup/移行対象外。端末喪失時の復元なし。失敗時に空状態で上書きしない |
+| D-30 | 日本語規則と根拠offsetで抽出し、人が確認して確定 | 大型端末AIなし。不明年を推測しない。読み取り精度と意味推定精度を区別 |
+| D-31 | CalendarContract/EventKitで本人が選んだ書込可カレンダーへ登録 | Google OAuthアプリ/secretは不要。LINEは各人の外部表示への間接連携。トーク共有APIではない |
+| D-32 | pendingを保存してからnative書込、結果不明の盲目的再送禁止 | OS providerの原子性と端末間同期の限界を明記。外部編集を自動採用/上書きしない |
+| D-33 | iOSクラウドprovider自動取得を確実に避けるまでファイル選択を停止 | cameraと合成sampleは実装。Apple資格がなく署名・実機検証は未完了 |
+| D-34 | APKを64bit Androidのarm64-v8a/x86_64向けにビルド | 32bit専用端末は対象外。対応OS/署名/同梱モデル/通信権限は実APKで照合 |

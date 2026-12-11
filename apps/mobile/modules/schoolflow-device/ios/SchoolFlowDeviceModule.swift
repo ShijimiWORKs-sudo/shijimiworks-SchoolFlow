@@ -11,27 +11,34 @@ public final class SchoolFlowDeviceModule: Module {
   private var cameraDelegate: PrivateCameraDelegate?
   private var privacyCover: UIView?
   private var sensitive = true
+  private var startupFailure = false
+  private let lifecycleLock = NSLock()
+  private var foreground = true
+  private var generation: UInt64 = 0
   private let samples: Set<String> = ["parent-notice.png", "parent-notice.jpg", "parent-notice.pdf", "parent-dark.png", "parent-tilted.png", "parent-small.png"]
   private func vault() throws -> PrivateVault { if let storage { return storage }; let value = try PrivateVault(); storage = value; return value }
 
   public func definition() -> ModuleDefinition {
     Name("SchoolFlowDevice")
-    OnCreate { self.queue.async { do { try self.vault().cleanup(); try self.vault().recoverKeys() } catch { /* no document/error logging */ } } }
+    OnCreate { self.queue.async { do { try self.vault().cleanup(); try self.vault().recoverKeys() } catch { self.startupFailure = true } } }
     OnAppEntersBackground {
+      self.changeLifecycle(active: false)
       self.coverSensitiveView()
       self.queue.async { try? self.vault().cleanup() }
     }
-    OnAppEntersForeground { self.privacyCover?.removeFromSuperview(); self.privacyCover = nil }
+    OnAppEntersForeground { self.changeLifecycle(active: true); self.privacyCover?.removeFromSuperview(); self.privacyCover = nil }
     AsyncFunction("capabilities") { (promise: Promise) in self.work(promise) {
+      try requireDevice(!self.startupFailure, "CLEANUP_FAILED")
       let request = VNRecognizeTextRequest(); request.revision = VNRecognizeTextRequestRevision3; request.recognitionLevel = .accurate
       try requireDevice(try request.supportedRecognitionLanguages().contains("ja-JP"), "JAPANESE_MODEL_UNAVAILABLE")
-      return ["platform": "ios", "ocr": "apple-vision-japanese", "localOnly": true, "encrypted": true, "maxBytes": 20*1024*1024, "maxPages": 50, "maxPixels": 25_000_000, "camera": UIImagePickerController.isSourceTypeAvailable(.camera), "pdf": true]
+      let camera = DispatchQueue.main.sync { UIImagePickerController.isSourceTypeAvailable(.camera) }
+      return ["platform": "ios", "ocr": "apple-vision-japanese", "localOnly": true, "encrypted": true, "maxBytes": 20*1024*1024, "maxPages": 50, "maxPixels": 25_000_000, "camera": camera, "pdf": true]
     } }
     AsyncFunction("getItem") { (key: String, promise: Promise) in self.work(promise) { guard let data = try self.vault().get("state.\(key)") else { return nil }; guard let value = String(data: data, encoding: .utf8) else { throw DeviceFailure.safe("VAULT_CORRUPT") }; return value } }
     AsyncFunction("setItem") { (key: String, value: String, promise: Promise) in self.work(promise) { let data = Data(value.utf8); try requireDevice(data.count <= 8*1024*1024, "STATE_TOO_LARGE"); try self.vault().put("state.\(key)", data); return nil } }
     AsyncFunction("removeItem") { (key: String, promise: Promise) in self.work(promise) { try self.vault().remove("state.\(key)"); return nil } }
-    AsyncFunction("cleanup") { (promise: Promise) in self.work(promise) { try self.vault().cleanup(); return nil } }
-    AsyncFunction("reset") { (promise: Promise) in self.work(promise) { try self.vault().reset(); return nil } }
+    AsyncFunction("cleanup") { (promise: Promise) in self.changeLifecycle(); self.work(promise) { try self.vault().cleanup(); return nil } }
+    AsyncFunction("reset") { (promise: Promise) in self.changeLifecycle(); self.work(promise) { try self.vault().reset(); return nil } }
     AsyncFunction("setSensitiveMode") { (enabled: Bool) in self.sensitive = enabled }.runOnQueue(.main)
     // UIDocumentPicker can materialize cloud documents before its delegate runs.
     // Do not invoke it until an OS-supported local-only selection contract is available.
@@ -59,14 +66,18 @@ public final class SchoolFlowDeviceModule: Module {
       return try self.ingest(Data(contentsOf: url), synthetic: true)
     } }
     AsyncFunction("renderPage") { (id: String, page: Int, transform: [String: Any], promise: Promise) in self.work(promise) {
+      let generation = try self.processingGeneration()
       let image = try self.pageImage(id, page: page, transform: transform)
       guard let data = UIImage(cgImage: image).pngData() else { throw DeviceFailure.safe("IMAGE_UNREADABLE") }
       let previewId = UUID().uuidString.lowercased() + ".png"
       let file = try self.vault().previews.appendingPathComponent(previewId)
+      try self.checkGeneration(generation)
       try data.write(to: file, options: [.atomic, .completeFileProtection]); try self.vault().protect(file)
+      do { try self.checkGeneration(generation) } catch { try? FileManager.default.removeItem(at: file); throw error }
       return ["uri": file.absoluteString, "previewId": previewId, "width": image.width, "height": image.height, "page": page]
     } }
     AsyncFunction("recognizePage") { (id: String, page: Int, transform: [String: Any], promise: Promise) in self.work(promise) {
+      let generation = try self.processingGeneration()
       let image = try self.pageImage(id, page: page, transform: transform)
       let request = VNRecognizeTextRequest(); request.revision = VNRecognizeTextRequestRevision3; request.recognitionLevel = .accurate; request.usesLanguageCorrection = false
       try requireDevice(try request.supportedRecognitionLanguages().contains("ja-JP"), "JAPANESE_MODEL_UNAVAILABLE")
@@ -84,7 +95,9 @@ public final class SchoolFlowDeviceModule: Module {
       }
       let text = blocks.compactMap { $0["text"] as? String }.joined(separator: "\n"); try requireDevice(text.count <= 200_000, "TEXT_TOO_LARGE")
       let result: [String: Any] = ["text": text, "blocks": blocks, "width": image.width, "height": image.height, "page": page]
+      try self.checkGeneration(generation)
       try self.vault().put("doc.\(id).ocr.\(page)", JSONSerialization.data(withJSONObject: result))
+      try self.checkGeneration(generation)
       return result
     } }
     AsyncFunction("releasePreview") { (id: String, promise: Promise) in self.work(promise) { try requireDevice(id.range(of: "^[a-f0-9-]{36}\\.png$", options: .regularExpression) != nil, "INVALID_ID"); let file = try self.vault().previews.appendingPathComponent(id); if FileManager.default.fileExists(atPath: file.path) { try FileManager.default.removeItem(at: file) }; return nil } }
@@ -94,6 +107,19 @@ public final class SchoolFlowDeviceModule: Module {
       for file in try FileManager.default.contentsOfDirectory(at: self.vault().documents, includingPropertiesForKeys: nil) { let id = file.deletingPathExtension().lastPathComponent; try self.validId(id); if !retained.contains(id) { try self.deleteSource(id) } }
       return nil
     } }
+  }
+  private func changeLifecycle(active: Bool? = nil) {
+    lifecycleLock.lock(); defer { lifecycleLock.unlock() }
+    if let active { foreground = active }
+    generation &+= 1
+  }
+  private func processingGeneration() throws -> UInt64 {
+    lifecycleLock.lock(); defer { lifecycleLock.unlock() }
+    try requireDevice(foreground, "INTERRUPTED"); return generation
+  }
+  private func checkGeneration(_ expected: UInt64) throws {
+    lifecycleLock.lock(); defer { lifecycleLock.unlock() }
+    try requireDevice(foreground && generation == expected, "INTERRUPTED")
   }
   private func work(_ promise: Promise, _ block: @escaping () throws -> Any?) { queue.async { do { promise.resolve(try block()) } catch { let code: String; if case DeviceFailure.safe(let safe) = error { code = safe } else { code = "DEVICE_OPERATION_FAILED" }; promise.reject(code, code == "DEVICE_PASSCODE_REQUIRED" ? "保存するにはiPhoneのパスコードを設定してください。" : "プリントを処理できませんでした。保存済みの資料は自動で削除していません。") } } }
   private func validId(_ id: String) throws { try requireDevice(id.range(of: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$", options: .regularExpression) != nil, "INVALID_ID") }

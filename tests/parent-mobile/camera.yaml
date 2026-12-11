@@ -1,0 +1,28 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Emulator synthetic camera uses app-private capture and can be cancelled
+---
+- launchApp:
+    clearState: false
+- tapOn: {id: home-read}
+- tapOn: {id: capture-document}
+- extendedWaitUntil:
+    visible: "撮影できます。プリント全体を写してください。写真はこのアプリ内だけに保存します。"
+    timeout: 60000
+- assertVisible:
+    text: 撮影する
+    enabled: true
+- tapOn: 撮影する
+- extendedWaitUntil:
+    visible: {id: page-check-1}
+    timeout: 60000
+# The camera image is a synthetic emulator scene, not a Japanese OCR accuracy test.
+# No screenshot: a captured document correctly remains protected by FLAG_SECURE.
+- scrollUntilVisible:
+    element: {text: 取り込みをやめる}
+    direction: DOWN
+    timeout: 30000
+- tapOn: 取り込みをやめる
+- extendedWaitUntil:
+    visible: {id: capture-document}
+    timeout: 30000
+- stopApp

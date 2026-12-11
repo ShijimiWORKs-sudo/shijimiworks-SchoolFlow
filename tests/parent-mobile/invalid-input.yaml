@@ -1,0 +1,16 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Native PDF parser rejects corrupt encrypted and oversized local documents
+---
+- launchApp:
+    clearState: false
+- tapOn: {id: home-read}
+- runFlow:
+    file: choose-invalid-file.yaml
+    env: {FILE_NAME: SchoolFlow-invalid-corrupt.pdf, EXPECTED_ERROR: 操作を完了できませんでした。権限や保存領域を確認し、もう一度試してください。}
+- runFlow:
+    file: choose-invalid-file.yaml
+    env: {FILE_NAME: SchoolFlow-invalid-encrypted.pdf, EXPECTED_ERROR: 操作を完了できませんでした。権限や保存領域を確認し、もう一度試してください。}
+- runFlow:
+    file: choose-invalid-file.yaml
+    env: {FILE_NAME: SchoolFlow-invalid-large.pdf, EXPECTED_ERROR: 20MB以下の資料を選んでください。}
+- stopApp

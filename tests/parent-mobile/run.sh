@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export MAESTRO_CLI_NO_ANALYTICS=1
+PACKAGE=jp.shijimiworks.schoolflow.preview
+mkdir -p .local/parent-ui
+trap 'adb logcat -d -s ReactNativeJS:W AndroidRuntime:E > .local/parent-ui/native-logcat.txt || true' EXIT
+adb install -r .local/parent-build/SchoolFlow-parent-beta.apk
+adb shell cmd connectivity airplane-mode enable
+adb shell svc wifi disable
+adb shell svc data disable
+test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+adb shell getprop ro.build.version.sdk > .local/parent-ui/android-api.txt
+adb shell getprop ro.product.model > .local/parent-ui/device-model.txt
+adb shell getprop ro.product.cpu.abi > .local/parent-ui/cpu-abi.txt
+adb shell settings put system font_scale 1.0
+maestro test --format junit --output .local/parent-ui/offline.xml --test-output-dir .local/parent-ui/offline tests/parent-mobile/offline.yaml
+
+if [ "${PROBE_ONLY:-false}" = true ]; then
+  python3 - <<'PY'
+import json,pathlib
+pathlib.Path('.local/parent-ui/probe-only.json').write_text(json.dumps({'status':'PROBE_ONLY','meaning':'Only offline OCR/persistence executed. Not final-source or release approval.'})+'\n')
+PY
+  exit 0
+fi
+
+# Only now grant calendar permissions, after the explicit denial check above.
+adb shell pm grant "$PACKAGE" android.permission.READ_CALENDAR
+adb shell pm grant "$PACKAGE" android.permission.WRITE_CALENDAR
+maestro test --format junit --output .local/parent-ui/calendar-create.xml --test-output-dir .local/parent-ui/calendar-create tests/parent-mobile/calendar-create.yaml
+adb root
+adb wait-for-device
+test "$(adb shell id -u | tr -d '\r')" = 0
+python3 tests/parent-mobile/provider-assert.py created
+maestro test --format junit --output .local/parent-ui/calendar-update.xml --test-output-dir .local/parent-ui/calendar-update tests/parent-mobile/calendar-update.yaml
+python3 tests/parent-mobile/provider-assert.py updated
+maestro test --format junit --output .local/parent-ui/calendar-delete.xml --test-output-dir .local/parent-ui/calendar-delete tests/parent-mobile/calendar-delete.yaml
+python3 tests/parent-mobile/provider-assert.py deleted
+
+python3 tests/parent-mobile/generate-invalid.py
+adb shell mkdir -p /sdcard/Download
+for input in .local/parent-test-inputs/*.pdf; do
+  adb push "$input" "/sdcard/Download/$(basename "$input")"
+done
+maestro test --format junit --output .local/parent-ui/invalid-input.xml --test-output-dir .local/parent-ui/invalid-input tests/parent-mobile/invalid-input.yaml
+
+adb shell pm grant "$PACKAGE" android.permission.CAMERA
+adb shell content query --uri content://media/external/images/media --projection _id > .local/parent-ui/gallery-before.txt
+maestro test --format junit --output .local/parent-ui/camera.xml --test-output-dir .local/parent-ui/camera tests/parent-mobile/camera.yaml
+adb shell content query --uri content://media/external/images/media --projection _id > .local/parent-ui/gallery-after.txt
+cmp .local/parent-ui/gallery-before.txt .local/parent-ui/gallery-after.txt
+
+# Count every OUTPUT packet for this app UID, on both IPv4 and IPv6; do not filter hosts.
+# RETURN changes no routing/firewall decision. A missing root/counter implementation fails the test.
+APP_UID=$(adb shell cmd package list packages -U "$PACKAGE" | tr -d '\r' | sed -n 's/.*uid:\([0-9][0-9]*\).*/\1/p')
+[[ "$APP_UID" =~ ^[0-9]+$ ]]
+for firewall in iptables ip6tables; do
+  adb shell "$firewall" -w -N SF_PARENT_AUDIT
+  adb shell "$firewall" -w -A SF_PARENT_AUDIT -j RETURN
+  adb shell "$firewall" -w -I OUTPUT 1 -m owner --uid-owner "$APP_UID" -j SF_PARENT_AUDIT
+done
+adb shell cmd connectivity airplane-mode disable
+adb shell svc wifi enable
+adb shell svc data enable
+online=false
+for attempt in $(seq 1 30); do
+  if adb shell dumpsys connectivity | grep VALIDATED > /dev/null; then online=true; break; fi
+  sleep 2
+done
+test "$online" = true
+test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 0
+maestro test --format junit --output .local/parent-ui/online.xml --test-output-dir .local/parent-ui/online tests/parent-mobile/online.yaml
+adb shell settings put system font_scale 1.3
+maestro test --format junit --output .local/parent-ui/large-text.xml --test-output-dir .local/parent-ui/large-text tests/parent-mobile/online.yaml
+adb shell settings put system font_scale 1.0
+adb shell iptables -w -L SF_PARENT_AUDIT -v -n -x > .local/parent-ui/ipv4-counters.txt
+adb shell ip6tables -w -L SF_PARENT_AUDIT -v -n -x > .local/parent-ui/ipv6-counters.txt
+python3 - <<'PY'
+import json,pathlib,re
+out=pathlib.Path('.local/parent-ui')
+counts={}
+for version in ['ipv4','ipv6']:
+    rows=re.findall(r'^\s*(\d+)\s+(\d+)\s+RETURN\s', (out/(version+'-counters.txt')).read_text(), re.M)
+    assert len(rows)==1,'UID traffic counter missing'
+    packets,bytes_=map(int,rows[0]);counts[version]={'packets':packets,'bytes':bytes_}
+report={'status':'PASS' if all(c['packets']==0 and c['bytes']==0 for c in counts.values()) else 'FAIL',
+    'onlineValidated':True,'measurement':'Android app UID OUTPUT counters during synthetic JPEG OCR and large-text repeat',
+    'scopeLimit':'Does not measure other UIDs such as OS calendar sync, Google services or isolated PDF workers. No real documents/accounts used.',
+    'traffic':counts,'googleSyncTested':False,'physicalDeviceTested':False}
+(out/'network-observation.json').write_text(json.dumps(report,indent=2)+'\n')
+assert report['status']=='PASS','Unexpected online app UID traffic'
+PY

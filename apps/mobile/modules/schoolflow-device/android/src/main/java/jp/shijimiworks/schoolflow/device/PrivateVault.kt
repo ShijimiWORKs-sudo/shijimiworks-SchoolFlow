@@ -110,7 +110,9 @@ internal class PrivateVault(context: Context) {
     objects.listFiles()?.filter { it.name.endsWith(".box") || it.name.endsWith(".box.bak") }?.forEach {
       val file = if(it.name.endsWith(".bak")) File(it.path.removeSuffix(".bak")) else it
       // AtomicFile resolves an interrupted commit before deciding which key to retain.
-      runCatching { referenced.add(alias(AtomicFile(file).readFully())) }
+      // A failed read is not evidence that its key is orphaned. Abort the whole
+      // sweep before deleting any key if even one committed object is unreadable.
+      referenced.add(alias(AtomicFile(file).readFully()))
     }
     store.aliases().toList().filter { it.startsWith(prefix) && it !in referenced }.forEach { store.deleteEntry(it) }
   }

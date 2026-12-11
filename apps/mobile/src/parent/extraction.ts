@@ -71,15 +71,24 @@ export function extractSchoolText(pages:ParentPage[],options:ExtractionOptions={
   const years=new Set(explicit.map(entry=>entry.year)),contextYear=options.confirmedYear??(years.size===1?[...years][0]:null);
   const headerYear=explicit.find(entry=>entry.year===contextYear)?.line;
   const candidates:ParentCandidate[]=[],globalIssues:ParentIssue[]=[];
-  let contextTitle='',previous:ParentCandidate|null=null;
+  let contextTitle='',previous:ParentCandidate|null=null,previousSourceIndex=-2;
   const globalChanged=/変更のお知らせ|日程変更|訂正のお知らせ/.test(joined),globalCancelled=/中止のお知らせ|開催中止|中止決定/.test(joined);
   const uncertain=pages.some(page=>page.quality==='poor'||page.quality==='uncertain');
-  for(const line of lines){
+  for(const [lineIndex,line] of lines.entries()){
     const text=line.normalized;if(!text)continue;
     const heading=eventWords.exec(text);if(heading&&!dates(text,null).length)contextTitle=text.replace(/のお知らせ.*$/,'').replace(/^行事名[:：\s]*/,'').slice(0,120);
     const location=text.match(/(?:場所|会場)\s*[:：は]?\s*(.+)/)?.[1]?.trim();
-    if(location&&previous&&previous.original.category==='event'&&!dates(text,contextYear).length){previous.original.location=location.slice(0,300);previous.evidence.push(evidence(line,'location'));continue;}
+    if(location&&previous&&previous.original.category==='event'&&lineIndex===previousSourceIndex+1&&!dates(text,contextYear).length){previous.original.location=location.slice(0,300);previous.evidence.push(evidence(line,'location'));previousSourceIndex=lineIndex;continue;}
     const parsedDates=dates(text,contextYear),parsedTimes=times(text),baseKind=category(text)??(parsedDates.length&&contextTitle?'event':null),kind=baseKind==='meeting'&&(eventWords.test(text)||parsedTimes.some(time=>time.label==='start'||time.label==='end'))?'event':baseKind;
+    const timeRemainder=text.replace(/(午前|午後)?\s*\d{1,2}(?:時(?:\d{1,2}分?|半)?|:\d{2})/g,'').replace(/開始|終了|開会|解散|時間|時刻|から|まで|[\s:：〜～~—－\-。]/g,'');
+    if(previous?.original.category==='event'&&lineIndex===previousSourceIndex+1&&!previous.original.startTime&&!parsedDates.length&&parsedTimes.length&&!timeRemainder){
+      previous.original.startTime=parsedTimes[0].time||null;previous.original.endTime=parsedTimes[1]?.time||null;previous.evidence.push(evidence(line,'time'));previousSourceIndex=lineIndex;
+      if(parsedTimes.some(time=>!time.time))previous.issues.push(issue('INVALID_TIME','時刻を読み取れませんでした。24時間表記で確認してください。','error'));
+      if(parsedTimes.some(time=>time.ambiguous))previous.issues.push(issue('AM_PM_UNKNOWN','午前・午後が明確でない時刻があります。24時間表記で確認してください。'));
+      if(!previous.original.endTime)previous.issues.push(issue('END_UNKNOWN','終了時刻が不明です。カレンダー登録前に終了時刻を入力してください。'));
+      if(previous.original.startTime&&previous.original.endTime&&previous.original.endTime<=previous.original.startTime&&(!previous.original.endDate||previous.original.endDate===previous.original.date))previous.issues.push(issue('TIME_ORDER','終了が開始より前です。日付と時刻を訂正してください。','error'));
+      continue;
+    }
     if(!kind)continue;
     if(kind==='event'&&heading&&!parsedDates.length&&!parsedTimes.length&&!/中止|変更|延期/.test(text))continue;
     const value=emptyParentValue(kind),issues:ParentIssue[]=[],refs=[evidence(line,'source')];
@@ -107,7 +116,7 @@ export function extractSchoolText(pages:ParentPage[],options:ExtractionOptions={
     if(/当日|翌日|来週|明日/.test(text))issues.push(issue('RELATIVE_DATE','相対的な日付です。どの行事の日か確認してください。'));
     if(uncertain)issues.push(issue('LOW_READABILITY','読みにくいページがあります。原文と読み取った文字を照合してください。'));
     const candidate:ParentCandidate={id:`candidate-${line.pageNumber}-${line.start}-${kind}`,fingerprint:'',revision:1,original:value,edited:null,evidence:refs,issues:[...new Map(issues.map(entry=>[entry.code,entry])).values()],confirmedItemId:null};
-    candidates.push(candidate);previous=candidate;
+    candidates.push(candidate);previous=candidate;previousSourceIndex=lineIndex;
     const meeting=parsedTimes.find(time=>time.label==='meeting');
     if(kind==='event'&&meeting){
       const meetingValue:ParentValue={...value,category:'meeting',title:(contextTitle||value.title).slice(0,117)+' 集合',startTime:meeting.time||null,endTime:null,endDate:null};

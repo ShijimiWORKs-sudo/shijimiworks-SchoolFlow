@@ -44,6 +44,7 @@ export interface ParentRepository {
   deleteItem(itemId:string,expectedRevision:number,operationId:string):Promise<ParentResult>;
   setCalendarSettings(target:CalendarTarget|null,consent:boolean,offlineOnly:boolean):Promise<ParentResult>;
   planCalendarBatch(plan:CalendarPlan,operationId:string):Promise<ParentResult>;
+  recordCalendarHandOff(itemId:string,expectedRevision:number,operationId:string):Promise<ParentResult>;
   settleCalendarOperation(batchId:string,operationId:string,outcome:CalendarOutcome):Promise<ParentResult>;
   reconcileCalendar(itemId:string,result:{status:'registered'|'missing'|'unknown';confirmed:true;eventId?:string;signature?:string;reviewedExternalChange?:boolean}):Promise<ParentResult>;
   reset(options:{confirmed:true}):Promise<ParentResult>;

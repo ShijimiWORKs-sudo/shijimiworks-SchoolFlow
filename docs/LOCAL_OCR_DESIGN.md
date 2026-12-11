@@ -6,7 +6,7 @@
 
 | 対象 | 採用・理由 | 費用・制約・権限 | 公式出典 |
 | --- | --- | --- | --- |
-| Android 日本語読み取り | `com.google.mlkit:text-recognition-japanese:16.0.1` を APK に同梱。Play Services にモデルを取得させる依存は使用しない | ML Kit は無償の端末内 SDK。モデルを含むため容量が増加。文書の照明、解像度、傾きに依存し、内容の正しさを保証しない。API 認証鍵・通信権限不要 | [Text Recognition Android](https://developers.google.com/ml-kit/vision/text-recognition/v2/android)、[ML Kit](https://developers.google.com/ml-kit) |
+| Android 日本語読み取り | `com.google.mlkit:text-recognition-japanese:16.0.1` を APK に同梱。モデル取得型 artifact を直接指定しない。内部には Google Play Services の共通・日本語 API への推移依存があるため、依存名だけで同梱を判定せず APK 内モデルを検証 | ML Kit は無償の端末内 SDK。モデルを含むため容量が増加。文書の照明、解像度、傾きに依存し、内容の正しさを保証しない。API 認証鍵・通信権限不要 | [Text Recognition Android](https://developers.google.com/ml-kit/vision/text-recognition/v2/android)、[ML Kit](https://developers.google.com/ml-kit) |
 | Android 撮影 | CameraX 1.5.3 のアプリ内非公開 Activity。カメラアプリへの Intent、MediaStore 登録、ギャラリー保存は行わない | CAMERA 権限を撮影時に要求。拒否時は原文を含まない案内。外部ストレージ・写真ライブラリ・録音権限不要 | [CameraX image capture](https://developer.android.com/media/camera/camerax/take-photo)、[AndroidX stable releases](https://developer.android.com/jetpack/androidx/versions/stable-channel) |
 | Android ファイル選択 | ACTION_OPEN_DOCUMENT＋EXTRA_LOCAL_ONLY。受取後も OS の外部ストレージ／Downloads／Media の DocumentsProvider だけを許可 | local-only extra だけを信用しない。authority、システム provider、document URI、virtual／partial flag、通常ファイル FD を検査。第三者クラウド provider とパイプを拒否。選んだ資料のアクセスを永続取得しない | [Common intents](https://developer.android.com/guide/components/intents-common) |
 | Android PDF | OS PdfRenderer を `isolatedProcess=true` の非公開 Service で動かす | 本体のファイル権限・通信権限を持たない UID。原本 read FD と出力 FD だけを渡す。Service 内 watchdog と親側期限を設ける。OS の PDF デコーダ更新は端末の更新状況に依存 | [PdfRenderer](https://developer.android.com/reference/android/graphics/pdf/PdfRenderer)、[Service isolatedProcess](https://developer.android.com/guide/topics/manifest/service-element#isolated) |
@@ -44,4 +44,6 @@ Vision／PDFKit／Keychain の Swift counterpart は実装したが、署名、�
 
 合成の日本語 PNG/JPEG、3 ページ PDF、暗い・傾いた・小さい文字の試料を native bundle から読み込み、実 ML Kit／Vision を通す。固定候補を返す OCR 代替は作らない。日本語本文の一致だけでなく、元ページと座標、候補の修正、再起動後の保存、削除、権限拒否、破損 PDF、上限超過、オンライン時の外向き通信を検証する。
 
-文書作成時点の証拠は local module autolinking の Android／Apple 認識まで。native compile、実 OCR、署名 APK、通信観測、実機は CI／実機の記録で更新し、未実施を PASS と扱わない。
+local module autolinking は Android／Apple とも認識を確認。commit `6ce7548984a0dfb45b7907ce3a476e1f898fab08` の [Android CI run 48712267240](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48712267240) では native compile、R8、assembleRelease が成功した。その後の CI shell の引数改行で job が失敗し、APK artifact は回収されていない。この証拠を APK 権限検査、実 OCR、通信観測、実機の成功とは扱わない。後続の変更も次の CI 結果で個別に確認する。
+
+署名なし iOS Simulator のコンパイル経路は `.github/workflows/parent-beta-ios-compile.yml` に追加した。対象ブランチの iOS native／workflow 変更時と手動起動で標準 GitHub hosted `macos-26`／Xcode 26.4.1 を使い、`CODE_SIGNING_ALLOWED=NO` で arm64 Simulator をビルドする。署名鍵・Apple アカウント・新しいクラウド契約を追加しない。実行前の段階では未検証であり、成功しても実機 OCR、Keychain、撮影、配布用 IPA の検証には数えない。Expo SDK 58 の公式最低 Xcode は 26.4 であり、macOS 15 の収録版では足りないため macOS 26 を選んだ。[Expo SDK 対応表](https://docs.expo.dev/versions/v58.0.0/)、[標準 hosted runner](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)、[macOS 26 arm64 image](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)

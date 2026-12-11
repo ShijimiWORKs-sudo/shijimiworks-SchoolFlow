@@ -1,0 +1,11 @@
+# Parent beta Android native checks
+
+Run `.github/workflows/parent-beta-tests.yml` on `work/schoolflow-parent-beta`, supplying a successful **SchoolFlow parent beta** `build_run_id` and its full `source_sha`. The default refuses an APK whose application source differs from the test checkout. `probe_only` permits a deliberately older APK for the first offline OCR diagnostic only; it never approves a release. No default-branch merge is needed to try a branch workflow dispatch.
+
+The workflow installs the existing signed release artifact on Google APIs Android 30 and 36 emulators. It does not build a replacement APK or patch application code. All input is bundled synthetic material or generated malformed test files. It never adds a Google account or queries a family calendar.
+
+The checks exercise first-launch airplane-mode PNG OCR, explicit candidate correction/acknowledgment/confirmation, encrypted persistence after force-stop, calendar permission denial, selected PDF page OCR, local synthetic calendar create/update/delete with CalendarProvider values independently checked, corrupt/encrypted/oversized PDF rejection, emulator camera capture without a MediaStore image, online JPEG OCR, and enlarged text. Packet counters observe both IPv4 and IPv6 OUTPUT for the application UID while the device is online. These counters exclude other UIDs, including OS calendar sync and isolated PDF workers; they are evidence for the tested workload, not a universal absence-of-network proof.
+
+Screenshots are intentionally taken only on onboarding, home, settings, and untouched bundled-sample scan/review screens before editing. Candidate forms and edited content are protected by `FLAG_SECURE`; later automatic Maestro diagnostic screenshots may therefore be black. Do not disable that protection to obtain screenshots.
+
+Artifacts contain provenance, JUnit reports, synthetic screenshots, provider count/value results, limited warning/error logs, and traffic counters. A successful job is emulator evidence only. Physical Android/iPhone operation, iOS native runtime, Google cross-device synchronization, and LINE display remain separate owner checks. A failed or unexecuted stage must not be reported as tested.

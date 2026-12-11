@@ -132,3 +132,55 @@ test('duplicate candidate content and same-batch duplicates require review; dele
   await assert.rejects(repo.planCalendarBatch(plan([second.id],{[second.id]:1}),'batch-2'),code('DUPLICATE_CANDIDATE'));
   const deleted=await repo.deleteItem(first.id,1,'delete-local');assert.equal(deleted.state.items.length,1);assert.equal(deleted.state.batches.length,0);assert.equal(deleted.state.items[0].calendar.status,'not_registered');
 });
+
+test('reconciliation cannot silently replace the known event or rebaseline externally changed signature',async()=>{
+  const {repo}=setup();const item=await manualAndSettings(repo);const create=await repo.planCalendarBatch(plan([item.id],{[item.id]:1}),'create-1');await repo.settleCalendarOperation(create.batchId!,create.state.batches[0].operations[0].id,{status:'registered',eventId:'known-event',signature:'known-signature'});
+  await repo.planCalendarBatch(plan([item.id],{[item.id]:1},{action:'update',confirmedExternalChange:true}),'update-1');
+  await assert.rejects(repo.reconcileCalendar(item.id,{status:'registered',eventId:'another-event',signature:'known-signature',confirmed:true}),code('CALENDAR_MAPPING'));
+  await assert.rejects(repo.reconcileCalendar(item.id,{status:'registered',eventId:'known-event',signature:'external-change',confirmed:true}),code('CALENDAR_EXTERNAL_CHANGED'));
+  assert.equal((await ready(repo)).items[0].calendar.signature,'known-signature');
+  const reviewed=await repo.reconcileCalendar(item.id,{status:'registered',eventId:'known-event',signature:'external-change',confirmed:true,reviewedExternalChange:true});assert.equal(reviewed.state.items[0].calendar.signature,'external-change');
+});
+
+test('external form/ICS handoff persists unknown before opening, and never claims a saved destination',async()=>{
+  const {repo,store,runtime}=setup();const item=(await repo.createManual(value(),'manual-1')).state.items[0];
+  await assert.rejects(repo.recordCalendarHandOff(item.id,1,'handoff-1'),code('CALENDAR_CONSENT'));await repo.setCalendarSettings(null,true,false);
+  await assert.rejects(repo.recordCalendarHandOff(item.id,2,'stale-handoff'),code('REVISION_CONFLICT'));
+  const result=await repo.recordCalendarHandOff(item.id,1,'handoff-1');assert.equal(result.state.items[0].calendar.status,'unknown');assert.equal(result.state.items[0].calendar.target,null);assert.equal(result.state.items[0].calendar.lastOperationId,null);
+  const restarted=createParentRepository(store,runtime);assert.equal((await ready(restarted)).items[0].calendar.status,'unknown');
+  await assert.rejects(restarted.recordCalendarHandOff(item.id,1,'handoff-1'),code('CALENDAR_ALREADY_PLANNED'));await assert.rejects(restarted.recordCalendarHandOff(item.id,1,'handoff-2'),code('CALENDAR_UNKNOWN'));
+  await assert.rejects(restarted.reconcileCalendar(item.id,{status:'registered',confirmed:true,eventId:'guess',signature:'guess'}),code('EXTERNAL_RESULT_UNVERIFIED'));
+  await restarted.reconcileCalendar(item.id,{status:'missing',confirmed:true});const retried=await restarted.recordCalendarHandOff(item.id,1,'handoff-2');assert.equal(retried.state.items[0].calendar.status,'unknown');
+});
+
+test('handoff storage failure cannot authorize a native action and ambiguous commit blocks repetition',async()=>{
+  const {repo,store}=setup();const item=await manualAndSettings(repo);let effects=0;store.failWrite=true;await assert.rejects((async()=>{await repo.recordCalendarHandOff(item.id,1,'handoff-1');effects++;})(),code('SAVE_FAILED'));assert.equal(effects,0);store.failWrite=false;assert.equal((await ready(repo)).items[0].calendar.status,'not_registered');
+  store.throwAfterWrite=true;await assert.rejects(repo.recordCalendarHandOff(item.id,1,'handoff-1'),code('SAVE_FAILED'));store.throwAfterWrite=false;assert.equal((await ready(repo)).items[0].calendar.status,'unknown');await assert.rejects(repo.recordCalendarHandOff(item.id,1,'handoff-2'),code('CALENDAR_UNKNOWN'));
+});
+
+test('handoff rejects registered events and a currently pending native batch',async()=>{
+  const {repo}=setup();const item=await manualAndSettings(repo);const batch=await repo.planCalendarBatch(plan([item.id],{[item.id]:1}),'batch-1');await assert.rejects(repo.recordCalendarHandOff(item.id,1,'handoff-pending'),code('CALENDAR_UNKNOWN'));await repo.settleCalendarOperation(batch.batchId!,batch.state.batches[0].operations[0].id,{status:'registered',eventId:'known',signature:'signature'});await assert.rejects(repo.recordCalendarHandOff(item.id,1,'handoff-existing'),code('CALENDAR_ALREADY_REGISTERED'));
+});
+
+test('consent can be revoked while operations are pending; destination switch remains blocked and history stays intact',async()=>{
+  const {repo}=setup();const item=await manualAndSettings(repo);const batch=await repo.planCalendarBatch(plan([item.id],{[item.id]:1}),'batch-1');
+  await assert.rejects(repo.setCalendarSettings({...target,id:'other-family'},true,false),code('CALENDAR_PENDING'));
+  const stopped=await repo.setCalendarSettings(target,false,true);assert.equal(stopped.state.settings.calendarConsent,false);assert.equal(stopped.state.batches[0].operations[0].target.id,target.id);
+  const disconnected=await repo.setCalendarSettings(null,false,true);assert.equal(disconnected.state.settings.calendarTarget,null);assert.equal(disconnected.state.batches[0].operations[0].status,'pending');
+  await assert.rejects(repo.planCalendarBatch(plan([item.id],{[item.id]:1}),'blocked-new'),code('CALENDAR_CONSENT'));
+  const settled=await repo.settleCalendarOperation(batch.batchId!,batch.state.batches[0].operations[0].id,{status:'registered',eventId:'in-flight-completed',signature:'signature'});assert.equal(settled.state.items[0].calendar.status,'registered');assert.equal(settled.state.settings.calendarConsent,false);
+});
+
+test('UTF-8 eight-MiB storage cap reports a clear error before writing and preserves previous data',async()=>{
+  const {repo,store}=setup();await repo.createManual({...value(),notes:'文'.repeat(4000)},'manual-1');const seed=JSON.parse(store.values.get(PARENT_STORAGE_KEY)!);const template=seed.items[0];
+  const row=(i:number)=>({...template,id:`size-${String(i).padStart(4,'0')}`,calendar:{...template.calendar,marker:`marker-${String(i).padStart(4,'0')}`}});
+  seed.items=[];const fixed=Buffer.byteLength(JSON.stringify(seed),'utf8'),rowBytes=Buffer.byteLength(JSON.stringify(row(0)),'utf8')+1,count=Math.floor((8*1024*1024-fixed-20_000)/rowBytes);seed.items=Array.from({length:count},(_,i)=>row(i));const raw=JSON.stringify(seed);assert.ok(raw.length<8*1024*1024);assert.ok(Buffer.byteLength(raw,'utf8')<8*1024*1024);store.values.set(PARENT_STORAGE_KEY,raw);
+  const writes=store.writes;const large={...value(),notes:'文'.repeat(4000),conditions:Array.from({length:20},()=> '条件'.repeat(1000))};await assert.rejects(repo.createManual(large,'over-size'),code('STORAGE_LIMIT'));assert.equal(store.writes,writes);assert.equal(store.values.get(PARENT_STORAGE_KEY),raw);
+  store.values.set(PARENT_STORAGE_KEY,'文'.repeat(Math.floor(8*1024*1024/3)+1));assert.equal((await repo.load()).status,'corrupt');
+});
+
+test('invalid native payload is rejected before a pending batch or handoff is persisted',async()=>{
+  const {repo}=setup();const item=(await repo.createManual({...value(),notes:'補'.repeat(1001)},'manual-1')).state.items[0];await repo.setCalendarSettings(target,true,false);
+  await assert.rejects(repo.planCalendarBatch(plan([item.id],{[item.id]:1},{includeNotes:true}),'bad-notes'),code('CALENDAR_PAYLOAD_INVALID'));assert.equal((await ready(repo)).batches.length,0);assert.equal((await ready(repo)).items[0].calendar.status,'not_registered');
+  const changed=await repo.updateItem(item.id,{...item.value,date:'1999-01-01'},1,'old-date');await assert.rejects(repo.recordCalendarHandOff(item.id,changed.state.items[0].revision,'bad-handoff'),code('CALENDAR_PAYLOAD_INVALID'));assert.equal((await ready(repo)).items[0].calendar.status,'not_registered');
+});

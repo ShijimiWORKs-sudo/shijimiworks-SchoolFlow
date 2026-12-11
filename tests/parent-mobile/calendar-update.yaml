@@ -1,0 +1,51 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Native calendar update with expected original signature
+---
+- launchApp:
+    clearState: false
+- tapOn: {id: home-items}
+- tapOn: {id: item-0}
+- scrollUntilVisible:
+    element: {id: value-date}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: value-date}
+- eraseText
+- inputText: "2027-01-24"
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: value-startTime}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: value-startTime}
+- eraseText
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: value-endTime}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: value-endTime}
+- eraseText
+- hideKeyboard
+- scrollUntilVisible:
+    element: {id: item-save}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: item-save}
+- tapOn: {id: item-0}
+- scrollUntilVisible:
+    element: {text: 登録した予定を更新}
+    direction: DOWN
+    timeout: 30000
+- tapOn: 登録した予定を更新
+- scrollUntilVisible:
+    element: {id: calendar-approve}
+    direction: DOWN
+    timeout: 30000
+- tapOn: {id: calendar-approve}
+- tapOn: {id: calendar-execute}
+- extendedWaitUntil:
+    visible: 登録済み（端末）
+    timeout: 30000
+- assertVisible: 2027-01-24 終日・時刻未定
+- stopApp
