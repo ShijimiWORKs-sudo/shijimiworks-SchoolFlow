@@ -61,6 +61,7 @@ jobs:
           BUILD_RUN_ID: ${{ inputs.build_run_id }}
           SOURCE_SHA: ${{ inputs.source_sha }}
           PROBE_ONLY: ${{ inputs.probe_only }}
+          ANDROID_API: ${{ matrix.api }}
         run: |
           python3 - <<'PY'
           import json,os,pathlib,re,subprocess
@@ -76,6 +77,7 @@ jobs:
           out=pathlib.Path('.local/parent-ui');out.mkdir(parents=True,exist_ok=True)
           (out/'provenance.json').write_text(json.dumps({'buildRun':int(run_id),'apkSourceCommit':sha,'testCommit':os.environ['GITHUB_SHA'],
             'workflowAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),
+            'nativeRun':int(os.environ['GITHUB_RUN_ID']),'androidApi':int(os.environ['ANDROID_API']),
             'applicationSourceIdentical':not bool(diff),'probeOnly':probe,'physicalDeviceTested':False,'googleSyncTested':False},indent=2)+'\n')
           with open(os.environ['GITHUB_OUTPUT'],'a') as stream:stream.write(f'artifact=SchoolFlow-parent-beta-{sha}\n')
           PY
@@ -86,7 +88,20 @@ jobs:
           run-id: ${{ inputs.build_run_id }}
           github-token: ${{ github.token }}
       - name: Verify artifact checksum
-        run: sha256sum --check .local/parent-build/SHA256.txt
+        run: |
+          sha256sum --check .local/parent-build/SHA256.txt
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          base=pathlib.Path('.local/parent-build')
+          digest=hashlib.sha256((base/'SchoolFlow-parent-beta.apk').read_bytes()).hexdigest()
+          verification=json.loads((base/'verification.json').read_text())
+          path=pathlib.Path('.local/parent-ui/provenance.json')
+          provenance=json.loads(path.read_text())
+          assert verification['status']=='PASS' and verification['apk_sha256']==digest
+          assert verification['source_commit']==provenance['apkSourceCommit']
+          provenance['installedApkSha256']=digest
+          path.write_text(json.dumps(provenance,indent=2)+'\n')
+          PY
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
