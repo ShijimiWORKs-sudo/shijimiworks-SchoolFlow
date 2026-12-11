@@ -9,14 +9,14 @@
 Expo Autolinking module resolution enabled
 Starting Metro Bundler
 
-| (node:25008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (node:24184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 | (Use `node --trace-warnings ...` to show where the warning was created)
-Android Bundled 8723ms apps\mobile\index.ts (743 modules)
+Android Bundled 7523ms apps\mobile\index.ts (743 modules)
 Creating asset map
 
 › android bundles (2):
-_expo/static/js/android/index-868a2e1c4848661681c785df4713e3b5.hbc (2MB)
-_expo/static/js/android/index-868a2e1c4848661681c785df4713e3b5.hbc.map (5.2MB)
+_expo/static/js/android/index-1873d287771686b2f0b1ef1076ac0a0f.hbc (2MB)
+_expo/static/js/android/index-1873d287771686b2f0b1ef1076ac0a0f.hbc.map (5.2MB)
 
 › Files (2):
 assetmap.json (2B)
@@ -30,14 +30,14 @@ Exported: ../../.local/mobile-export/android
 Expo Autolinking module resolution enabled
 Starting Metro Bundler
 
-| (node:15100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (node:21480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 | (Use `node --trace-warnings ...` to show where the warning was created)
-iOS Bundled 7270ms apps\mobile\index.ts (745 modules)
+iOS Bundled 7191ms apps\mobile\index.ts (745 modules)
 Creating asset map
 
 › ios bundles (2):
-_expo/static/js/ios/index-f680cdd35e1bc129f6a6ef13d054969b.hbc (2MB)
-_expo/static/js/ios/index-f680cdd35e1bc129f6a6ef13d054969b.hbc.map (5.2MB)
+_expo/static/js/ios/index-02b5838db9cbd138b66579238be7581e.hbc (2MB)
+_expo/static/js/ios/index-02b5838db9cbd138b66579238be7581e.hbc.map (5.2MB)
 
 › Files (2):
 assetmap.json (2B)

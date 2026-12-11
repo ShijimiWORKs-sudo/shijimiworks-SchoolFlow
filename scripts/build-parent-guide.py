@@ -27,10 +27,22 @@ heading = ParagraphStyle('heading', **base, fontSize=15, leading=23, spaceBefore
 caption = ParagraphStyle('caption', **base, fontSize=9, leading=14, alignment=TA_CENTER, spaceAfter=12)
 
 def markup(text):
-    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'\1', text)
-    text = text.replace('`', '')
-    text = escape(text)
-    return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
+    links = []
+    published = 'https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/parent-beta/'
+    targets = {'PARENT_CALENDAR_SETUP.md': 'calendar.html', 'PARENT_TEST_QUESTIONNAIRE.md': 'questionnaire.html'}
+    def link(match):
+        label, target = match.groups()
+        if target in targets:
+            target = published + targets[target]
+        if not target.startswith('https://'):
+            return label
+        links.append('<link href="' + escape(target, quote=True) + '" color="#17624c"><u>' + escape(label) + '</u></link>')
+        return f'LINKPLACEHOLDER{len(links)-1}END'
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, text)
+    text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', escape(text.replace('`', '')))
+    for index, value in enumerate(links):
+        text = text.replace(f'LINKPLACEHOLDER{index}END', value)
+    return text
 
 def footer(canvas, doc):
     canvas.saveState()

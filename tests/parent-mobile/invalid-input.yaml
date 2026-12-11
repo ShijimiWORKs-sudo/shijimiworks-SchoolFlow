@@ -13,4 +13,26 @@ name: Native PDF parser rejects corrupt encrypted and oversized local documents
 - runFlow:
     file: choose-invalid-file.yaml
     env: {FILE_NAME: SchoolFlow-invalid-large.pdf, EXPECTED_ERROR: 20MB以下の資料を選んでください。}
+- runFlow:
+    file: choose-invalid-file.yaml
+    env: {FILE_NAME: SchoolFlow-invalid-pages.pdf, EXPECTED_ERROR: 50ページ以下のPDFを選んでください。}
+- runFlow:
+    file: choose-invalid-file.yaml
+    env: {FILE_NAME: SchoolFlow-invalid-pixels.png, EXPECTED_ERROR: 画像が大きすぎます。解像度を下げた画像でお試しください。}
+# Page dimensions are validated by the isolated renderer after metadata import.
+- runFlow:
+    file: pick-local-file.yaml
+    env: {FILE_NAME: SchoolFlow-invalid-mediabox.pdf}
+- extendedWaitUntil:
+    visible: 画像を表示できませんでした。別のページか画像を選んでください。
+    timeout: 60000
+- scrollUntilVisible:
+    element: {id: scan-read}
+    direction: DOWN
+    timeout: 30000
+- assertVisible: {id: scan-read, enabled: false}
+- tapOn: 取り込みをやめる
+- extendedWaitUntil:
+    visible: {id: pick-document}
+    timeout: 30000
 - stopApp

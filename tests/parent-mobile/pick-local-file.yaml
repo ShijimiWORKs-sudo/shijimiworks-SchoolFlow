@@ -1,0 +1,15 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Choose one known synthetic Download file through the system picker
+---
+- tapOn: {id: pick-document}
+- tapOn:
+    text: Show roots
+    optional: true
+- tapOn:
+    text: Downloads
+    optional: true
+- scrollUntilVisible:
+    element: {text: "${FILE_NAME}"}
+    direction: DOWN
+    timeout: 30000
+- tapOn: "${FILE_NAME}"

@@ -4,8 +4,27 @@ export MAESTRO_CLI_NO_ANALYTICS=1
 PACKAGE=jp.shijimiworks.schoolflow.preview
 mkdir -p .local/parent-ui
 python3 -m unittest discover -s tests/parent-mobile -p 'test_*.py'
-trap 'adb logcat -d -s ReactNativeJS:W AndroidRuntime:E > .local/parent-ui/native-logcat.txt || true' EXIT
+function audit_exit() {
+  result=$?
+  trap - EXIT
+  if [ -n "${LOG_AUDIT_PID:-}" ]; then
+    touch .local/parent-ui/stop-log-watch
+    wait "$LOG_AUDIT_PID" || result=1
+  elif [ -n "${APP_UID:-}" ]; then
+    python3 tests/parent-mobile/log_privacy.py "$APP_UID" || result=1
+  fi
+  exit "$result"
+}
+trap audit_exit EXIT
 adb install -r .local/parent-build/SchoolFlow-parent-beta.apk
+adb root
+adb wait-for-device
+test "$(adb shell id -u | tr -d '\r')" = 0
+APP_UID=$(adb shell cmd package list packages -U "$PACKAGE" | tr -d '\r' | sed -n 's/.*uid:\([0-9][0-9]*\).*/\1/p')
+[[ "$APP_UID" =~ ^[0-9]+$ ]]
+adb logcat -c -b all
+python3 tests/parent-mobile/log_privacy.py "$APP_UID" --watch &
+LOG_AUDIT_PID=$!
 adb shell cmd connectivity airplane-mode enable
 adb shell svc wifi disable
 adb shell svc data disable
@@ -28,9 +47,6 @@ fi
 adb shell pm grant "$PACKAGE" android.permission.READ_CALENDAR
 adb shell pm grant "$PACKAGE" android.permission.WRITE_CALENDAR
 maestro test --format junit --output .local/parent-ui/calendar-create.xml --test-output-dir .local/parent-ui/calendar-create tests/parent-mobile/calendar-create.yaml
-adb root
-adb wait-for-device
-test "$(adb shell id -u | tr -d '\r')" = 0
 python3 tests/parent-mobile/provider-assert.py created
 maestro test --format junit --output .local/parent-ui/calendar-update.xml --test-output-dir .local/parent-ui/calendar-update tests/parent-mobile/calendar-update.yaml
 python3 tests/parent-mobile/provider-assert.py updated
@@ -45,10 +61,11 @@ python3 tests/parent-mobile/vault_assert.py background
 
 python3 tests/parent-mobile/generate-invalid.py
 adb shell mkdir -p /sdcard/Download
-for input in .local/parent-test-inputs/*.pdf; do
+for input in .local/parent-test-inputs/*.pdf .local/parent-test-inputs/*.png .local/parent-test-inputs/*.jpg; do
   adb push "$input" "/sdcard/Download/$(basename "$input")"
 done
 maestro test --format junit --output .local/parent-ui/invalid-input.xml --test-output-dir .local/parent-ui/invalid-input tests/parent-mobile/invalid-input.yaml
+maestro test --format junit --output .local/parent-ui/valid-picker.xml --test-output-dir .local/parent-ui/valid-picker tests/parent-mobile/valid-picker.yaml
 
 adb shell pm grant "$PACKAGE" android.permission.CAMERA
 adb shell content query --uri content://media/external/images/media --projection _id > .local/parent-ui/gallery-before.txt
@@ -58,8 +75,6 @@ cmp .local/parent-ui/gallery-before.txt .local/parent-ui/gallery-after.txt
 
 # Count every OUTPUT packet for this app UID, on both IPv4 and IPv6; do not filter hosts.
 # RETURN changes no routing/firewall decision. A missing root/counter implementation fails the test.
-APP_UID=$(adb shell cmd package list packages -U "$PACKAGE" | tr -d '\r' | sed -n 's/.*uid:\([0-9][0-9]*\).*/\1/p')
-[[ "$APP_UID" =~ ^[0-9]+$ ]]
 for firewall in iptables ip6tables; do
   adb shell "$firewall" -w -N SF_PARENT_AUDIT
   adb shell "$firewall" -w -A SF_PARENT_AUDIT -j RETURN
@@ -103,6 +118,12 @@ adb shell input keyevent KEYCODE_HOME
 python3 tests/parent-mobile/vault_assert.py before-delete
 maestro test --format junit --output .local/parent-ui/delete-original.xml --test-output-dir .local/parent-ui/delete-original tests/parent-mobile/delete-original.yaml
 python3 tests/parent-mobile/vault_assert.py after-delete
-maestro test --format junit --output .local/parent-ui/reset.xml --test-output-dir .local/parent-ui/reset tests/parent-mobile/delete-item-reset.yaml
+maestro test --format junit --output .local/parent-ui/delete-item.xml --test-output-dir .local/parent-ui/delete-item tests/parent-mobile/delete-item.yaml
+python3 tests/parent-mobile/corrupt_state.py inject
+maestro test --format junit --output .local/parent-ui/corrupt-storage.xml --test-output-dir .local/parent-ui/corrupt-storage tests/parent-mobile/corrupt-observe.yaml
+python3 tests/parent-mobile/corrupt_state.py unchanged
+maestro test --format junit --output .local/parent-ui/reset.xml --test-output-dir .local/parent-ui/reset tests/parent-mobile/corrupt-reset.yaml
+python3 tests/parent-mobile/corrupt_state.py wait-reset
+maestro test --format junit --output .local/parent-ui/reset-restart.xml --test-output-dir .local/parent-ui/reset-restart tests/parent-mobile/reset-restart.yaml
 python3 tests/parent-mobile/vault_assert.py reset
 python3 tests/parent-mobile/provider-assert.py deleted

@@ -1,4 +1,4 @@
-"""Inspect only this synthetic test app's vault, in memory; emit counts/hashes only."""
+"""Inspect synthetic app-private data in memory; emit counts/hashes only."""
 import argparse
 import hashlib
 import io
@@ -32,12 +32,24 @@ def inspect_archive(raw, foreground=False):
                     assert sentinel.encode(encoding) not in contents, 'Plaintext synthetic sentinel found'
             files[str(name)] = contents
     objects, markers, temporary = {}, {}, {'staging': 0, 'previews': 0}
+    area_counts = {area: 0 for area in ('no_backup', 'files', 'cache', 'shared_prefs', 'databases', 'other')}
+    raw_media_count = 0
     for name, contents in files.items():
         path = PurePosixPath(name)
-        if not path.parts or path.parts[0] != ROOT:
-            continue  # All no_backup files were scanned for sentinels above.
-        assert len(path.parts) == 3, 'Unexpected private vault structure'
-        directory, filename = path.parts[1:]
+        area = path.parts[0] if path.parts and path.parts[0] in area_counts else 'other'
+        area_counts[area] += 1
+        # Check ordinary file headers, not arbitrary byte sequences in ciphertext.
+        # This catches unencrypted Fresco/SDK image files without false positives
+        # caused by short JPEG magic bytes occurring randomly inside AES output.
+        is_media = contents.startswith((b'\x89PNG\r\n\x1a\n', b'\xff\xd8\xff')) or contents.lstrip()[:5] == b'%PDF-'
+        if is_media:
+            raw_media_count += 1
+            assert foreground, 'Raw image/PDF cache survived background cleanup'
+        parts = path.parts[1:] if path.parts and path.parts[0] == 'no_backup' else path.parts
+        if not parts or parts[0] != ROOT:
+            continue  # Every selected app-private area was scanned above.
+        assert len(parts) == 3, 'Unexpected private vault structure'
+        directory, filename = parts[1:]
         if directory == 'objects':
             assert re.fullmatch(r'[a-f0-9]{64}\.box', filename), 'Incomplete or unexpected vault object'
             assert len(contents) >= 64 and contents[:4] == b'SFV1', 'Unencrypted vault object'
@@ -62,8 +74,9 @@ def inspect_archive(raw, foreground=False):
     groups = {key: [name for name in names if name in objects] for key, names in markers.items()}
     return {'status': 'PASS', 'objectCount': len(objects), 'documentCount': len(markers),
             'temporaryCounts': temporary, 'objects': objects, 'documentGroups': groups,
-            'allNoBackupFileCount': len(files), 'plaintextSentinelMatches': 0,
-            'scope': 'synthetic emulator app no_backup only; ciphertext/header and deletion observation, not key extraction or forensic erasure proof'}
+            'appPrivateFileCount': len(files), 'privateAreaFileCounts': area_counts,
+            'rawMediaHeaderCount': raw_media_count, 'plaintextSentinelMatches': 0,
+            'scope': 'synthetic app no_backup/files/cache/shared_prefs/databases; assets/native libraries/code_cache/system stores excluded; direct file headers/sentinels and deletion observation, not key extraction or forensic erasure proof'}
 
 
 def compare_deleted(before, after):
@@ -90,14 +103,18 @@ def main():
     assert subprocess.check_output(['adb', 'shell', 'id', '-u'], text=True).strip() == '0', 'Rooted synthetic emulator required'
     report = None
     for attempt in range(20):
-        raw = subprocess.check_output(['adb', 'exec-out', 'tar', '-C', f'/data/user/0/{PACKAGE}/no_backup', '-cf', '-', '.'])
+        app_data = f'/data/user/0/{PACKAGE}'
+        areas = [area for area in ('no_backup', 'files', 'cache', 'shared_prefs', 'databases')
+                 if subprocess.run(['adb', 'shell', 'test', '-d', app_data + '/' + area], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0]
+        assert 'no_backup' in areas, 'Expected private vault directory missing'
+        raw = subprocess.check_output(['adb', 'exec-out', 'tar', '-C', app_data, '-cf', '-', *areas])
         try:
             report = inspect_archive(raw, foreground=args.phase == 'foreground')
             break
         except AssertionError as error:
             # Allow the actual asynchronous background cleanup to finish;
             # never retry away a plaintext sentinel or encryption-format failure.
-            if str(error) != 'Temporary plaintext survived background cleanup' or attempt == 19:
+            if str(error) not in ('Temporary plaintext survived background cleanup', 'Raw image/PDF cache survived background cleanup') or attempt == 19:
                 raise
             time.sleep(1)
     assert report is not None

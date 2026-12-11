@@ -1,0 +1,12 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Corrupted encrypted storage fails closed without automatic reset
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: 保存内容を開けませんでした
+    timeout: 30000
+- assertNotVisible: {id: home-items}
+- assertNotVisible: {id: onboarding-accept}
+- assertVisible: 保存内容をすべて消して初期化
+- stopApp

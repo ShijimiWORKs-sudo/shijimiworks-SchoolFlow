@@ -35,13 +35,24 @@ class VaultInspectionTests(unittest.TestCase):
                 inspect_archive(archive({**self.files, 'unexpected-cache': text.encode('utf-16le')}))
 
     def test_background_rejects_preview_and_unencrypted_object(self):
-        with self.assertRaisesRegex(AssertionError, 'Temporary'):
+        with self.assertRaisesRegex(AssertionError, 'Raw image'):
             inspect_archive(archive({**self.files, f'{ROOT}/previews/test.png': b'\x89PNG\r\n\x1a\n123'}))
         self.assertEqual(inspect_archive(archive({**self.files, f'{ROOT}/previews/test.png': b'\x89PNG\r\n\x1a\n123'}), True)['temporaryCounts']['previews'], 1)
         bad = dict(self.files)
         bad[next(key for key in bad if '/objects/' in key)] = b'not encrypted'
         with self.assertRaisesRegex(AssertionError, 'Unencrypted'):
             inspect_archive(archive(bad))
+
+    def test_other_app_private_caches_are_scanned_without_copying_content(self):
+        for name, contents in [('cache/fresco.bin', b'\x89PNG\r\n\x1a\n123'),
+                               ('files/source', b'%PDF-1.7 synthetic'),
+                               ('cache/photo', b'\xff\xd8\xff\xe0123')]:
+            with self.subTest(name=name), self.assertRaisesRegex(AssertionError, 'Raw image'):
+                inspect_archive(archive({name: contents}))
+        with self.assertRaisesRegex(AssertionError, 'Plaintext'):
+            inspect_archive(archive({'shared_prefs/value.xml': b'<value>Parent native calendar</value>'}))
+        prefix = {'no_backup/' + name: contents for name, contents in self.files.items()}
+        self.assertEqual(inspect_archive(archive(prefix))['privateAreaFileCounts']['no_backup'], 4)
 
     def test_deletion_and_reset_reject_leftovers(self):
         before = inspect_archive(archive(self.files))

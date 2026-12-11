@@ -1,0 +1,22 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Explicit local item deletion survives a cold restart
+---
+- launchApp:
+    clearState: false
+- tapOn: {id: home-items}
+- tapOn: {id: item-0}
+- scrollUntilVisible:
+    element: {text: この項目をスマートフォンから削除}
+    direction: DOWN
+    timeout: 30000
+- tapOn: この項目をスマートフォンから削除
+- tapOn: 確認して続ける
+- extendedWaitUntil:
+    visible: 確認済みの項目はまだありません。
+    timeout: 30000
+- stopApp
+- launchApp:
+    clearState: false
+- tapOn: {id: home-items}
+- assertVisible: 確認済みの項目はまだありません。
+- stopApp

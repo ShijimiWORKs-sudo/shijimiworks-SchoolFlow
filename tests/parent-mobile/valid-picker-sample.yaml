@@ -1,0 +1,27 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Import one valid synthetic local file without claiming a cloud-provider test
+---
+- launchApp:
+    clearState: false
+- tapOn: {id: home-read}
+- runFlow:
+    file: pick-local-file.yaml
+- extendedWaitUntil:
+    visible: {id: page-check-1}
+    timeout: 60000
+- assertVisible: 選んだ資料はスマートフォン内だけで読み取ります。
+- scrollUntilVisible:
+    element: {id: scan-read}
+    direction: DOWN
+    timeout: 30000
+- extendedWaitUntil:
+    visible: {id: scan-read, enabled: true}
+    timeout: 60000
+- tapOn: {id: scan-read}
+- extendedWaitUntil:
+    visible: {id: candidate-0}
+    timeout: 120000
+- assertVisible: ".*授業参観.*"
+- back
+- assertVisible: 確認済みの内容（1）
+- stopApp

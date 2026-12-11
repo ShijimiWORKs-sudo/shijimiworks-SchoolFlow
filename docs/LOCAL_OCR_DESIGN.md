@@ -30,6 +30,8 @@
 
 ## 処理上限と中断
 
+release の R8 最適化では Firebase `ComponentRegistrar` 実装の public 引数なしコンストラクターを consumer rule で明示保持する。初回の API 30／36 実行試験ではクラスとモデルが残っていてもコンストラクターだけが除去され、ML Kit 初期化が失敗した。これは [Google の報告・修正](https://issuetracker.google.com/issues/574078150) と一致する。成果物検査も DEX 内の定義されたコンストラクター、公開属性、引数なし prototype、コード実体を確認するよう補強した。クラス名の文字列が存在するだけでは合格しない。修正後の実読み取り結果は実行試験に記録する。
+
 取込は 20 MiB、PDF は 50 ページ、元画像は 25,000,000 画素・各辺 12,000 以下。MIME の申告だけで判断せず magic とデコーダ結果を照合する。画像の縮小 decode と PDF の選択ページ描画は原則 4,000,000 画素に抑える。PDF は各辺 20,000 point 以下、縦横比 30 以下、描画最大辺 2,600。選んでいないページの OCR は行わない。
 
 PDF は 1 request ごとに隔離 process を終了する。watchdog は 20 秒、呼び出し側は 23 秒で中断する。OCR 待ちは 30 秒、読取 loop は 15 秒。Android の処理 queue は 1 本で、バックグラウンド移行の epoch 更新により処理中の OCR／preview 結果を採用しない。PDF の巨大内部構造を bytes/page count だけで無害化できるとは扱わず、隔離 process と実機異常系試験を安全境界に含める。

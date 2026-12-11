@@ -1,0 +1,13 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Explicit native reset recovers at onboarding after process restart
+---
+- stopApp
+- launchApp:
+    clearState: false
+- scrollUntilVisible:
+    element: {id: onboarding-accept}
+    direction: DOWN
+    timeout: 30000
+- assertNotVisible: 保存内容を開けませんでした
+- assertNotVisible: {id: home-items}
+- stopApp

@@ -1,0 +1,9 @@
+appId: jp.shijimiworks.schoolflow.preview
+name: Valid local JPEG and PDF use the system provider and real native OCR
+---
+- runFlow:
+    file: valid-picker-sample.yaml
+    env: {FILE_NAME: SchoolFlow-local-notice.jpg}
+- runFlow:
+    file: valid-picker-sample.yaml
+    env: {FILE_NAME: SchoolFlow-local-notice.pdf}

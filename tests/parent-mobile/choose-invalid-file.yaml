@@ -1,18 +1,8 @@
 appId: jp.shijimiworks.schoolflow.preview
 name: Reject a synthetic invalid local PDF
 ---
-- tapOn: {id: pick-document}
-- tapOn:
-    text: Show roots
-    optional: true
-- tapOn:
-    text: Downloads
-    optional: true
-- scrollUntilVisible:
-    element: {text: "${FILE_NAME}"}
-    direction: DOWN
-    timeout: 30000
-- tapOn: "${FILE_NAME}"
+- runFlow:
+    file: pick-local-file.yaml
 - extendedWaitUntil:
     visible: {id: pick-document}
     timeout: 60000

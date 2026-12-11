@@ -1,0 +1,5 @@
+Source: 3a7dca82e7ce9a5b8d97a7d31d6444581bf0b058
+Run: 48716333372
+Xcode 26.4.1
+Build version 17E202
+Unsigned arm64 iOS Simulator compilation passed. No device installation, OCR execution, Keychain runtime test, signing or IPA distribution was performed.
