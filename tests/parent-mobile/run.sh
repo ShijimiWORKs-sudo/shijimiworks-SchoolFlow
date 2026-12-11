@@ -24,6 +24,16 @@ adb install -r .local/parent-build/SchoolFlow-parent-beta.apk
 python3 tests/parent-mobile/adb_root.py
 APP_UID=$(adb shell cmd package list packages -U "$PACKAGE" | tr -d '\r' | sed -n 's/.*uid:\([0-9][0-9]*\).*/\1/p')
 [[ "$APP_UID" =~ ^[0-9]+$ ]]
+# Complete transport-affecting setup before clearing logs or opening the reader.
+adb shell cmd connectivity airplane-mode enable
+adb shell svc wifi disable
+adb shell svc data disable
+test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+adb shell settings put system font_scale 1.0
+adb shell getprop ro.build.version.sdk > .local/parent-ui/android-api.txt
+adb shell getprop ro.product.model > .local/parent-ui/device-model.txt
+adb shell getprop ro.product.cpu.abi > .local/parent-ui/cpu-abi.txt
+python3 tests/parent-mobile/adb_stability.py
 rm -f .local/parent-ui/stop-log-watch .local/parent-ui/log-watch-ready
 adb logcat -c -b all
 python3 tests/parent-mobile/log_privacy.py "$APP_UID" --watch &
@@ -38,14 +48,6 @@ for attempt in $(seq 1 120); do
   sleep 0.25
 done
 test "$log_ready" = true
-adb shell cmd connectivity airplane-mode enable
-adb shell svc wifi disable
-adb shell svc data disable
-test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
-adb shell getprop ro.build.version.sdk > .local/parent-ui/android-api.txt
-adb shell getprop ro.product.model > .local/parent-ui/device-model.txt
-adb shell getprop ro.product.cpu.abi > .local/parent-ui/cpu-abi.txt
-adb shell settings put system font_scale 1.0
 maestro test --format junit --output .local/parent-ui/offline.xml --test-output-dir .local/parent-ui/offline tests/parent-mobile/offline.yaml
 
 if [ "${PROBE_ONLY:-false}" = true ]; then

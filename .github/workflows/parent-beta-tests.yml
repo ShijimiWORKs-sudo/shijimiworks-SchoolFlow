@@ -75,6 +75,7 @@ jobs:
           assert probe or not diff,'Application source changed since this APK; build again before final tests'
           out=pathlib.Path('.local/parent-ui');out.mkdir(parents=True,exist_ok=True)
           (out/'provenance.json').write_text(json.dumps({'buildRun':int(run_id),'apkSourceCommit':sha,'testCommit':os.environ['GITHUB_SHA'],
+            'workflowAttempt':int(os.environ['GITHUB_RUN_ATTEMPT']),
             'applicationSourceIdentical':not bool(diff),'probeOnly':probe,'physicalDeviceTested':False,'googleSyncTested':False},indent=2)+'\n')
           with open(os.environ['GITHUB_OUTPUT'],'a') as stream:stream.write(f'artifact=SchoolFlow-parent-beta-{sha}\n')
           PY
@@ -127,7 +128,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: SchoolFlow-parent-api-${{ matrix.api }}-${{ github.run_id }}
+          name: SchoolFlow-parent-api-${{ matrix.api }}-${{ github.run_id }}-attempt${{ github.run_attempt }}
           path: .local/parent-ui/
           if-no-files-found: error
           retention-days: 30

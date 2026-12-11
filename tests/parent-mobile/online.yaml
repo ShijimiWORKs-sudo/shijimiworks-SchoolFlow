@@ -28,5 +28,13 @@ name: Online synthetic JPEG recognition while app UID traffic is monitored
     element: {text: "1ページの文章"}
     direction: DOWN
     timeout: 60000
+# At enlarged font sizes the heading can be at the bottom of the viewport
+# while the OCR paragraph is still below it. Find the paragraph itself.
+- scrollUntilVisible:
+    element: {text: "(?s).*参加票.*"}
+    direction: DOWN
+    visibilityPercentage: 20
+    centerElement: true
+    timeout: 60000
 - assertVisible: "(?s).*参加票.*"
 - stopApp

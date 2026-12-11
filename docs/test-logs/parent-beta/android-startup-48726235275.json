@@ -1,0 +1,39 @@
+{
+  "status": "FAILED_BEFORE_SCHOOLFLOW_FIRST_LAUNCH",
+  "nativeRun": 48726235275,
+  "androidApi": 36,
+  "provenance": {
+    "buildRun": 48722927172,
+    "apkSourceCommit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
+    "testCommit": "85c695c8892dcafb4fd25612c6a7f2a12f8aec26",
+    "applicationSourceIdentical": true,
+    "probeOnly": false,
+    "physicalDeviceTested": false,
+    "googleSyncTested": false
+  },
+  "observed": [
+    "Signed APK installation completed",
+    "Prelaunch root UID verified",
+    "Binary log reader received valid other-UID records and became ready"
+  ],
+  "failure": {
+    "stage": "Maestro initial launchApp",
+    "durationMilliseconds": 629,
+    "diagnosticCategory": "adb_device_offline",
+    "logReaderExitCode": 255,
+    "logReaderStderrBytes": 0,
+    "selectedAppRecords": 0,
+    "otherUidRecords": 17605
+  },
+  "interpretation": "ADB transport went offline while Maestro attempted its first app launch. The application did not produce observed UID records. The triggering action is not proven.",
+  "testRepair": [
+    "Complete airplane/Wi-Fi/data/font setup before log clear or monitoring",
+    "Require twenty consecutive device/root roundtrips within forty-five seconds before monitoring",
+    "Continue to fail on any post-start reader exit; no silent monitor reconnect"
+  ],
+  "maestroReview": "Pinned CLI 2.13.0 has no public switch to suppress its per-flow logcat capture/clear. Driver reuse and Settings warmup do not remove that action.",
+  "applicationSourceChanged": false,
+  "appRuntimePassedByThisJob": false,
+  "physicalDeviceTested": false,
+  "realDocumentUseApprovedByThisJob": false
+}
