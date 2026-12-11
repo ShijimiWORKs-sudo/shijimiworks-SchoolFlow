@@ -6,7 +6,6 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
 import android.os.*
-import java.io.FileOutputStream
 import kotlin.math.*
 
 /** Isolated UID: receives only opened file descriptors, no app data/storage/network access. */
@@ -37,14 +36,13 @@ class PdfSandboxService : Service() {
               try {
                 bitmap.eraseColor(Color.WHITE)
                 page.render(bitmap,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                FileOutputStream(output!!.fileDescriptor).use { stream -> checkDevice(bitmap.compress(Bitmap.CompressFormat.PNG,100,stream),"INVALID_PDF");stream.fd.sync() }
+                ParcelFileDescriptor.AutoCloseOutputStream(output!!).use { stream -> checkDevice(bitmap.compress(Bitmap.CompressFormat.PNG,100,stream),"INVALID_PDF");stream.fd.sync() }
                 reply.putInt("width",width); reply.putInt("height",height)
               } finally { bitmap.recycle() }
             }
           }
         }
       }
-      output?.close()
     } catch (error: Throwable) {
       reply.putString("error",if(error is DeviceFailure)error.safeCode else "INVALID_PDF")
     } finally {

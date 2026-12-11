@@ -6,7 +6,7 @@ group = 'jp.shijimiworks.schoolflow'
 version = '0.2.0'
 android {
   namespace 'jp.shijimiworks.schoolflow.device'
-  defaultConfig { minSdkVersion 26 }
+  defaultConfig { minSdkVersion 24 }
 }
 dependencies {
   implementation 'com.google.mlkit:text-recognition-japanese:16.0.1'

@@ -11,7 +11,11 @@ export interface CodeInspection {issues:BoundaryIssue[];files:string[];assets:st
 const normalized=(value:string)=>value.replaceAll('\\','/');
 const codeExtensions=['.ts','.tsx','.js','.jsx','.mjs','.cjs'];
 const assetExtensions=new Set(['.json','.png','.jpg','.jpeg','.pdf','.svg']);
-const allowedModules=new Set(['react','react-native','expo','expo-status-bar','react-native-safe-area-context','expo-sqlite/kv-store','expo-asset','expo-file-system','expo-file-system/legacy','expo-sharing','expo-crypto']);
+const allowedModules=new Set(['react','react-native','expo','expo-status-bar','react-native-safe-area-context','expo-sqlite/kv-store','expo-asset','expo-file-system','expo-file-system/legacy','expo-sharing','expo-crypto','expo-modules-core','zod']);
+const reviewedBridges:Record<string,string>={
+  'apps/mobile/modules/schoolflow-calendar/index.ts':'SchoolFlowCalendar',
+  'apps/mobile/modules/schoolflow-device/index.ts':'SchoolFlowDevice',
+};
 const serverModules=new Set([...builtinModules,...builtinModules.map(name=>'node:'+name),'pg','sharp','dotenv','openai','google-auth-library','@supabase/supabase-js']);
 const forbiddenIdentifiers=new Set(['fetch','XMLHttpRequest','WebSocket','EventSource','eval','Function','NativeModules','TurboModuleRegistry','requireNativeComponent']);
 const forbiddenMethods=new Set(['fromURI','getInitialURL','openURL','getDocumentAsync','launchCameraAsync','launchImageLibraryAsync','requestCameraPermissionsAsync','requestMediaLibraryPermissionsAsync','pickFileAsync','pickDirectoryAsync','downloadFileAsync','uploadAsync','createUploadTask','createDownloadResumable']);
@@ -33,6 +37,7 @@ export function inspectMobileCode(root:string):CodeInspection{
   const issues:BoundaryIssue[]=[],seen=new Set<string>(),assets=new Set<string>(),externals=new Set<string>();
   const entries=['apps/mobile/index.ts','apps/mobile/App.tsx'].map(file=>path.join(root,file));
   entries.push(...walkFiles(path.join(root,'apps/mobile/src')).filter(file=>codeExtensions.includes(path.extname(file))));
+  entries.push(...walkFiles(path.join(root,'apps/mobile/modules')).filter(file=>codeExtensions.includes(path.extname(file))));
   const report=(file:string,code:string,detail:string)=>issues.push({code,file:normalized(path.relative(root,file)),detail});
   function inspect(filename:string){
     filename=path.resolve(filename);if(seen.has(filename))return;seen.add(filename);
@@ -42,7 +47,17 @@ export function inspectMobileCode(root:string):CodeInspection{
     const source=ts.createSourceFile(filename,fs.readFileSync(filename,'utf8'),ts.ScriptTarget.Latest,true,filename.endsWith('x')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
     const bundledAssets=new Set<string>();
     const assetFactories=new Set<string>();
+    const nativeFactories=new Set<string>();
     for(const statement of source.statements)if(ts.isImportDeclaration(statement)&&ts.isStringLiteral(statement.moduleSpecifier)&&statement.moduleSpecifier.text==='expo-asset'&&statement.importClause?.namedBindings&&ts.isNamedImports(statement.importClause.namedBindings))for(const entry of statement.importClause.namedBindings.elements)if((entry.propertyName?.text??entry.name.text)==='Asset')assetFactories.add(entry.name.text);
+    for(const statement of source.statements)if(ts.isImportDeclaration(statement)&&ts.isStringLiteral(statement.moduleSpecifier)&&statement.moduleSpecifier.text==='expo-modules-core'){
+      const bindings=statement.importClause?.namedBindings;
+      if(!bindings||!ts.isNamedImports(bindings)||!reviewedBridges[relative])report(filename,'UNREVIEWED_NATIVE_BRIDGE','Native module access is restricted to the two reviewed bridge entrypoints.');
+      if(bindings&&ts.isNamedImports(bindings))for(const entry of bindings.elements){
+        const imported=entry.propertyName?.text??entry.name.text;
+        if(!['requireNativeModule','requireOptionalNativeModule'].includes(imported))report(filename,'UNREVIEWED_NATIVE_BRIDGE',imported);
+        else nativeFactories.add(entry.name.text);
+      }
+    }
     function collect(node:ts.Node){
       if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.initializer&&ts.isCallExpression(node.initializer)&&ts.isPropertyAccessExpression(node.initializer.expression)&&node.initializer.expression.name.text==='fromModule'&&ts.isIdentifier(node.initializer.expression.expression)&&assetFactories.has(node.initializer.expression.expression.text))bundledAssets.add(node.name.text);
       ts.forEachChild(node,collect);
@@ -66,9 +81,12 @@ export function inspectMobileCode(root:string):CodeInspection{
       if((ts.isImportDeclaration(node)||ts.isExportDeclaration(node))&&node.moduleSpecifier&&ts.isStringLiteral(node.moduleSpecifier))dependency(node.moduleSpecifier.text);
       if(ts.isImportEqualsDeclaration(node))report(filename,'DYNAMIC_IMPORT','Import-equals cannot bypass the static graph.');
       if(ts.isIdentifier(node)&&forbiddenIdentifiers.has(node.text))report(filename,'NETWORK_OR_DYNAMIC_CODE',node.text);
+      if(ts.isIdentifier(node)&&nativeFactories.has(node.text)&&
+        !(ts.isImportSpecifier(node.parent)||ts.isCallExpression(node.parent)&&node.parent.expression===node))
+        report(filename,'UNREVIEWED_NATIVE_BRIDGE','Native factories cannot be aliased, exported, or called indirectly.');
       if(ts.isStringLiteralLike(node)||ts.isTemplateHead(node)||ts.isTemplateMiddle(node)||ts.isTemplateTail(node)){
         if(/^(?:https?|wss?):\/\//i.test(node.text)||/\b(?:127\.0\.0\.1|localhost)\b/.test(node.text))report(filename,'NETWORK_ADDRESS','Application source contains a network address.');
-        if(node.text==='live')report(filename,'LIVE_SWITCH','The application must only expose demo mode.');
+        if(node.text==='live')report(filename,'LIVE_SWITCH','The application cannot expose a cloud/live switch.');
       }
       if(ts.isPropertyAccessExpression(node)){
         if(node.expression.getText(source)==='process'&&node.name.text==='env')report(filename,'RUNTIME_ENV','No server/environment configuration in the runtime graph.');
@@ -84,18 +102,28 @@ export function inspectMobileCode(root:string):CodeInspection{
         }else if(['globalThis','global','window','process'].includes(node.expression.getText(source)))report(filename,'DYNAMIC_GLOBAL','Computed global APIs cannot bypass the static boundary.');
       }
       if(ts.isCallExpression(node)){
+        if(ts.isIdentifier(node.expression)&&nativeFactories.has(node.expression.text)&&
+          (node.arguments.length!==1||!ts.isStringLiteral(node.arguments[0])||node.arguments[0].text!==reviewedBridges[relative]))
+          report(filename,'UNREVIEWED_NATIVE_BRIDGE','Only the literal reviewed native module name is allowed.');
         if(node.expression.kind===ts.SyntaxKind.ImportKeyword)report(filename,'DYNAMIC_IMPORT','Use static imports so the entire graph is reviewable.');
         if(ts.isIdentifier(node.expression)&&node.expression.text==='require'){
           if(node.arguments.length!==1||!ts.isStringLiteral(node.arguments[0]))report(filename,'DYNAMIC_REQUIRE','Bundled requires must use literal paths.');
           else dependency(node.arguments[0].text);
         }
-        if(ts.isPropertyAccessExpression(node.expression)&&node.expression.name.text==='addEventListener'&&node.arguments[0]&&ts.isStringLiteral(node.arguments[0])&&['url','share','shareIntent'].includes(node.arguments[0].text))report(filename,'SHARE_RECEIVER','Incoming URLs or shares are outside the synthetic demo.');
+        if(ts.isPropertyAccessExpression(node.expression)&&node.expression.name.text==='addEventListener'&&node.arguments[0]&&ts.isStringLiteral(node.arguments[0])&&['url','share','shareIntent'].includes(node.arguments[0].text))report(filename,'SHARE_RECEIVER','Incoming URLs or shares are outside the reviewed input flow.');
       }
       ts.forEachChild(node,visit);
     }
     visit(source);
   }
   entries.forEach(inspect);
+  for(const file of walkFiles(path.join(root,'apps/mobile/modules')).filter(file=>/\.(?:kt|java|swift|m|mm)$/.test(file))){
+    const relative=normalized(path.relative(root,file));
+    if(!/^apps\/mobile\/modules\/schoolflow-(?:calendar|device)\//.test(relative))report(file,'UNREVIEWED_NATIVE_SOURCE','Only the two reviewed local native modules are allowed.');
+    const source=fs.readFileSync(file,'utf8');
+    if(/\b(?:HttpURLConnection|URLConnection|OkHttpClient|URLSession|URLRequest|WebSocket|WebView|HttpClient|Socket)\b|https?:\/\//.test(source))report(file,'NATIVE_NETWORK_API','Native runtime code must not call network APIs or contain network endpoints.');
+    if(/\b(?:Log\.[dievw]|NSLog|print|println)\s*\(/.test(source))report(file,'NATIVE_RUNTIME_LOG','Native runtime must not log document or calendar contents.');
+  }
   return{issues,files:[...seen].map(file=>normalized(path.relative(root,file))).sort(),assets:[...assets].sort(),externalModules:[...externals].sort()};
 }
 
@@ -104,20 +132,26 @@ export function inspectMobileConfiguration(config:any,eas:any):BoundaryIssue[]{
   const issues:BoundaryIssue[]=[];
   const fail=(code:string,detail:string,file='apps/mobile/app.config.ts')=>issues.push({code,file,detail});
   if(config.updates?.enabled!==false||config.updates?.checkAutomatically!=='NEVER'||config.updates?.fallbackToCacheTimeout!==0||config.updates?.url)fail('REMOTE_UPDATES','Updates must be disabled with no remote update URL.');
-  if(config.extra?.schoolflowMode!=='demo'||config.extra?.cloudConnected!==false)fail('DEMO_MODE','The build must explicitly use a disconnected demo.');
+  const mode=config.extra?.schoolflowMode,parent=mode==='parent-local';
+  if(!['demo','parent-local'].includes(mode)||config.extra?.cloudConnected!==false)fail('DEMO_MODE','The build must explicitly use disconnected demo or parent-local mode.');
   if(Object.keys(config.extra??{}).some(key=>!['schoolflowMode','cloudConnected','eas'].includes(key)))fail('UNREVIEWED_BUILD_EXTRA','Only demo flags and the registered EAS project ID may be embedded.');
-  if(config.android?.allowBackup!==false)fail('DEVICE_BACKUP','Demo state must not be backed up into another device.');
-  if(!Array.isArray(config.android?.permissions)||config.android.permissions.length)fail('ANDROID_PERMISSIONS','No requested Android runtime permissions.');
-  for(const permission of blockedPermissions)if(!config.android?.blockedPermissions?.includes(permission))fail('ANDROID_PERMISSION_NOT_BLOCKED',permission);
+  if(config.android?.allowBackup!==false)fail('DEVICE_BACKUP','Private state must not be backed up into another device.');
+  const requiredPermissions=parent?['android.permission.CAMERA','android.permission.READ_CALENDAR','android.permission.WRITE_CALENDAR']:[];
+  if(!Array.isArray(config.android?.permissions)||config.android.permissions.some((permission:string)=>!requiredPermissions.includes(permission))||requiredPermissions.some(permission=>!config.android.permissions.includes(permission)))fail('ANDROID_PERMISSIONS','Only the explicitly reviewed runtime permission set is permitted.');
+  const prohibited=parent?[...blockedPermissions.filter(permission=>permission!=='android.permission.CAMERA'),'android.permission.MANAGE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_AUDIO','android.permission.SYSTEM_ALERT_WINDOW','com.google.android.gms.permission.AD_ID']:blockedPermissions;
+  for(const permission of prohibited)if(!config.android?.blockedPermissions?.includes(permission))fail('ANDROID_PERMISSION_NOT_BLOCKED',permission);
   if(config.scheme||config.android?.intentFilters?.length||config.ios?.associatedDomains?.length||config.ios?.infoPlist?.CFBundleURLTypes?.length)fail('INCOMING_LINKS','The preview must not register incoming links or share handlers.');
-  for(const key of Object.keys(config.ios?.infoPlist??{}))if(/(?:Camera|PhotoLibrary|Microphone)UsageDescription$/.test(key))fail('IOS_INPUT_PERMISSION',key);
+  for(const key of Object.keys(config.ios?.infoPlist??{}))if(/(?:Camera|PhotoLibrary|Microphone)UsageDescription$/.test(key)&&!(parent&&key==='NSCameraUsageDescription'))fail('IOS_INPUT_PERMISSION',key);
+  if(parent)for(const key of ['NSCameraUsageDescription','NSCalendarsUsageDescription','NSCalendarsFullAccessUsageDescription'])if(typeof config.ios?.infoPlist?.[key]!=='string'||!config.ios.infoPlist[key].trim())fail('IOS_PERMISSION_DESCRIPTION',key);
   // The local plugin only configures Gradle's build-time signing from CI secrets;
   // it does not put credentials or network permissions into the application.
-  for(const plugin of config.plugins??[]){const name=Array.isArray(plugin)?plugin[0]:plugin;if(!['expo-sqlite','expo-asset','expo-splash-screen','./plugins/with-preview-signing.cjs'].includes(name))fail('UNREVIEWED_PLUGIN',String(name));}
+  const plugins=(config.plugins??[]).map((plugin:any)=>Array.isArray(plugin)?plugin[0]:plugin);
+  for(const name of plugins)if(!['expo-sqlite','expo-asset','expo-splash-screen','./plugins/with-preview-signing.cjs',...(parent?['./plugins/with-parent-privacy.cjs']:[])].includes(name))fail('UNREVIEWED_PLUGIN',String(name));
+  if(parent&&!plugins.includes('./plugins/with-parent-privacy.cjs'))fail('PARENT_PRIVACY_PLUGIN','Parent-local builds must install the backup/transfer exclusion plugin.');
   const preview=eas.build?.preview;
   if(preview?.developmentClient!==false||preview?.distribution!=='internal'||preview?.android?.buildType!=='apk'||preview?.ios?.simulator!==false)fail('PREVIEW_PROFILE','Preview must produce standalone internal APK and real-device iOS builds.','apps/mobile/eas.json');
   for(const [name,profile] of Object.entries(eas.build??{}) as [string,any][]){
-    if(profile.env?.SCHOOLFLOW_MODE!=='demo'||profile.env?.EXPO_NO_DOTENV!=='1'||profile.developmentClient!==false)fail('BUILD_MODE',name,'apps/mobile/eas.json');
+    if(profile.env?.SCHOOLFLOW_MODE!==mode||!['demo','parent-local'].includes(mode)||profile.env?.EXPO_NO_DOTENV!=='1'||profile.developmentClient!==false)fail('BUILD_MODE',name,'apps/mobile/eas.json');
     if(name==='testflight'&&(profile.distribution!=='store'||profile.ios?.simulator!==false))fail('TESTFLIGHT_PROFILE','TestFlight requires a separate store/device profile.','apps/mobile/eas.json');
   }
   return issues;
@@ -164,6 +198,7 @@ export async function checkMobileBoundary(root:string){
   const environment=fs.existsSync(path.join(root,'.env'))?parse(fs.readFileSync(path.join(root,'.env'))):{};
   const secrets=Object.entries(environment).filter(([key,value])=>/SECRET|TOKEN|PASSWORD|API_KEY|DATABASE_URL|SERVICE_ROLE_KEY/.test(key)&&value.length>=16).map(([,value])=>value);
   const required=[...graph.files,...graph.assets,'package.json','package-lock.json','tsconfig.json','apps/mobile/package.json','apps/mobile/tsconfig.json','apps/mobile/app.config.ts','apps/mobile/eas.json','apps/mobile/metro.config.cjs','apps/mobile/assets/icon.png','apps/mobile/assets/adaptive-icon.png'];
+  required.push(...walkFiles(path.join(root,'apps/mobile/modules')).map(file=>normalized(path.relative(root,file))));
   for(const plugin of config.plugins??[]){const name=Array.isArray(plugin)?plugin[0]:plugin;if(typeof name==='string'&&name.startsWith('./'))required.push(normalized(path.join('apps/mobile',name)));}
   const upload=inspectMobileUpload(root,required,secrets);
   return{issues:[...graph.issues,...inspectMobileConfiguration(config,eas),...upload.issues],sourceFiles:graph.files.length,bundledAssets:graph.assets.length,externalModules:graph.externalModules,uploadFiles:upload.files.length};

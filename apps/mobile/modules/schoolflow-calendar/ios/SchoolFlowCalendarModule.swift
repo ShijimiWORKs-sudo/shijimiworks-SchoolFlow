@@ -4,10 +4,8 @@ import EventKitUI
 import CryptoKit
 import UIKit
 
-private struct CalendarFailure: LocalizedError {
-  let name: String
-  init(_ name: String) { self.name = name }
-  var errorDescription: String? { name }
+private final class CalendarFailure: Exception {
+  init(_ code: String) { super.init(name: "CalendarFailure", description: code, code: code) }
 }
 
 private final class CalendarFormDelegate: NSObject, EKEventEditViewDelegate {
@@ -54,8 +52,9 @@ public final class SchoolFlowCalendarModule: Module {
       try self.requirePermission()
       let id = try self.identifier(input, "eventId"), calendarId = try self.identifier(input, "calendarId"), marker = try self.marker(input)
       self.store.refreshSourcesIfNecessary()
-      guard let event = self.store.event(withIdentifier: id) else { return ["status": "missing"] }
+      guard let event = self.store.event(withIdentifier: id), event.refresh() else { return ["status": "missing"] }
       guard self.owned(event, calendarId: calendarId, marker: marker) else { return ["status": "conflict"] }
+      if let expected = input["expectedPayload"], !self.matches(event, data: try self.payload(expected)) { return ["status": "conflict"] }
       return ["status": "verified", "event": self.eventDTO(event)]
     }.runOnQueue(.main)
     AsyncFunction("openRegistration") { (input: [String: Any], promise: Promise) in
@@ -220,6 +219,7 @@ public final class SchoolFlowCalendarModule: Module {
     let existing = nearby.filter { owned($0, calendarId: calendar.calendarIdentifier, marker: marker) }
     if existing.count > 1 { return ["status": "conflict"] }
     if let existing = existing.first {
+      guard existing.refresh() else { return ["status": "unknown"] }
       return matches(existing, data: data) ? ["status": "registered", "event": eventDTO(existing)] : ["status": "conflict"]
     }
     let duplicates = nearby.filter { normalized($0.title ?? "") == normalized(data.title) }
@@ -245,7 +245,8 @@ public final class SchoolFlowCalendarModule: Module {
     do {
       if delete {
         try store.remove(event, span: .thisEvent, commit: true)
-        return ["status": store.event(withIdentifier: id) == nil ? "deleted" : "unknown"]
+        let remaining = store.event(withIdentifier: id)
+        return ["status": remaining == nil || remaining?.refresh() == false ? "deleted" : "unknown"]
       }
       apply(data!, to: event); try store.save(event, span: .thisEvent, commit: true)
       guard let savedId = event.eventIdentifier, let saved = store.event(withIdentifier: savedId),

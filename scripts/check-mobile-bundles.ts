@@ -2,16 +2,29 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
 // Read-only verification of Expo export artifacts, not an installed-device test.
 // Usage: node --import tsx scripts/check-mobile-bundles.ts [export-parent-directory]
+export function mobileBundleRequirements(mode:unknown){
+  if(mode==='demo')return{applicationSources:['App.tsx','src/demo/index.ts'],metroSyntheticSamples:true,nativeAssetsRequirePackageInspection:false};
+  if(mode==='parent-local')return{
+    applicationSources:['App.tsx','src/parent-ui/ParentApp.tsx','src/parent/index.ts','modules/schoolflow-device/index.ts','modules/schoolflow-calendar/index.ts'],
+    metroSyntheticSamples:false,nativeAssetsRequirePackageInspection:true,
+  };
+  throw new Error('Only the disconnected demo and parent-local bundle modes are supported');
+}
+
+export async function checkMobileBundles(exportDirectory='.local/mobile-export'){
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const mobile=path.join(root,'apps/mobile');
 const requireMobile=createRequire(path.join(mobile,'package.json'));
 const requireWeb=createRequire(path.join(root,'apps/web/package.json'));
-const exportParent=path.resolve(root,process.argv[2]??'.local/mobile-export');
+const exportParent=path.resolve(root,exportDirectory);
+const config=(await import(pathToFileURL(path.join(mobile,'app.config.ts')).href)).default;
+const mode=config.extra?.schoolflowMode;
+const requirements=mobileBundleRequirements(mode);
 type Json=Record<string,any>;
 function ensure(condition:unknown,message:string):asserts condition {if(!condition)throw new Error(message);}
 const json=async(file:string):Promise<Json>=>JSON.parse(await fs.readFile(file,'utf8'));
@@ -84,11 +97,13 @@ ensure(compilerPlatform,'Unsupported host for Hermes compiler version inspection
 const compilerOutput=execFileSync(path.join(path.dirname(compilerPackage),'hermesc',compilerPlatform),['-version'],{encoding:'utf8',windowsHide:true,timeout:10000});
 const expectedBytecodeVersion=Number(compilerOutput.match(/HBC bytecode version:\s*(\d+)/)?.[1]);
 ensure(Number.isSafeInteger(expectedBytecodeVersion)&&expectedBytecodeVersion>0,'Cannot inspect installed Hermes bytecode version');
-const catalogue=await json(path.join(mobile,'assets/samples/catalogue.json'));
 const requiredSamples=new Map<string,string>();
-for(const sample of catalogue.samples){
-  requiredSamples.set(sample.sourceFilename,sample.sourceSha256);
-  for(const page of sample.pages)requiredSamples.set(page.imageFile,page.imageSha256);
+if(requirements.metroSyntheticSamples){
+  const catalogue=await json(path.join(mobile,'assets/samples/catalogue.json'));
+  for(const sample of catalogue.samples){
+    requiredSamples.set(sample.sourceFilename,sample.sourceSha256);
+    for(const page of sample.pages)requiredSamples.set(page.imageFile,page.imageSha256);
+  }
 }
 
 async function checkPlatform(platform:'android'|'ios'){
@@ -165,10 +180,12 @@ async function checkPlatform(platform:'android'|'ios'){
     }
   }
   ensure(foundReactProduction&&foundRenderer&&reactFiles.size>=2,'Native React implementation or renderer is missing from source maps');
-  ensure(applicationFiles.has(await fs.realpath(path.join(mobile,'App.tsx')))&&applicationFiles.has(await fs.realpath(path.join(mobile,'src/demo/index.ts'))),'Application/demo sources are missing from bundle');
+  for(const source of requirements.applicationSources)ensure(applicationFiles.has(await fs.realpath(path.join(mobile,source))),`Required ${mode} application source is missing from bundle: ${source}`);
   ensure(bytecodeVersions.size===1,'Expected one consistent Hermes bytecode version per native export');
-  console.log(JSON.stringify({platform,status:'PASS',expo:expo.version,reactNative:reactNative.version,react:react.version,renderer:rendererVersion,webReact:webReact.version,reactCopies:1,reactSourceFiles:reactFiles.size,bundles:bundles.length,hermesBytecodeVersions:[...bytecodeVersions],sourceMaps:bundles.length,mappedSources,currentApplicationSources:applicationFiles.size,metadataAssets:metadataAssets.size,offlineSampleFiles:requiredSamples.size,deviceExecution:'not tested'},null,2));
+  console.log(JSON.stringify({platform,mode,status:'PASS',expo:expo.version,reactNative:reactNative.version,react:react.version,renderer:rendererVersion,webReact:webReact.version,reactCopies:1,reactSourceFiles:reactFiles.size,bundles:bundles.length,hermesBytecodeVersions:[...bytecodeVersions],sourceMaps:bundles.length,mappedSources,currentApplicationSources:applicationFiles.size,metadataAssets:metadataAssets.size,offlineSampleFiles:requiredSamples.size,nativeAssets:requirements.nativeAssetsRequirePackageInspection?'Not present in Metro metadata; validate bundled OCR model and native synthetic assets in APK/IPA separately':'not applicable',deviceExecution:'not tested'},null,2));
 }
 for(const platform of ['android','ios'] as const){
   try{await checkPlatform(platform);}catch(error){process.exitCode=1;console.error(JSON.stringify({platform,status:'FAIL',error:error instanceof Error?error.message:String(error)}));}
 }
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await checkMobileBundles(process.argv[2]);

@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Size
 import android.view.Gravity
 import android.view.WindowManager
 import android.widget.Button
@@ -52,7 +53,7 @@ class PrivateCaptureActivity : ComponentActivity() {
     future.addListener({
       try {
         val provider=future.get()
-        val imageCapture=ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build()
+        @Suppress("DEPRECATION") val imageCapture=ImageCapture.Builder().setTargetResolution(Size(1600,2200)).setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build()
         val cameraPreview=Preview.Builder().build().also{it.setSurfaceProvider(preview.surfaceProvider)}
         provider.unbindAll();provider.bindToLifecycle(this,CameraSelector.DEFAULT_BACK_CAMERA,cameraPreview,imageCapture)
         capture=imageCapture

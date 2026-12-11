@@ -37,7 +37,7 @@ export interface SchoolFlowCalendarBridge {
   createEvent(request: CreateEventRequest): Promise<CalendarMutationResult>;
   updateEvent(request: ManagedEventRequest & {payload: CalendarPayload}): Promise<CalendarMutationResult>;
   deleteEvent(request: ManagedEventRequest): Promise<CalendarMutationResult>;
-  verifyEvent(request: {calendarId: string; eventId: string; marker: string}): Promise<VerificationResult>;
+  verifyEvent(request: {calendarId: string; eventId: string; marker: string; expectedPayload?: CalendarPayload}): Promise<VerificationResult>;
   /** Opening/closing the OS form cannot establish that the intended event was saved. */
   openRegistration(request: {payload: CalendarPayload; confirmed: true}): Promise<{status: "unknown"}>;
   /** Explicit synthetic test only; never a substitute for selecting a shared calendar. */

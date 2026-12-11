@@ -53,9 +53,11 @@ class SchoolFlowCalendarModule : Module() {
       val id = identifier(input, "eventId"); val calendarId = identifier(input, "calendarId")
       val marker = marker(input)
       val row = eventRow(id)
+      val expected = input["expectedPayload"]?.let { payload(it) }
       when {
         row == null -> mapOf("status" to "missing")
         !owned(row, marker, calendarId) -> mapOf("status" to "conflict")
+        expected != null && !matches(row, expected) -> mapOf("status" to "conflict")
         else -> mapOf("status" to "verified", "event" to dto(row))
       }
     } }

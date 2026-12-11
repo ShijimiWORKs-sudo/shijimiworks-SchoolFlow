@@ -14,7 +14,7 @@ const calendar: SchoolFlowCalendarBridge = {
   createEvent: (request) => native.createEvent({...request, payload: approvedCalendarPayload(request.payload)}),
   updateEvent: (request) => native.updateEvent({...request, payload: approvedCalendarPayload(request.payload)}),
   deleteEvent: (request) => native.deleteEvent(request),
-  verifyEvent: (request) => native.verifyEvent(request),
+  verifyEvent: (request) => native.verifyEvent({...request, ...(request.expectedPayload ? {expectedPayload: approvedCalendarPayload(request.expectedPayload)} : {})}),
   openRegistration: (request) => native.openRegistration({...request, payload: approvedCalendarPayload(request.payload)}),
   createSyntheticCalendar: (request) => native.createSyntheticCalendar(request),
 };
