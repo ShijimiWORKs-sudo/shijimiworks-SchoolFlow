@@ -1,0 +1,34 @@
+SchoolFlow publication gate fault-injection tests
+Date: 2026-12-11 (Asia/Tokyo)
+Scope: ARTIFICIAL MINIMAL EVIDENCE ONLY. No APK was installed or executed.
+No real document, actual emulator evidence, device, network, or calendar was used.
+This result verifies the gate's accept/reject behavior; it is not a native runtime
+PASS and does not authorize publication of any APK.
+
+Command:
+python -m unittest discover -s tests/parent-release -p test_*.py -v
+
+Result: 8 tests PASS; 18 gate subprocess invocations:
+1 complete artificial fixture accepted, 17 independently altered fixtures rejected.
+Each rejected invocation returned a nonzero exit code, did not print the gate PASS
+message, and did not create a successful report. Temporary fixture directories
+were confined to .local/parent-release-tests and removed by the test cleanup.
+
+test_api_or_architecture_mixup_is_rejected ... ok
+test_claimed_test_count_without_executed_case_is_rejected ... ok
+test_complete_artificial_evidence_is_accepted ... ok
+test_different_installed_apk_digest_is_rejected ... ok
+test_missing_or_incomplete_monitoring_is_rejected ... ok
+test_optimized_python_execution_is_explicitly_rejected ... ok
+test_outbound_packet_or_missing_online_validation_is_rejected ... ok
+test_wrong_run_or_source_is_rejected ... ok
+
+Ran 8 tests in 3.500s
+OK
+
+Rejection cases: provenance API mismatch, device API mismatch, wrong CPU ABI,
+installed APK digest mismatch, wrong build run, wrong native run, wrong test
+commit, wrong APK source commit, claimed tests=1 with zero testcases, missing log
+audit, incomplete capture, missing prelaunch capture, insufficient ADB stability,
+outbound IPv4 traffic, outbound IPv6 traffic, absent online validation, and
+python -O (explicit optimized-execution rejection).

@@ -31,13 +31,20 @@ function markdown(text){return text.trim().split(/\r?\n\s*\r?\n/).map(block=>{
   if(/^- /.test(block))return '<ul>'+block.split(/\r?\n/).map(line=>'<li>'+inline(line.replace(/^- /,''))+'</li>').join('')+'</ul>';
   return '<p>'+block.split(/\r?\n/).map(inline).join('<br>')+'</p>';
 }).join('\n');}
+const documentTitles={'PARENT_TEST_GUIDE.md':'保護者向けの使い方','PARENT_CALENDAR_SETUP.md':'家族のカレンダーを準備','PARENT_TEST_QUESTIONNAIRE.md':'感想・評価'};
 const page=(title,body)=>`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>${escape(title)} | SchoolFlow</title><link rel="stylesheet" href="styles.css"></head><body><main><nav><a href="index.html">ダウンロード</a><a href="guide.html">使い方</a><a href="calendar.html">共有の準備</a></nav>${body}<footer>SchoolFlow 保護者向けテスト版 · 2026年12月11日<br>実際の学校プリントや個人情報を開発者へ送る必要はありません。</footer></main></body></html>`;
-function gate(){const value=read(evidence+'release-gate.json');assert.equal(value.status,'PASS');assert.equal(value.application_source_identical,true);assert.equal(value.real_document_safety_gate,'PASS');return value;}
+function gate(){const value=read(evidence+'release-gate.json');assert.equal(value.status,'PASS');assert.equal(value.application_source_identical,true);assert.equal(value.real_document_safety_gate,'PASS');for(const key of ['source_commit','native_test_commit'])assert(/^[a-f0-9]{40}$/.test(value[key]));for(const key of ['build_run','native_run','regression_run'])assert(Number.isSafeInteger(value[key])&&value[key]>0);return value;}
 function checkProvenance(value){
-  const native=JSON.parse(run('gh',['run','view',String(value.native_run),'--repo',repo,'--json','headSha,conclusion']));
-  assert.equal(native.conclusion,'success');assert.equal(native.headSha,value.native_test_commit);
-  const regression=JSON.parse(run('gh',['run','view',String(value.regression_run),'--repo',repo,'--json','headSha,conclusion']));
-  assert.equal(regression.conclusion,'success');assert.equal(regression.headSha,value.source_commit);
+  const verifyRun=(id,sha,name,workflow)=>{
+    const result=JSON.parse(run('gh',['api',`repos/${repo}/actions/runs/${id}`]));
+    assert.equal(result.conclusion,'success');assert.equal(result.status,'completed');
+    assert.equal(result.head_sha,sha);assert.equal(result.head_branch,'work/schoolflow-parent-beta');
+    assert.equal(result.head_repository.full_name.toLowerCase(),repo.toLowerCase());
+    assert.equal(result.name,name);assert.equal(result.path,workflow);
+  };
+  verifyRun(value.build_run,value.source_commit,'SchoolFlow parent beta','.github/workflows/parent-beta.yml');
+  verifyRun(value.native_run,value.native_test_commit,'Run pinned parent beta native checks','.github/workflows/parent-beta-native-launch.yml');
+  verifyRun(value.regression_run,value.source_commit,'SchoolFlow Windows checks','.github/workflows/check.yml');
   run('git',['diff','--exit-code',value.source_commit,'HEAD','--','apps/mobile','packages/domain','package.json','package-lock.json']);
   run('git',['diff','--exit-code',value.source_commit,value.native_test_commit,'--','apps/mobile','packages/domain','package.json','package-lock.json']);
 }
@@ -52,7 +59,7 @@ if(command==='prepare'){
   fs.writeFileSync(path.join(directory,'SchoolFlow-parent-beta.apk'),apk);
   for(const [source,destination] of Object.entries(mappings)){
     const text=fs.readFileSync('docs/'+source,'utf8');assert(!text.includes('掲載予定'));
-    fs.writeFileSync(path.join(directory,destination),page(source,markdown(text)));
+    fs.writeFileSync(path.join(directory,destination),page(documentTitles[source],markdown(text)));
   }
   fs.copyFileSync('docs/PARENT_TEST_GUIDE.pdf',path.join(directory,'PARENT_TEST_GUIDE.pdf'));
   for(const file of ['home.png','scan.png','review.png','settings.png'])fs.copyFileSync('docs/parent-screenshots/'+file,path.join(directory,'parent-screenshots',file));
@@ -77,6 +84,6 @@ if(command==='prepare'){
   const manifest=read(path.join(directory,'release.json'));const tested=read(evidence+'pages-local.json');assert.equal(tested.status,'PASS');assert.equal(tested.apk_sha256,approved.apk_sha256);assert.equal(manifest.sourceCommit,approved.source_commit);
   const actual=fs.readdirSync(directory,{recursive:true}).filter(name=>fs.statSync(path.join(directory,name)).isFile()).sort();assert.deepEqual(actual.map(name=>name.replaceAll('\\','/')).sort(),allowed);assert.deepEqual(actual,tested.files.map(file=>file.file).sort());for(const file of tested.files)assert.equal(hash(fs.readFileSync(path.join(directory,file.file))),file.sha256);
   run('git',['fetch','origin','gh-pages']);const parent=run('git',['rev-parse','origin/gh-pages']);const index=path.resolve('.local/parent-release.index');assert(!fs.existsSync(index));const env={...process.env,GIT_INDEX_FILE:index};let commit;
-  try{run('git',['read-tree',parent],{env});for(const file of actual){const blob=run('git',['hash-object','-w',path.join(directory,file)]);run('git',['update-index','--add','--cacheinfo',`100644,${blob},parent-beta/${file.replaceAll('\\','/')}`],{env});}const tree=run('git',['write-tree'],{env});commit=run('git',['commit-tree',tree,'-p',parent],{input:`publish: verified parent beta ${manifest.version}\n\nEvidence commit: ${run('git',['rev-parse','HEAD'])}\nAPK SHA256: ${approved.apk_sha256}\n`});run('git',['push','origin',`${commit}:refs/heads/gh-pages`]);}finally{if(fs.existsSync(index))fs.unlinkSync(index);}
+  try{run('git',['read-tree',parent],{env});const previous=run('git',['ls-tree','-r','--name-only',parent,'--','parent-beta/']).split('\n').filter(Boolean);for(const file of previous)run('git',['update-index','--force-remove','--',file],{env});for(const file of actual){const blob=run('git',['hash-object','-w',path.join(directory,file)]);run('git',['update-index','--add','--cacheinfo',`100644,${blob},parent-beta/${file.replaceAll('\\','/')}`],{env});}const tree=run('git',['write-tree'],{env});assert.deepEqual(run('git',['ls-tree','-r','--name-only',tree,'--','parent-beta/']).split('\n').filter(Boolean).sort(),allowed.map(file=>'parent-beta/'+file).sort());const changed=run('git',['diff-tree','--no-commit-id','--name-only','-r',parent,tree]).split('\n').filter(Boolean);assert(changed.every(file=>file.startsWith('parent-beta/')));commit=run('git',['commit-tree',tree,'-p',parent],{input:`publish: verified parent beta ${manifest.version}\n\nEvidence commit: ${run('git',['rev-parse','HEAD'])}\nAPK SHA256: ${approved.apk_sha256}\n`});run('git',['push','origin',`${commit}:refs/heads/gh-pages`]);}finally{if(fs.existsSync(index))fs.unlinkSync(index);}
   console.log(JSON.stringify({pagesCommit:commit,url:publicBase,apkSha256:approved.apk_sha256},null,2));
 }else throw new Error('Expected prepare, test, publish or verify');
