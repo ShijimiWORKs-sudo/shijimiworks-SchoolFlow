@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="4.49" timestamp="2026-12-11T06:47:54">
+    <testcase id="Corrupted encrypted storage fails closed without automatic reset" name="Corrupted encrypted storage fails closed without automatic reset" classname="Corrupted encrypted storage fails closed without automatic reset" file="tests/parent-mobile/corrupt-observe.yaml" time="4.476" timestamp="2026-12-11T06:47:54" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

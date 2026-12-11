@@ -75,6 +75,8 @@ TRACEABILITY.csvは原本traceability.csvのFR29件、BR36件、NFR25件、AT29�
 | D 家族カレンダー | CalendarContract/EventKit、最小payload、権限・同意・CAS | 重複・未知結果・権限拒否・変更/削除・登録先誤りを確認。本人Google共有/両OS/LINEは実機受入 |
 | E 一般保護者UI | parent-ui、手順書MD/PDF、任意アンケート | 合成資料のみの実画面を掲載し、専門操作を要求しない |
 | F 試験・Android | unit/native境界/実APKエミュレータ/既存P0回帰 | 署名releaseと試験ログを照合し、実資料投入の安全ゲートを判定 |
-| G iOS・Git | iOS counterpart、branch commit/push、最終報告 | Apple署名なしを仮値で補わず未ビルドと明記。mainにmergeしない |
+| G iOS・Git | iOS counterpart、branch commit/push、最終報告 | Apple署名なしを仮値で補わず、unsigned compile成功と署名/実機未確認を区別。mainにmergeしない |
 
 Google共有カレンダーが未設定のため、PARENT_CALENDAR_SETUP.md の作成・共有・承諾・両端末同期を本人が行う。アカウントのパスワード、実学校資料、児童名を開発者へ渡さない。必要な設定と実機確認だけを残し、実装可能な工程は継続する。
+
+2026-12-11追記：A〜Eの実装、Android署名APK、API30/36の合成資料全16フロー、iOS unsigned arm64 Simulator Release compileは完了。公開に使う最終証跡の照合と配布ページの確認を継続する。本人/テスターの実機、Google家族共有、LINE同期、Apple署名配布は未完了として分離する。

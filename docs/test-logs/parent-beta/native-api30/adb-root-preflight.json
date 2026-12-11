@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "rootConfirmed": true,
+  "history": [
+    {
+      "attempt": 1,
+      "stage": "verify-root",
+      "result": "root-confirmed"
+    }
+  ]
+}

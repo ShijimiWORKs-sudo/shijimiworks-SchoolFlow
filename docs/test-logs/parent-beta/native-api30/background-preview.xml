@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="17.043" timestamp="2026-12-11T06:41:29">
+    <testcase id="Open an original preview before independent background cleanup inspection" name="Open an original preview before independent background cleanup inspection" classname="Open an original preview before independent background cleanup inspection" file="tests/parent-mobile/background-preview.yaml" time="17.031" timestamp="2026-12-11T06:41:29" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

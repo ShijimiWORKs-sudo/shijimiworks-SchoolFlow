@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "syntheticSentinelMatches": 0,
+  "mlKitRegistrarFailureCount": 0,
+  "byteCount": 412553,
+  "lineCount": 4378,
+  "sha256": "385f1e0551604f453e3117d5ef4720ed1c84458ae8d2916ad97f420f2317a637",
+  "levelCounts": {
+    "V": 0,
+    "D": 1121,
+    "I": 863,
+    "W": 787,
+    "E": 13,
+    "F": 0,
+    "A": 0
+  },
+  "rawLogsStored": false,
+  "scope": "all logcat buffers/levels filtered to app UID since prelaunch clear; other UIDs excluded",
+  "continuousCapture": true,
+  "durationSeconds": 857.6,
+  "captureComplete": true,
+  "captureLimitExceeded": false,
+  "binaryFormatError": false,
+  "uidFilter": "logger_entry_v4 header UID in memory; no PID-only attribution",
+  "selectedRecordCount": 2967,
+  "discardedOtherUidRecordCount": 79478,
+  "prelaunchReady": true,
+  "diagnosticCategory": "none",
+  "readerExitCode": -15,
+  "diagnosticByteCount": 0,
+  "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "startupAttempts": [
+    {
+      "prelaunchReady": true,
+      "durationSeconds": 857.6,
+      "diagnosticCategory": "none",
+      "readerExitCode": -15,
+      "diagnosticByteCount": 0,
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "discardedAutomationLogs": [
+    {
+      "byteCount": 2063850,
+      "sha256": "66d074e2e5669bbf0571548257d6719a071545d2c060d991483ff4ede0d79f2e"
+    },
+    {
+      "byteCount": 828618,
+      "sha256": "fb9f8ad8724c8b8c47e6632456ad7d105802f87d6f834477e336f6d270212700"
+    },
+    {
+      "byteCount": 1215009,
+      "sha256": "bb271b0b73d93a796dc3ad29e6d35bbf5858ca4adedf482411a7c454ee1f27f4"
+    },
+    {
+      "byteCount": 1304689,
+      "sha256": "cd949c2bd886e9d99339615bde4e623b98e68a31ca30bbe0368722e6dcdabd46"
+    },
+    {
+      "byteCount": 1138754,
+      "sha256": "068b39cddcf81ffd9cd1ec22435302b755f3cf1282dbfc99d315cf36c506dd5c"
+    },
+    {
+      "byteCount": 2264346,
+      "sha256": "37d3959d6548474d574215dae3091ea0825a666d61748aafbf5566e3518d8012"
+    },
+    {
+      "byteCount": 2130871,
+      "sha256": "2f74597cd3f7f85824d7a87a5fdf13832efab2d305c5f67826581e14983cce12"
+    },
+    {
+      "byteCount": 126373,
+      "sha256": "aba56e00f61b1a40e5c9cee0ce076c03b4423613ee23a185b649c886412d1f95"
+    },
+    {
+      "byteCount": 2004380,
+      "sha256": "228081821331324bfe0671cb9a6ab217ef0e08415860c6589029f8927ddead5d"
+    },
+    {
+      "byteCount": 110121,
+      "sha256": "799acbf2507bf8b2475e0688a2d4a80f80ae612e4cd51e92b7481f61dec340fa"
+    },
+    {
+      "byteCount": 135441,
+      "sha256": "471d76e18c445bb2938adde3a316cc6d1e3481d28520af6d3b32ec8e17093aab"
+    },
+    {
+      "byteCount": 2146427,
+      "sha256": "a6eff5d6096ba498ce915c24ccd593d030cb1ab3d3fc871a74ee87e27579165c"
+    },
+    {
+      "byteCount": 1250162,
+      "sha256": "5da0874f62ae8ed0bce562edef652bf1bd4f59f72b7874f5f326728cd719082a"
+    },
+    {
+      "byteCount": 2025980,
+      "sha256": "8f2f3dfaa2ad019dba26da08a3f9cd5014150c9b12eab12d2a428a2439b37670"
+    },
+    {
+      "byteCount": 1832586,
+      "sha256": "742e8e2c7092ec99cd8e0e0addcf0db5e4fed4db357dd4a6bcc6fb50ce1cbe9b"
+    },
+    {
+      "byteCount": 2000857,
+      "sha256": "774460ab1545152b51727215f617c5787d8e7a5275f137ba3dcb710d9b3d81df"
+    }
+  ]
+}

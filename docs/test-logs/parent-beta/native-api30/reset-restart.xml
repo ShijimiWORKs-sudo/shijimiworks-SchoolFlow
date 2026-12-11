@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="4.071" timestamp="2026-12-11T06:48:20">
+    <testcase id="Explicit native reset recovers at onboarding after process restart" name="Explicit native reset recovers at onboarding after process restart" classname="Explicit native reset recovers at onboarding after process restart" file="tests/parent-mobile/reset-restart.yaml" time="4.054" timestamp="2026-12-11T06:48:20" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

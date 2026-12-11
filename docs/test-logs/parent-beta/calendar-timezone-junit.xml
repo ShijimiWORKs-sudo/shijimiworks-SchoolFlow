@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="jp.shijimiworks.schoolflow.calendar.CalendarTimeZoneIdsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-11T05:48:49.861Z" hostname="ip-10-0-129-55" time="0.024">
+  <properties/>
+  <testcase name="requiredCalendarZonesAreSupported" classname="jp.shijimiworks.schoolflow.calendar.CalendarTimeZoneIdsTest" time="0.015"/>
+  <testcase name="emptyWhitespaceControlAndOversizedValuesAreRejected" classname="jp.shijimiworks.schoolflow.calendar.CalendarTimeZoneIdsTest" time="0.006"/>
+  <testcase name="unknownIdsAreRejectedInsteadOfBecomingGmt" classname="jp.shijimiworks.schoolflow.calendar.CalendarTimeZoneIdsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

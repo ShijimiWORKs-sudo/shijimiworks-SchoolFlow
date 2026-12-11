@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="41.378" timestamp="2026-12-11T06:37:09">
+    <testcase id="Synthetic local calendar creation and native registration" name="Synthetic local calendar creation and native registration" classname="Synthetic local calendar creation and native registration" file="tests/parent-mobile/calendar-create.yaml" time="41.362" timestamp="2026-12-11T06:37:09" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

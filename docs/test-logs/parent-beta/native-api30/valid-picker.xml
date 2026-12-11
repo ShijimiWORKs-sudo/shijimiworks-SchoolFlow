@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="68.614" timestamp="2026-12-11T06:43:33">
+    <testcase id="Valid local JPEG and PDF use the system provider and real native OCR" name="Valid local JPEG and PDF use the system provider and real native OCR" classname="Valid local JPEG and PDF use the system provider and real native OCR" file="tests/parent-mobile/valid-picker.yaml" time="68.585" timestamp="2026-12-11T06:43:33" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

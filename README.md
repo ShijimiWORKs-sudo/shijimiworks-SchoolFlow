@@ -1,10 +1,20 @@
 # SchoolFlow
 
-学校からのお知らせを取り込み、根拠を見ながら本人が修正・選択して、家庭の予定・対応事項へ登録する招待制スマホWeb版です。今回の対象はP0（DD-19の01〜05）です。
+学校からのお知らせを取り込み、根拠を見ながら本人が修正・確認し、家庭の予定・対応事項へ整理するSchoolFlowです。
+
+## 保護者向けAndroidテスト版
+
+`work/schoolflow-parent-beta` で、端末内の撮影・画像/PDF取込、日本語ML Kitによる文字認識、端末内解析、暗号化保存、確認済み予定のOSカレンダー登録を実装しています。P0のクラウド経路から独立し、資料を外部OCR/AIへ送信しません。Android v0.2.0 / build 3の署名付きAPKは開発PCなしで起動できます。
+
+[ビルド・配布判定](docs/PARENT_BETA_BUILD_REPORT.md)、[試験結果とログ](docs/PARENT_BETA_TEST_RESULTS.md)、[保護者向け手順書](docs/PARENT_TEST_GUIDE.md)、[共有カレンダーの準備](docs/PARENT_CALENDAR_SETUP.md)、[アンケート](docs/PARENT_TEST_QUESTIONNAIRE.md)を参照してください。実機の機種/OS、Google家族共有、LINE反映は未確認です。iOSは署名なしコンパイル成功、署名済み配布は未実施です。
+
+## 既存P0・合成資料専用の確認版
+
+以下は招待制スマホWeb P0（DD-19の01〜05）と前工程の合成資料専用モバイル版の説明です。
 
 `work/schoolflow-mobile-preview` では、P0を引き継ぐExpoの**合成サンプル専用モバイル確認版**を `apps/mobile` に追加しています。端末内デモはP0のAPI/DBに接続しません。Android・iPhoneの成果物と未完了条件は [モバイルビルド報告](docs/MOBILE_BUILD_REPORT.md)、本人の導入は [モバイル導入手順](docs/MOBILE_INSTALL.md) を参照してください。
 
-**現在確認できるのは、合成資料を使うローカル経路です。実サービスとの接続、実OCR精度、20家庭の需要検証は未実施です。** ローカル解析は同梱fixtureのSHA-256一致を必須とし、任意資料を解析したように固定結果を返しません。
+**P0・旧確認版で現在確認できるのは、合成資料を使うローカル経路です。実サービスとの接続、実OCR精度、20家庭の需要検証は未実施です。** ローカル解析は同梱fixtureのSHA-256一致を必須とし、任意資料を解析したように固定結果を返しません。
 
 Android確認版 build 2は [導入ページ](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/) からAPKを取得します。[コードレビューと検証ログ](docs/validation/2026-12-11/REVIEW.md)、[公開手順・検証範囲](docs/MOBILE_PAGES_RELEASE.md) を保存しています。本人の物理端末は未確認です。
 

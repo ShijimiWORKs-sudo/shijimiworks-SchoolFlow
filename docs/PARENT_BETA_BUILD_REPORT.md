@@ -1,55 +1,71 @@
 # 保護者向け端末内テスト版 ビルド報告
 
-更新日：2026-12-11。初回署名APKの実行試験でOCR初期化不良を検出し、修正版を生成中。実資料テスターへの配布開始前。
+更新日：2026-12-11（日本時間）。署名付きAndroid APKは完成。全工程の最終実行試験中で、実資料テスターへの配布はまだ開始していない。
+
+## Android成果物
 
 | 項目 | 内容 |
 |---|---|
-| ブランチ | work/schoolflow-parent-beta |
-| Android package | jp.shijimiworks.schoolflow.preview |
-| バージョン | 0.2.0 / versionCode 3 |
-| 対応ABI | arm64-v8a / x86_64（64bit Android） |
-| 実行 | standalone release。Metro/PC/通常DB/APIに依存しない |
-| OCR | 日本語ML Kit 16.0.1をnative APKに同梱 |
-| 保存 | アプリ専用領域・AES-GCM・Android Keystore、backup/端末移行除外 |
-| 共有 | 本人が選んだ端末の書込可能カレンダー。最小payloadと別途同意 |
-| iPhone | Vision/PDFKit/EventKit/Keychainソースあり。署名なしSimulator Releaseコンパイル成功。署名ビルド/本人実機は未確認 |
+| ブランチ | work/schoolflow-parent-beta（mainへmergeしない） |
+| APKの実装ソース | c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88 |
+| 完成ビルド | [run 48722927172](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48722927172) 成功 |
+| package / version | jp.shijimiworks.schoolflow.preview / 0.2.0 / versionCode 3 |
+| ファイル | SchoolFlow-parent-beta.apk、69,274,138 bytes（約69.3 MB） |
+| 対応 | Android 7.0以降、arm64-v8a / x86_64。32bit専用端末は対象外 |
+| 起動 | standalone release。Metro・PC・通常DB/APIは不要 |
+| APK SHA256 | 937aec51e4e7aaf881f8b8117ca4cdd2ad16705bb34de73ec52d50b830626f0b |
+| 署名証明書SHA256 | bea92b17b199504f27f25a1f7772bafbad33acbae24ecb1aa546b0f6a34a869c |
+| 配布先 | 公開ゲートの合格後、GitHub Pagesのparent-beta配下へ掲載する |
 
-## ビルド履歴
+[完成APK検査](test-logs/parent-beta/apk-verification.json)で、同梱Hermes、2 ABI、6合成試料、日本語モデル5部品、ML Kit registrarのpublic引数なしconstructor実体、通信権限不在、backup/cloud/D2D除外、非公開カメラ、隔離PDF処理、署名を照合した。ダウンロード後のSHA256も一致。実行試験はこのAPKを固定して行い、後続の試験・説明書コミットによるアプリソース差分がないことを確認する。
 
-- checkpoint `5189671`：native module導入。GitHub Actions run `48710776299` は最低OS設定の不整合で失敗。一般配布していない。
-- checkpoint `6ce7548`：保護者UI・原文確認・保存・カレンダー確認を接続。run `48712267240` でnative compile/assembleRelease成功。後続shell引数の改行不具合でAPK回収が失敗し、手順を修正した。
+## 実装した機能
 
-最終APKの取得先・SHA256・署名・対象コミット・エミュレータ試験は完成後にここへ追記する。既存GitHub Pagesの合成資料専用APKを、今回の実資料対応APKと案内しない。
+Androidの端末内撮影、JPEG/PNG・PDFの取込、対象ページ選択、回転・切抜き・傾き調整、日本語文字認識、根拠付き抽出、訂正・確認保存、再起動保持、原本/文章削除、項目削除、初期化を実装した。読み取りは日本語ML Kit 16.0.1の同梱モデル、文章解析は和暦・日付・曜日・時間・期限・金額・持ち物・場所・条件を扱う端末内規則。年不明・曜日矛盾を保護者の確認なしに確定しない。
 
-## 家族共有を始める前の本人操作
+原本・文章・修正履歴・確定項目・設定はアプリ専用領域のAES-GCMとAndroid Keystoreで保護する。バックアップ/端末移行を除外し、カメラ画像をギャラリーへ自動保存しない。外部OCR/AI/DBや独自サーバーへ資料を送る経路はない。処理中の一時平文と表示画像は専用領域で扱い、処理終了・バックグラウンド移行・次回起動時に回収する。詳しい適用範囲は [個人情報保護設計](LOCAL_DATA_PRIVACY.md) を参照。
 
-AndroidとiPhoneは用意済み、共有カレンダーは未設定。[Google共有カレンダーの準備手順](PARENT_CALENDAR_SETUP.md) に沿って家族用カレンダーを作り、相手に予定変更権限を付け、招待承諾・両端末同期を確認する。それぞれのLINEで外部カレンダー表示を設定する。LINEトークルームの共有カレンダーへの直接登録ではない。
+カレンダーはAndroid CalendarContract / iOS EventKitを使う。本人が選んだ書込可能な登録先へ、確認済み予定名・日時・終日指定と、明示選択した場所/補足だけを渡す。一括登録、重複候補、結果不明、更新/削除前の外部変更照合、権限拒否、登録先変更、連携解除を実装。OS登録画面とICSは代替手段であり、家族同期成功とは扱わない。
 
-## 成果物と検証
+一般保護者向けUI、合成資料による実画面入り12節の説明書、9項目の5段階評価と6自由記述の任意アンケートを用意した。アンケートは自動送信しない。
 
-[保護者向け手順書](PARENT_TEST_GUIDE.md)、[アンケート](PARENT_TEST_QUESTIONNAIRE.md)、[開発者試験結果](PARENT_BETA_TEST_RESULTS.md)、[個人情報保護](LOCAL_DATA_PRIVACY.md)、[OCR設計](LOCAL_OCR_DESIGN.md)、[カレンダー調査](CALENDAR_INTEGRATION_RESEARCH.md)、[カレンダー設計](CALENDAR_INTEGRATION_DESIGN.md)を参照。実資料・児童名・学校名を開発者へ提出する必要はない。
+## 試験結果と範囲
 
-新規有料契約、ストア一般公開、mainへのmergeは行わない。検証ログを保存した後に作業ブランチへcommit/pushする。
+[開発者試験結果](PARENT_BETA_TEST_RESULTS.md) と `test-logs/parent-beta/` に記録を保存する。Windowsの既存回帰 [run 48722927327](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48722927327) は成功。モバイル純粋ロジック90件、native境界/検証器19件、JVM時刻検証3件も成功した。Linux CIの純粋ロジックは89件成功・Windows専用画像再生成1件skip。
 
-- checkpoint `4651256`：Android run `48714096022` はAPK生成成功後、最適化されたXMLパスを検査器が解決できず停止。モデル・権限等の先行検査は成功したが、総合PASS/配布可能とは扱わない。resource tableから実パスを解決して全設定を検査するよう修正した。iOS run `48714096094` はSwiftのCFDictionary明示変換不足で停止し、型変換を修正した。
+Android API30/36で、初回機内モード、文字認識・訂正保存、カレンダー登録/更新/削除、画像品質、異常入力、ローカルファイル選択、撮影、オンライン通信、文字拡大、削除、破損復旧、初期化を同一APKで検査中。両OSの全16フロー・継続ログ・通信counter・保管領域の検査が揃うまで配布判定を行わない。
 
-## 初回の候補APK（実行試験で不合格・配布しない）
+本人のAndroid/iPhone実機、Google共有カレンダーの端末間同期、LINE表示、実学校プリントの精度・処理時間、一般保護者の10〜15分テスト、物理端末のbackup/restore/移行は未実施。API24端末とarm64実機での実行も未確認。エミュレータ・設定検査の結果をこれらの成功へ置き換えない。
 
-Android build run [48716333346](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48716333346) は成功。ビルド元は `3a7dca82e7ce9a5b8d97a7d31d6444581bf0b058`。
+## iPhone
 
-- ファイル：SchoolFlow-parent-beta.apk
-- サイズ：69,272,594 bytes（約69.3 MB）
-- SHA256：`99693292afde9596550cafa8e3f48d43f3fcc69c88fbf43f239de2b6e2a33a3b`
-- 署名証明書SHA256：`bea92b17b199504f27f25a1f7772bafbad33acbae24ecb1aa546b0f6a34a869c`
-- 検証：同梱Hermes、2ABI、6合成試料、5日本語モデル部品、通信権限不在、バックアップ両方式除外、非公開Camera/隔離PDF、署名がPASS。
-- ダウンロード後のローカルSHA256も一致。検証JSONは [apk-verification.json](test-logs/parent-beta/apk-verification.json)。これは実行試験の代用ではない。
+Vision/PDFKit/EventKit/Keychainの実装を用意し、[run 48716333372](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48716333372) でunsigned arm64 Simulator Releaseコンパイル成功（source 3a7dca82e7ce9a5b8d97a7d31d6444581bf0b058、Xcode 26.4.1 / 17E202）。その後のiOS nativeソース変更はない。JS出力とnative compileはiPhone実行試験の代わりにはしない。
 
-## iOSのコンパイル証拠
+Apple署名資格・配布profileを利用できていないため、署名済みIPAは作成・配布していない。iOSファイル選択はクラウド自動取得を避けるため停止している。実機撮影、OCR、Keychain、カレンダー操作は未確認。Androidで登録した家族用Googleカレンダーの予定をiPhoneで見る準備は、iPhone版SchoolFlowの配布とは独立して進められる。
 
-[iOS compile run 48716333372](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48716333372) で同コミットのRelease arm64 Simulatorコンパイルが成功。Xcode 26.4.1 / build 17E202。Apple署名資格を利用せず、iPhone用IPAは作成・配布していない。実機撮影・日本語OCR・鍵庫・OSカレンダーの実行結果とは区別する。
+## 家族共有を始める準備
 
-## 実行試験後の修正
+AndroidとiPhoneを使う予定だが、Google共有カレンダーは未設定。Androidテストは別の人へ依頼するため機種・OS版は不明であり、最新OSと断定しない。[共有カレンダーの準備手順](PARENT_CALENDAR_SETUP.md)に沿って、別々のGoogleアカウントを使って家族用カレンダーを作成・共有し、相手の招待承諾と両端末の同期を確認する。それぞれのLINEで外部カレンダー表示を設定する。LINEトークルームの共有カレンダーへの直接登録ではなく、公開APIによる直接連携は採用していない。
 
-API30/36の両環境で、ML Kitの初期化に必要なconstructorがR8最適化で削除されたことを確認。consumer rulesの明示保持と、完成APKのDEXにpublic引数なしconstructorの実体があることを確認する検査を追加した。旧APKは新検査で拒否される。
+まず架空の予定で両方向の追加・変更・削除を確認する。パスワードや実プリントを開発者へ送る必要はない。本人操作が必要なのは、アカウント/共有設定と実機での確認である。
 
-`b3832f8` のビルドは、追加UIレビュー修正を含む `cb1b873` を優先するため途中停止した。`cb1b873` のbuild run `48719796415` を最終候補として検査する。
+## 保護者向け成果物
+
+- [画面付きの使い方](PARENT_TEST_GUIDE.md) / [PDF](PARENT_TEST_GUIDE.pdf)
+- [感想・評価](PARENT_TEST_QUESTIONNAIRE.md)
+- [共有カレンダーの準備](PARENT_CALENDAR_SETUP.md)
+- [OCR設計](LOCAL_OCR_DESIGN.md) / [カレンダー公式調査](CALENDAR_INTEGRATION_RESEARCH.md) / [連携設計](CALENDAR_INTEGRATION_DESIGN.md)
+
+## 不具合修正・試験修正の記録
+
+初回APK（source 3a7dca82、build 48716333346）は生成できたが、実行run 48717711977でML Kit初期化に失敗した。R8がreflection用constructorを除去していたため明示保持し、旧不良APKを拒否するDEX検査を追加した。一般配布していない。
+
+source cb1b873のrun 48721027358では、両APIで実文字認識とカレンダー操作に成功。画像補正中の待機表示の高さが変わり操作位置が移動したため、最終候補c9442e3では高さを固定した。API24で利用できないZoneId依存も既知TimeZone ID検証へ変更し、JVM試験を追加した。
+
+その後の停止は、起動前ADB切断、API30のlogcat --uid非対応、DocumentsUIの繰返し選択、130%文字サイズのスクロール不足に分けて記録した。APKを変更せず試験手順を修正し、最初から再試験する。監視開始後の切断や未到達工程を合格扱いにはしない。
+
+先行buildの最低OS不整合、Swift型変換、成果物回収、最適化XMLの検査器不整合、Maven取得429もログに保持した。署名変更・R8無効化・必須試験の削除によって回避していない。
+
+## Git・公開順序
+
+検証ログと成果物情報を指定フォルダへ保存し、作業ブランチへcommit/pushした後、検査済みAPKと説明書だけをGitHub Pagesのparent-beta配下へ公開する。既存ルートの合成資料デモは保持する。公開後にダウンロードしたAPKのSHA256を再確認し、その記録もcommit/pushする。新規有料契約、ストア一般公開、mainへのmergeは行わない。

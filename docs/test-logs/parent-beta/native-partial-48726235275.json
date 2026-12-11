@@ -1,0 +1,158 @@
+{
+  "status": "PARTIAL_NOT_RELEASE_APPROVAL",
+  "nativeRun": 48726235275,
+  "androidApi": 30,
+  "provenance": {
+    "buildRun": 48722927172,
+    "apkSourceCommit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
+    "testCommit": "85c695c8892dcafb4fd25612c6a7f2a12f8aec26",
+    "applicationSourceIdentical": true,
+    "probeOnly": false,
+    "physicalDeviceTested": false,
+    "googleSyncTested": false
+  },
+  "flows": {
+    "background-preview": {
+      "passed": true,
+      "sha256": "53194f8df4be1a6f96329b8b19316ace553c66b81444c00747ee89ee4e0c8c87"
+    },
+    "calendar-create": {
+      "passed": true,
+      "sha256": "d9dbbced5ccfd00ae040f9cb8343176cbdc3b9c79258581fcfb7def802b30e7c"
+    },
+    "calendar-delete": {
+      "passed": true,
+      "sha256": "634aee6d4dcd9c0d1d381b5334755da24683457e1b966cb2b66ee4f7a1be19e7"
+    },
+    "calendar-update": {
+      "passed": true,
+      "sha256": "8d50275153df4f19ec562fdbfacd4e23365a88796f14f694ea386333dc8baa82"
+    },
+    "camera": {
+      "passed": true,
+      "sha256": "8bc2d5fbc0c56b7a0fd76c9a6aedd3f62673f233b1cf9a9c647cecf6f77cea53"
+    },
+    "invalid-input": {
+      "passed": true,
+      "sha256": "2635b34953636694671366b898c214612244f54b84927e8004fb2929376bafa4"
+    },
+    "large-text": {
+      "passed": false,
+      "sha256": "37be489c4589f4c460bfa42e30624db462789fdbcd367e1a36e5f1f585c9c622"
+    },
+    "offline": {
+      "passed": true,
+      "sha256": "75c884d10e76ea2269ea654d38499c632577d71d492c482693a70bcdc43550f8"
+    },
+    "online": {
+      "passed": true,
+      "sha256": "21c1fa31d76b2bf1269250919e528619e52f1693759f9c7c29c584d7d3dfd11d"
+    },
+    "quality": {
+      "passed": true,
+      "sha256": "8ee5375fe2d66b8f0699d63a00aed4b1759d763062b1e6aec6d24fc88f2f46e4"
+    },
+    "valid-picker": {
+      "passed": true,
+      "sha256": "8e4d89e6f688d46a79a9b34b13f9a0e4a7ed7f68f75f4703df9e0053e8a4e136"
+    }
+  },
+  "logAudit": {
+    "status": "PASS",
+    "syntheticSentinelMatches": 0,
+    "mlKitRegistrarFailureCount": 0,
+    "byteCount": 363041,
+    "lineCount": 3722,
+    "sha256": "3ad73b1244136afacfdf4a69e7b0682fb256600406e08c0162af1620af51a8e7",
+    "levelCounts": {
+      "V": 0,
+      "D": 915,
+      "I": 795,
+      "W": 626,
+      "E": 13,
+      "F": 0,
+      "A": 0
+    },
+    "rawLogsStored": false,
+    "scope": "all logcat buffers/levels filtered to app UID since prelaunch clear; other UIDs excluded",
+    "continuousCapture": true,
+    "durationSeconds": 789.3,
+    "captureComplete": true,
+    "captureLimitExceeded": false,
+    "binaryFormatError": false,
+    "uidFilter": "logger_entry_v4 header UID in memory; no PID-only attribution",
+    "selectedRecordCount": 2508,
+    "discardedOtherUidRecordCount": 86629,
+    "prelaunchReady": true,
+    "diagnosticCategory": "none",
+    "readerExitCode": -15,
+    "diagnosticByteCount": 0,
+    "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "startupAttempts": [
+      {
+        "prelaunchReady": true,
+        "durationSeconds": 789.3,
+        "diagnosticCategory": "none",
+        "readerExitCode": -15,
+        "diagnosticByteCount": 0,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "discardedAutomationLogs": [
+      {
+        "byteCount": 2153234,
+        "sha256": "306af101919a864b696208e3ca5aaf9343a0315e4b1b66e47655a094155378d8"
+      },
+      {
+        "byteCount": 2061640,
+        "sha256": "12143f8a8407731b02bb451e854a0d3f3af952c80e190bfbb644fbaa038c3bf4"
+      },
+      {
+        "byteCount": 853207,
+        "sha256": "949400501b1fa3b7e7b5eefb35b4ce91f7c05ebd5efd747c516127186868c717"
+      },
+      {
+        "byteCount": 2165019,
+        "sha256": "2e1db0820e605460b31a162425989fe2e0f6a41aa331b9e87ee78bcdc9bf19d9"
+      },
+      {
+        "byteCount": 1178405,
+        "sha256": "5a3befa8c4fab49e238923e96f4cc4432c0dbf519e84381b841337021412848d"
+      },
+      {
+        "byteCount": 2127253,
+        "sha256": "76bd5bfe0c1a0475df56e79e1481f4878471476e3b8b9f7cb0fbf582201c4345"
+      },
+      {
+        "byteCount": 1183504,
+        "sha256": "57a315a367620639c417d9de9ee8720400a67cea57baaeddd0056618543dd9e9"
+      },
+      {
+        "byteCount": 2220906,
+        "sha256": "f6eb8a2ddcf6734c301527e7f48b8a3345410a2f1b4d1f13522ba0f54cbbfef3"
+      },
+      {
+        "byteCount": 1321549,
+        "sha256": "30c756294d6f62c86a7977b2f9077c47e872faaec19f90dbf2128bfaf4e262e8"
+      },
+      {
+        "byteCount": 2155476,
+        "sha256": "678fca2d645322c459c8d1d798c0e7aefff39eaabf9e057dac29d4e4a349e671"
+      },
+      {
+        "byteCount": 1997542,
+        "sha256": "ee0da2a5b84e1ff371668b73bc52126f2562028a35d2b16a5afc3a0fec875bec"
+      }
+    ]
+  },
+  "galleryBeforeAfterEqual": true,
+  "failure": "Large text: heading was visible but OCR paragraph was below viewport; test now scrolls to paragraph itself.",
+  "notReached": [
+    "network counter final collection",
+    "original/item deletion",
+    "corrupt storage recovery",
+    "reset/restart"
+  ],
+  "applicationChangeRequired": false,
+  "physicalDeviceTested": false
+}

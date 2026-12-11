@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "status": "PASS",
-  "source_commit": "3a7dca82e7ce9a5b8d97a7d31d6444581bf0b058",
+  "source_commit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
   "source_commit_provenance": "Caller-supplied CI checkout commit; APK bytes alone do not attest source",
   "runtime_ocr_and_network_observation": "not tested by this static artifact verifier",
   "checks": [
     {
-      "name": "hermes_arm64_six_fixtures_and_japanese_model",
+      "name": "hermes_arm64_six_fixtures_japanese_model_and_registrars",
       "status": "PASS"
     },
     {
@@ -19,8 +19,8 @@
     }
   ],
   "apk_name": "SchoolFlow-parent-beta.apk",
-  "apk_size_bytes": 69272594,
-  "apk_sha256": "99693292afde9596550cafa8e3f48d43f3fcc69c88fbf43f239de2b6e2a33a3b",
+  "apk_size_bytes": 69274138,
+  "apk_sha256": "937aec51e4e7aaf881f8b8117ca4cdd2ad16705bb34de73ec52d50b830626f0b",
   "embedded_bundle": "assets/index.android.bundle",
   "hermes_bytecode_version": 99,
   "abi": [
@@ -75,6 +75,7 @@
   "zip_crc": "verified",
   "bundled_japanese_model": "com.google.mlkit:text-recognition-japanese:16.0.1",
   "verified_model_components": 5,
+  "verified_mlkit_registrar_constructors": 3,
   "package": "jp.shijimiworks.schoolflow.preview",
   "version_name": "0.2.0",
   "version_code": 3,

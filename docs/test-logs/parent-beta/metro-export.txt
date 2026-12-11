@@ -1,3 +1,7 @@
+Final app source: c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88
+Test/docs HEAD: 887e214f5429226407ba3728cbea63b85b7c7a03
+Date: 2026-12-11 (Asia/Tokyo)
+Both source-map checks PASS; this is not device execution.
 
 > schoolflow@0.1.0 mobile:export
 > npm -w @schoolflow/mobile run export:android && npm -w @schoolflow/mobile run export:ios && tsx scripts/check-mobile-bundles.ts
@@ -9,14 +13,14 @@
 Expo Autolinking module resolution enabled
 Starting Metro Bundler
 
-| (node:24184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (node:22908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 | (Use `node --trace-warnings ...` to show where the warning was created)
-Android Bundled 7523ms apps\mobile\index.ts (743 modules)
+Android Bundled 7063ms apps\mobile\index.ts (743 modules)
 Creating asset map
 
 › android bundles (2):
-_expo/static/js/android/index-1873d287771686b2f0b1ef1076ac0a0f.hbc (2MB)
-_expo/static/js/android/index-1873d287771686b2f0b1ef1076ac0a0f.hbc.map (5.2MB)
+_expo/static/js/android/index-602349b73a7198d77ad6412d9b200499.hbc (2MB)
+_expo/static/js/android/index-602349b73a7198d77ad6412d9b200499.hbc.map (5.2MB)
 
 › Files (2):
 assetmap.json (2B)
@@ -30,14 +34,14 @@ Exported: ../../.local/mobile-export/android
 Expo Autolinking module resolution enabled
 Starting Metro Bundler
 
-| (node:21480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (node:21696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 | (Use `node --trace-warnings ...` to show where the warning was created)
-iOS Bundled 7191ms apps\mobile\index.ts (745 modules)
+iOS Bundled 7075ms apps\mobile\index.ts (745 modules)
 Creating asset map
 
 › ios bundles (2):
-_expo/static/js/ios/index-02b5838db9cbd138b66579238be7581e.hbc (2MB)
-_expo/static/js/ios/index-02b5838db9cbd138b66579238be7581e.hbc.map (5.2MB)
+_expo/static/js/ios/index-b9b898f8b39f168da5a00d648fdf7b5b.hbc (2MB)
+_expo/static/js/ios/index-b9b898f8b39f168da5a00d648fdf7b5b.hbc.map (5.2MB)
 
 › Files (2):
 assetmap.json (2B)

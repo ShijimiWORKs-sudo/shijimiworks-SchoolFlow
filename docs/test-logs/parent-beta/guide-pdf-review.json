@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "document": "docs/PARENT_TEST_GUIDE.pdf",
+  "sha256": "78c1237bab6e6ade9371a563413ece8e036eac4725561752a8f5e4652bb98559",
+  "pages": 7,
+  "allPagesVisuallyReviewed": true,
+  "renderEngine": "PyMuPDF with embedded Meiryo TrueType",
+  "review": "All 7 final pages visually reviewed. Page 5 rechecked after moving the handoff explanation; page 2 rechecked after adding the explicit corruption-reset restart step. All unchanged pages confirmed pixel-identical. No clipped text, broken glyphs, overlap, or trailing orphan page.",
+  "clickableLinks": 4,
+  "screenshots": "Four actual final-APK synthetic screenshots; provenance in guide-screenshots.json",
+  "pagePngSha256": {
+    "1": "bbd3391d64c2d59b670197ea0e4ca79655ae5de3109e61cee182357194f92b3c",
+    "2": "0e4330d382cacacdba9221a277b3c04c298244e843e11467ec8bc6336c0f357a",
+    "3": "514c32b5cb586c6507e4ec4dec195dd8c5d881776924cd98ec350ba3ae938fbb",
+    "4": "02f249510f356e4f00bb43bf51f18c6e8795d69cce631e23d1613e56995141dd",
+    "5": "e12b14d15a02aed461884bfe9e9d21e0fabccf6ea1d1903eec79469025c97466",
+    "6": "23290bfe21590443fe3cfde90eb1adb19f1b6a860d4e57e6792cac18e1a336a6",
+    "7": "6a495b883b30adbbb3f46f32065a8932273c4713489cd2b5ff5707078d5d28ef"
+  },
+  "markdownNormalizedSha256": "cbe1426e90f34b127d27b459aebd37a98b2fca7e2c578440076ce5a39045fe77"
+}

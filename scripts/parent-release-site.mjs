@@ -55,6 +55,14 @@ if(command==='prepare'){
   const apk=fs.readFileSync(path.join(artifact,'SchoolFlow-parent-beta.apk'));
   assert.equal(verification.status,'PASS');assert.equal(verification.source_commit,approved.source_commit);
   assert.equal(hash(apk),verification.apk_sha256);assert.equal(hash(apk),approved.apk_sha256);
+  const pdfReview=read(evidence+'guide-pdf-review.json');
+  assert.equal(pdfReview.status,'PASS');assert.equal(pdfReview.allPagesVisuallyReviewed,true);
+  assert.equal(hash(fs.readFileSync('docs/PARENT_TEST_GUIDE.pdf')),pdfReview.sha256);
+  assert.equal(hash(fs.readFileSync('docs/PARENT_TEST_GUIDE.md','utf8').replaceAll('\r\n','\n')),pdfReview.markdownNormalizedSha256);
+  const pictures=read(evidence+'guide-screenshots.json');
+  assert.equal(pictures.sourceCommit,approved.source_commit);assert.equal(pictures.syntheticOnly,true);
+  for(const name of ['home.png','scan.png','review.png','settings.png'])
+    assert.equal(hash(fs.readFileSync('docs/parent-screenshots/'+name)),pictures.screenshots.find(item=>item.name===name)?.sha256);
   fs.mkdirSync(directory,{recursive:true});fs.mkdirSync(path.join(directory,'parent-screenshots'),{recursive:true});
   fs.writeFileSync(path.join(directory,'SchoolFlow-parent-beta.apk'),apk);
   for(const [source,destination] of Object.entries(mappings)){

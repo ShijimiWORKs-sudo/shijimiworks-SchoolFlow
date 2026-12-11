@@ -1,0 +1,95 @@
+{
+  "status": "TEST_SCROLL_FAILURE_NOT_RELEASE_APPROVAL",
+  "nativeRun": 48728917885,
+  "workflowAttempt": 2,
+  "androidApi": 36,
+  "provenance": {
+    "buildRun": 48722927172,
+    "apkSourceCommit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
+    "testCommit": "c0dc5f9edc7ace29a2b16fff04070cfa83606b64",
+    "workflowAttempt": 2,
+    "nativeRun": 48728917885,
+    "androidApi": 36,
+    "applicationSourceIdentical": true,
+    "probeOnly": false,
+    "physicalDeviceTested": false,
+    "googleSyncTested": false,
+    "installedApkSha256": "937aec51e4e7aaf881f8b8117ca4cdd2ad16705bb34de73ec52d50b830626f0b"
+  },
+  "failure": "Invalid MediaBox was rejected and read button was disabled; test then tapped cancellation without independently scrolling to that next control. Read button was at viewport bottom (y2195-2334), cancellation below viewport.",
+  "screenshotProtection": "Picked-file screen was black under FLAG_SECURE; accessibility hierarchy showed the app controls. Protection was not disabled.",
+  "logAudit": {
+    "status": "PASS",
+    "syntheticSentinelMatches": 0,
+    "mlKitRegistrarFailureCount": 0,
+    "byteCount": 213812,
+    "lineCount": 2429,
+    "sha256": "14fe34c3997d4e1e601ae21dad7d96317cc92825bb5eefa90b676a1ff0527204",
+    "levelCounts": {
+      "V": 77,
+      "D": 549,
+      "I": 537,
+      "W": 532,
+      "E": 22,
+      "F": 0,
+      "A": 0
+    },
+    "rawLogsStored": false,
+    "scope": "all logcat buffers/levels filtered to app UID since prelaunch clear; other UIDs excluded",
+    "continuousCapture": true,
+    "durationSeconds": 668.8,
+    "captureComplete": true,
+    "captureLimitExceeded": false,
+    "binaryFormatError": false,
+    "uidFilter": "logger_entry_v4 header UID in memory; no PID-only attribution",
+    "selectedRecordCount": 1904,
+    "discardedOtherUidRecordCount": 73008,
+    "prelaunchReady": true,
+    "diagnosticCategory": "none",
+    "readerExitCode": -15,
+    "diagnosticByteCount": 0,
+    "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "startupAttempts": [
+      {
+        "prelaunchReady": true,
+        "durationSeconds": 668.8,
+        "diagnosticCategory": "none",
+        "readerExitCode": -15,
+        "diagnosticByteCount": 0,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "discardedAutomationLogs": [
+      {
+        "byteCount": 8654849,
+        "sha256": "4a24f25c1db22fa928d1ad31b9afaa1df2f17d90e85e6ac2c7dce1976f90a2d3"
+      },
+      {
+        "byteCount": 2455526,
+        "sha256": "ecb65e129a02f38b5f0542dc247c6bbdfcb39728dc29e169b41d864e142ce574"
+      },
+      {
+        "byteCount": 987160,
+        "sha256": "8edfe99e7e9e8e7bcd8ad666f823f71d6abfe840e9e8e972ca3b451bdba2043e"
+      },
+      {
+        "byteCount": 15283370,
+        "sha256": "876ec42aae911c5a951c9fb344cd61ea70dc52e7e855776217de628132048f0c"
+      },
+      {
+        "byteCount": 965168,
+        "sha256": "4f324527c59a5caef211fdca9f32ab04fb44ce54a5196ec456e63b04083825c9"
+      },
+      {
+        "byteCount": 1235537,
+        "sha256": "141d4e43378c129777e21fc1c0be302513a419a15f0f9099fc3e982adf721413"
+      },
+      {
+        "byteCount": 5242868,
+        "sha256": "89e3501f9104eb5be6d3c9f6ce70c9d994ee9bd934afde0303acdd616b4c7c85"
+      }
+    ]
+  },
+  "repair": "Scroll to enabled cancellation itself; audit equivalent neighboring-control assumptions in calendar/PDF/corruption flows.",
+  "applicationSourceChanged": false
+}

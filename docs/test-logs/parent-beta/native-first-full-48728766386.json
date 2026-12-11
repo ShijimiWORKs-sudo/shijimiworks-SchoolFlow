@@ -1,0 +1,484 @@
+{
+  "status": "FULL_NATIVE_FLOWS_PASS_BEFORE_PROVENANCE_FORMAT_UPDATE",
+  "nativeRun": 48728766386,
+  "testCommit": "d0588f2378b57b67841f34937f40e6dea3f454aa",
+  "apkSourceCommit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
+  "buildRun": 48722927172,
+  "note": "Both platforms passed all 16 flows. Current release gate requires additional run/API/digest metadata introduced in the subsequent test-only workflow commit; final gate is recorded separately.",
+  "platforms": {
+    "30": {
+      "flows": {
+        "background-preview": {
+          "status": "PASS",
+          "sha256": "ab1d07e3ca0746c338ca35e0b99fd7f2c6fe64fd4b5e87a811b63ecf2afbaa98"
+        },
+        "calendar-create": {
+          "status": "PASS",
+          "sha256": "18fea7b3dd70a5e9cc27208b7f2e43b547b0fe14184d8f627885b4319e1e211b"
+        },
+        "calendar-delete": {
+          "status": "PASS",
+          "sha256": "49a85a446bcf7d772a3ae7bf8fc6e49f031bd455ff7dbaa3b41b249c802e4226"
+        },
+        "calendar-update": {
+          "status": "PASS",
+          "sha256": "14f68ea168b2936010a6bf8b71637543a4cb2780bd006eb493f4836601b35480"
+        },
+        "camera": {
+          "status": "PASS",
+          "sha256": "5302786bb68b537df1bb130fa8ee69b16be70d259a087e4e8743179c89de7f56"
+        },
+        "corrupt-storage": {
+          "status": "PASS",
+          "sha256": "81e2dea1ebf0550a10a8e0a6e2e928c41b6613d8a2e18e8f1052259f832c2ed0"
+        },
+        "delete-item": {
+          "status": "PASS",
+          "sha256": "e75bb2cff732ed845a7413d1b70fcd14a15a95adaafcb6a008a63893a99e2ddb"
+        },
+        "delete-original": {
+          "status": "PASS",
+          "sha256": "3b37ad127f519a3883f92db739f95cd0ebb4a94208b27912e352d9952fe1fde6"
+        },
+        "invalid-input": {
+          "status": "PASS",
+          "sha256": "3595df213687301cc4ecbb9336fc528868b25504116cc3365ded9d8b8c77606f"
+        },
+        "large-text": {
+          "status": "PASS",
+          "sha256": "a1047e1aa60fa35c0da47637c11de7661693f1c7548aabaaa8a0b08b940ad293"
+        },
+        "offline": {
+          "status": "PASS",
+          "sha256": "4d6903255c0bd6c9bf28263583f89cf951f2139e33583d4c47592e39335ed137"
+        },
+        "online": {
+          "status": "PASS",
+          "sha256": "49b9979c47aa8f79a6e883895551b67eb153510bb4d143ae16b233fbc9ce4f1e"
+        },
+        "quality": {
+          "status": "PASS",
+          "sha256": "2841d32f38a54707bde76e684b9b49b17829a97f1d713e6c3eaf3b34c35e5189"
+        },
+        "reset-restart": {
+          "status": "PASS",
+          "sha256": "4728ef59393ba4dee7510567557451627aacfad04d9662b3f0992b04fd099158"
+        },
+        "reset": {
+          "status": "PASS",
+          "sha256": "bacaf1ca7d4d5f3bb4cfc1ddbe6f22619982b9dd849ba362a3069e2695ea5bfa"
+        },
+        "valid-picker": {
+          "status": "PASS",
+          "sha256": "ecca08acbdec4c55edbf7fa31e44d4141107673b184f6987e2ce8827ff8cbcde"
+        }
+      },
+      "provenance": {
+        "buildRun": 48722927172,
+        "apkSourceCommit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
+        "testCommit": "d0588f2378b57b67841f34937f40e6dea3f454aa",
+        "workflowAttempt": 1,
+        "applicationSourceIdentical": true,
+        "probeOnly": false,
+        "physicalDeviceTested": false,
+        "googleSyncTested": false
+      },
+      "network": {
+        "status": "PASS",
+        "onlineValidated": true,
+        "measurement": "Android app UID OUTPUT counters during synthetic JPEG OCR and large-text repeat",
+        "scopeLimit": "Does not measure other UIDs such as OS calendar sync, Google services or isolated PDF workers. No real documents/accounts used.",
+        "traffic": {
+          "ipv4": {
+            "packets": 0,
+            "bytes": 0
+          },
+          "ipv6": {
+            "packets": 0,
+            "bytes": 0
+          }
+        },
+        "googleSyncTested": false,
+        "physicalDeviceTested": false
+      },
+      "logAudit": {
+        "status": "PASS",
+        "syntheticSentinelMatches": 0,
+        "mlKitRegistrarFailureCount": 0,
+        "byteCount": 412685,
+        "lineCount": 4355,
+        "sha256": "9ee4b363175c3997a81200a1a1d6fd02e744711f7b4a6012b63251b426c8d1d2",
+        "levelCounts": {
+          "V": 0,
+          "D": 1123,
+          "I": 867,
+          "W": 784,
+          "E": 13,
+          "F": 0,
+          "A": 0
+        },
+        "rawLogsStored": false,
+        "scope": "all logcat buffers/levels filtered to app UID since prelaunch clear; other UIDs excluded",
+        "continuousCapture": true,
+        "durationSeconds": 842.6,
+        "captureComplete": true,
+        "captureLimitExceeded": false,
+        "binaryFormatError": false,
+        "uidFilter": "logger_entry_v4 header UID in memory; no PID-only attribution",
+        "selectedRecordCount": 2968,
+        "discardedOtherUidRecordCount": 80553,
+        "prelaunchReady": true,
+        "diagnosticCategory": "none",
+        "readerExitCode": -15,
+        "diagnosticByteCount": 0,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "startupAttempts": [
+          {
+            "prelaunchReady": true,
+            "durationSeconds": 842.6,
+            "diagnosticCategory": "none",
+            "readerExitCode": -15,
+            "diagnosticByteCount": 0,
+            "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "discardedAutomationLogs": [
+          {
+            "byteCount": 2254064,
+            "sha256": "09f0b88d51c0c3f918666f2a0d9bed6fabc5d91ca41135afa6fa4af84491fbd8"
+          },
+          {
+            "byteCount": 842067,
+            "sha256": "86291d0b23bba712e7c7ef3c6d277cf2763860bf67ea956e815c486fd822b47c"
+          },
+          {
+            "byteCount": 1312282,
+            "sha256": "d74235fdf2ad2d897e4ceb2b07071f3cabd3453cd084955b9624e69c750760e5"
+          },
+          {
+            "byteCount": 1431967,
+            "sha256": "50c7fe23dbfd900c7333314932ab4ddccf57937bc6ae5cbab3697b2b8d14e9a1"
+          },
+          {
+            "byteCount": 1079747,
+            "sha256": "0dac394965c17f1064c8a6c4b087849e465e5568542019bc84c106f3679d07c9"
+          },
+          {
+            "byteCount": 2265980,
+            "sha256": "ba790b411a9cee41d0320f3fc16978204624303c8e0aabe7eff04d536275f1e2"
+          },
+          {
+            "byteCount": 2082641,
+            "sha256": "30d1912292ce571d89626e380bffc3e72467656d05a6bb6f93d643c10db22edf"
+          },
+          {
+            "byteCount": 120277,
+            "sha256": "0ed8b7c15922d7e5e35ea64608cbfa7b181a5eb6bf523eb20d49906cc92630e6"
+          },
+          {
+            "byteCount": 2205266,
+            "sha256": "50fc4c5e936e0bed319c970c13cd9253f2a5736e18dc5b9e9a5502eb4ff605ba"
+          },
+          {
+            "byteCount": 104080,
+            "sha256": "9ad7a8c1e9d238d87d2360401989cc2b7ed505e0a8da4d0814f0551eac7a9719"
+          },
+          {
+            "byteCount": 129491,
+            "sha256": "14f25abc40ab6e37601fc8d735c785d5256b343f58fc044c23d8a639d8759b01"
+          },
+          {
+            "byteCount": 2000239,
+            "sha256": "568d28fb95d7be031df06328030c2e56addb81f6f6b2b18da32b9929051e3cbf"
+          },
+          {
+            "byteCount": 1285433,
+            "sha256": "47a9a26c719af4302415cf63cb2ce761fa5a1ec6b5362cbadf59f19be5d08131"
+          },
+          {
+            "byteCount": 2065415,
+            "sha256": "61bf1ebbeb82bd2310751658a0dd3f89f2af375da40bf7d5842bf9411850bdf2"
+          },
+          {
+            "byteCount": 1792111,
+            "sha256": "bf07a2f0770790ec6c77c289392bc6834e810b6db918d5a69fe46ca2014b6285"
+          },
+          {
+            "byteCount": 2192250,
+            "sha256": "1c64ef3da30cd5c022553a41fd177cc6e51010f2b98a8b03d3db7c245e6c96e4"
+          }
+        ]
+      },
+      "corruption": {
+        "status": "PASS",
+        "originalSha256": "1c341c7fb0c6b30432c21559d54a637ba83d5fe39fe7127dc89a0a70e3fa7024",
+        "corruptSha256": "ffff7f1e2be14d8f1259387e42d8dd11fd269c49217604490aba58bbc0d92e0f",
+        "byteCount": 58890,
+        "rawContentStored": false,
+        "physicalDeviceTested": false,
+        "automaticResetObserved": false,
+        "explicitResetRemovedObjectsAndMarkers": true
+      },
+      "reset": {
+        "status": "PASS",
+        "objectCount": 0,
+        "documentCount": 0,
+        "temporaryCounts": {
+          "staging": 0,
+          "previews": 0
+        },
+        "objects": {},
+        "documentGroups": {},
+        "appPrivateFileCount": 6,
+        "privateAreaFileCounts": {
+          "no_backup": 0,
+          "files": 1,
+          "cache": 0,
+          "shared_prefs": 3,
+          "databases": 2,
+          "other": 0
+        },
+        "rawMediaHeaderCount": 0,
+        "plaintextSentinelMatches": 0,
+        "scope": "synthetic app no_backup/files/cache/shared_prefs/databases; assets/native libraries/code_cache/system stores excluded; direct file headers/sentinels and deletion observation, not key extraction or forensic erasure proof"
+      }
+    },
+    "36": {
+      "flows": {
+        "background-preview": {
+          "status": "PASS",
+          "sha256": "9569e890851be2904cf5d769a967c2c8879d180fa738a3e88db545b9ef657e0c"
+        },
+        "calendar-create": {
+          "status": "PASS",
+          "sha256": "d30f3c8d2b4b71205ce6bdc36bedc8f6f2c84968c7ee4d1219ab97aac6b966dd"
+        },
+        "calendar-delete": {
+          "status": "PASS",
+          "sha256": "24d9730cbc236d29246bbfc4430a956ad5f63d58bcc3e701dec51afd90be24ff"
+        },
+        "calendar-update": {
+          "status": "PASS",
+          "sha256": "e3d154874ebd535cbd7642fb257806f46d9e4fb7ef7678025e4b8e7202776f5f"
+        },
+        "camera": {
+          "status": "PASS",
+          "sha256": "e35f9a41fa3bdb1600a2882eb0d1ae817565870e23e478bee8a45b7610854e15"
+        },
+        "corrupt-storage": {
+          "status": "PASS",
+          "sha256": "2e5d90eb188fb5ae2905f98671fde6e34f93904114ed7f40087e49a31577a6ee"
+        },
+        "delete-item": {
+          "status": "PASS",
+          "sha256": "f8e34697978f8390207c1e0c91b134effc04197259d4c14c605fd03b2b2baf17"
+        },
+        "delete-original": {
+          "status": "PASS",
+          "sha256": "b68498d335fb495becfbd63f3ba33aa620054ee70047e7401c7a0fde016cdeae"
+        },
+        "invalid-input": {
+          "status": "PASS",
+          "sha256": "dd9f50e45bf96263570488660f4cfc65c36df6f90e7b31f7ad27fdda277a3610"
+        },
+        "large-text": {
+          "status": "PASS",
+          "sha256": "b6484eb211d3f772626e798dd8fbdbec12479261f1d1da01c7586536ffcf14d5"
+        },
+        "offline": {
+          "status": "PASS",
+          "sha256": "74dd8258153f9af4f0d3ebb726059e290a80b0e66c0d4c642c924a9f19163f25"
+        },
+        "online": {
+          "status": "PASS",
+          "sha256": "998d8222fd60004f81e6c9bdac24a98c90ef7e37691704e0a8ac540cd59654c5"
+        },
+        "quality": {
+          "status": "PASS",
+          "sha256": "3edc709194332268725a5b955f40eb7dd7b44809da3a0962ec538a2476e0e757"
+        },
+        "reset-restart": {
+          "status": "PASS",
+          "sha256": "6861b429b456d71c500736a4450f95298b5e02e0823c1e3d173596746d444865"
+        },
+        "reset": {
+          "status": "PASS",
+          "sha256": "0522d4d0bb3f7a8739cabb84861fc4bf94e05da227a5b76dc6a7b0885d3e6a8c"
+        },
+        "valid-picker": {
+          "status": "PASS",
+          "sha256": "3d9ba4f7894c932c74bc18ce3f7505e296b908f8dd981fefdf8e7ed16066d286"
+        }
+      },
+      "provenance": {
+        "buildRun": 48722927172,
+        "apkSourceCommit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
+        "testCommit": "d0588f2378b57b67841f34937f40e6dea3f454aa",
+        "workflowAttempt": 1,
+        "applicationSourceIdentical": true,
+        "probeOnly": false,
+        "physicalDeviceTested": false,
+        "googleSyncTested": false
+      },
+      "network": {
+        "status": "PASS",
+        "onlineValidated": true,
+        "measurement": "Android app UID OUTPUT counters during synthetic JPEG OCR and large-text repeat",
+        "scopeLimit": "Does not measure other UIDs such as OS calendar sync, Google services or isolated PDF workers. No real documents/accounts used.",
+        "traffic": {
+          "ipv4": {
+            "packets": 0,
+            "bytes": 0
+          },
+          "ipv6": {
+            "packets": 0,
+            "bytes": 0
+          }
+        },
+        "googleSyncTested": false,
+        "physicalDeviceTested": false
+      },
+      "logAudit": {
+        "status": "PASS",
+        "syntheticSentinelMatches": 0,
+        "mlKitRegistrarFailureCount": 0,
+        "byteCount": 459751,
+        "lineCount": 5291,
+        "sha256": "d67fc5e57306ea0307590bab322f0fd8565335394d928ac58b12c92cd25c6117",
+        "levelCounts": {
+          "V": 154,
+          "D": 1357,
+          "I": 1012,
+          "W": 992,
+          "E": 63,
+          "F": 0,
+          "A": 0
+        },
+        "rawLogsStored": false,
+        "scope": "all logcat buffers/levels filtered to app UID since prelaunch clear; other UIDs excluded",
+        "continuousCapture": true,
+        "durationSeconds": 1001.0,
+        "captureComplete": true,
+        "captureLimitExceeded": false,
+        "binaryFormatError": false,
+        "uidFilter": "logger_entry_v4 header UID in memory; no PID-only attribution",
+        "selectedRecordCount": 3880,
+        "discardedOtherUidRecordCount": 129640,
+        "prelaunchReady": true,
+        "diagnosticCategory": "none",
+        "readerExitCode": -15,
+        "diagnosticByteCount": 0,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "startupAttempts": [
+          {
+            "prelaunchReady": true,
+            "durationSeconds": 1001.0,
+            "diagnosticCategory": "none",
+            "readerExitCode": -15,
+            "diagnosticByteCount": 0,
+            "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "discardedAutomationLogs": [
+          {
+            "byteCount": 5752454,
+            "sha256": "4485cd840cf8267123366e84a5c68e4d30bf8d6ecf9797cfc37512d490647230"
+          },
+          {
+            "byteCount": 2424002,
+            "sha256": "693dace72085697dc5dffcf4ac739663516e469af24810d8a61e3ef7b0daf79b"
+          },
+          {
+            "byteCount": 90324,
+            "sha256": "ef12c328111f2ea0d9f7c7b21ae119f0d150b55b59488353fa84629cadf2b4ba"
+          },
+          {
+            "byteCount": 745031,
+            "sha256": "3d53ae563a379248a4e82a5259ec13747c3591f24c333bcc0bffce1654634963"
+          },
+          {
+            "byteCount": 14861004,
+            "sha256": "1d53d214de74d97ffda0590ddc76579d974923102a678f41f38220dc55a3bb7f"
+          },
+          {
+            "byteCount": 712979,
+            "sha256": "e49a916937f48efdf085326e04edffb0025d510c9681ec7652f5d3fd8b5ca26a"
+          },
+          {
+            "byteCount": 4797457,
+            "sha256": "06b378dd8bec9ead484b7aea464efe76bb0dee9f6764333d702d11d4c760f535"
+          },
+          {
+            "byteCount": 1104605,
+            "sha256": "d6a95093dee119058103dfb1c6ea65d6bfb215b641fa7235fd0713138ebda723"
+          },
+          {
+            "byteCount": 1109359,
+            "sha256": "737d1bb98c046f3b0f2c0a6e90852b986acf267e356e7faa7b11a6ddbc7bde60"
+          },
+          {
+            "byteCount": 4088233,
+            "sha256": "dbf3e7a4cd35e8e442062ee8721017e582fab582ae1fc870655729db68d54666"
+          },
+          {
+            "byteCount": 1288735,
+            "sha256": "cbfc793dd3987108ba5c7972424a185683d9a6681b11b996dc6d185a95254ee6"
+          },
+          {
+            "byteCount": 3142008,
+            "sha256": "64cc8868b4d61a2906f09b18879124aac4a9d6101dbc8315e4678ae8b4ede333"
+          },
+          {
+            "byteCount": 91682,
+            "sha256": "7d072ecd33446342ebea5d18cdf203007f12f08460cbd8a723667d0fae4bb381"
+          },
+          {
+            "byteCount": 2020483,
+            "sha256": "fcda658b96badb958cbe9c1e6d762dcdd393aed2eb51b4d74373e56f78e785cc"
+          },
+          {
+            "byteCount": 5520768,
+            "sha256": "95af89e639cdd986b8ffb7204140ae88e194907c14037645f3931dbdc696dda9"
+          },
+          {
+            "byteCount": 121100,
+            "sha256": "b697f9adb7def9b202af3cb130e818352b68fa97a415bc8fc25b6a3ec32b8914"
+          }
+        ]
+      },
+      "corruption": {
+        "status": "PASS",
+        "originalSha256": "db0ecb7f2b24b73f27f0a9c4e43b0ca6124f24cab48cb12483837448bae03024",
+        "corruptSha256": "54988bb32d4a6f98708eb203f109b125abe122b73156820f17babe41c98aaa4a",
+        "byteCount": 58900,
+        "rawContentStored": false,
+        "physicalDeviceTested": false,
+        "automaticResetObserved": false,
+        "explicitResetRemovedObjectsAndMarkers": true
+      },
+      "reset": {
+        "status": "PASS",
+        "objectCount": 0,
+        "documentCount": 0,
+        "temporaryCounts": {
+          "staging": 0,
+          "previews": 0
+        },
+        "objects": {},
+        "documentGroups": {},
+        "appPrivateFileCount": 8,
+        "privateAreaFileCounts": {
+          "no_backup": 0,
+          "files": 2,
+          "cache": 1,
+          "shared_prefs": 3,
+          "databases": 2,
+          "other": 0
+        },
+        "rawMediaHeaderCount": 0,
+        "plaintextSentinelMatches": 0,
+        "scope": "synthetic app no_backup/files/cache/shared_prefs/databases; assets/native libraries/code_cache/system stores excluded; direct file headers/sentinels and deletion observation, not key extraction or forensic erasure proof"
+      }
+    }
+  }
+}

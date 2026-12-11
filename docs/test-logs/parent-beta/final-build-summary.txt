@@ -1,0 +1,12 @@
+Source: c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88
+Build run: 48722927172
+Job: 149773717334
+2026-12-11T05:46:02.8322674Z Ran 19 tests in 0.012s
+2026-12-11T05:46:04.4972316Z ./gradlew :schoolflow-calendar:testReleaseUnitTest :app:assembleRelease --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4g -Pandroid.enablePngCrunchInReleaseBuilds=false -PreactNativeArchitectures=arm64-v8a,x86_64
+2026-12-11T05:48:50.1733099Z > Task :schoolflow-calendar:testReleaseUnitTest
+2026-12-11T05:51:35.7431544Z BUILD SUCCESSFUL in 5m 31s
+2026-12-11T05:51:36.0741182Z cp apps/mobile/modules/schoolflow-calendar/android/build/test-results/testReleaseUnitTest/TEST-jp.shijimiworks.schoolflow.calendar.CalendarTimeZoneIdsTest.xml .local/parent-build/calendar-timezone-junit.xml
+2026-12-11T05:51:59.0554674Z BUILD SUCCESSFUL in 6s
+
+CI Node tests: 90 total, 89 passed, 0 failed, 1 skipped (Windows-only fixture image regeneration).
+Windows local Node tests: 90 passed, 0 failed, 0 skipped; see unit.txt.

@@ -1,25 +1,25 @@
 {
-  "sourceCommit": "cb1b873fd8c0b36bba4f31590a9f559ef899d8bc",
-  "nativeRun": 48721027358,
-  "androidApi": 36,
+  "sourceCommit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
+  "nativeRun": 48726235275,
+  "androidApi": 30,
   "syntheticOnly": true,
   "screenshots": [
     {
       "name": "home.png",
-      "sha256": "63291f0a97db2bb15298cfe2d6cfdd4a484ab8da467e440087df5d6489bb049e"
+      "sha256": "4fd028ebb8b6249753686cef30b0246441c5fa1931e129b4f9a949b024ebbb35"
     },
     {
       "name": "review.png",
-      "sha256": "971022c59f8c325fd892a92a07238b0d3cb26ebd888ee941382bc3a1da5c0468"
+      "sha256": "f0fd40b94a46490fe52f697089c9a377d9465f34ccd201b2190ad675911a9e1f"
     },
     {
       "name": "scan.png",
-      "sha256": "b7b2a1b9b90ddd587eab285796efb7b42ffb6e38ec1a6c731ce8469e0ecacf1c"
+      "sha256": "a0a06a5c559f3db340ef96655a8359f9fb3717af95cfb953a394b68676f289ee"
     },
     {
       "name": "settings.png",
-      "sha256": "958f1cde5523dc7cae76639701636ff9b907a1404f8d0aadea36d78715b1c8a3"
+      "sha256": "8dbd216b311ec2618743db92a5fd7ec17008d634a8dffa5e74de76d137360ff5"
     }
   ],
-  "inspection": "Four original screenshots visually inspected; no generated mockups; final guide still awaits distribution gate"
+  "inspection": "Four original final-APK screenshots visually inspected. Offline flow passed; this run was not a full release gate. No generated mockups or image edits."
 }

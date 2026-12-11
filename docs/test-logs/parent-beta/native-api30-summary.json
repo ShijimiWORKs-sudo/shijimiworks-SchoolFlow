@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "workflowAttempt": 1,
+  "androidApi": 30,
+  "flowCount": 16,
+  "flowSeconds": {
+    "offline": 164.042,
+    "calendar-create": 41.378,
+    "calendar-update": 58.763,
+    "calendar-delete": 19.861,
+    "quality": 109.625,
+    "background-preview": 17.043,
+    "invalid-input": 90.993,
+    "valid-picker": 68.614,
+    "camera": 24.56,
+    "online": 31.028,
+    "large-text": 31.903,
+    "delete-original": 26.844,
+    "delete-item": 23.749,
+    "corrupt-storage": 4.49,
+    "reset": 7.063,
+    "reset-restart": 4.071
+  },
+  "network": {
+    "status": "PASS",
+    "onlineValidated": true,
+    "measurement": "Android app UID OUTPUT counters during synthetic JPEG OCR and large-text repeat",
+    "scopeLimit": "Does not measure other UIDs such as OS calendar sync, Google services or isolated PDF workers. No real documents/accounts used.",
+    "traffic": {
+      "ipv4": {
+        "packets": 0,
+        "bytes": 0
+      },
+      "ipv6": {
+        "packets": 0,
+        "bytes": 0
+      }
+    },
+    "googleSyncTested": false,
+    "physicalDeviceTested": false
+  },
+  "logLineCount": 4378,
+  "logCaptureSeconds": 857.6,
+  "evidenceSha256": {
+    "adb-root-preflight.json": "4be186a4a013efb5f047dfaa115ac375b2198f0a8b4be47b6083ad1357bf5d1f",
+    "adb-stability.json": "aafcafdd3843de7e7eaab5bfd2d1f257a835deab6ffc5668c383163aff88adbb",
+    "android-api.txt": "f4ccd05b3271c386ee55d9876c7450012a3b361e5065c09dc22075e38b3cc35c",
+    "app-log-privacy.json": "f42564fac993d8e78f7ed076d37a1ca276598f5e8011b9b2bee4a3890ab580eb",
+    "background-preview.xml": "bf5ae9abe0888a4c85381a5892bef4a57d1e5469f8bd6f3002d7e426c7d18e44",
+    "calendar-create.xml": "54eaa3e1f8c4e61d0df7c96a1cf7f3d908d5ed107010de016c12f76d1c0a873a",
+    "calendar-created.json": "a30157c80cdf26bef6b376d703da605599a1e4d2bb3eb674ecdd6f3659bd1951",
+    "calendar-delete.xml": "4cd97df58a5c596addfa847298660636f9956124d13ead459c4693bb1006c316",
+    "calendar-deleted.json": "b900df5c011075280a114b458077b0d966e808f41012edb7421489b1aa509af2",
+    "calendar-update.xml": "5337baace3354c3a23ef7f416678b1e3e561df955e610f4e754fdff39eaa91c7",
+    "calendar-updated.json": "9b3f728a7a890b3e16c772f56ab037f8fd25e977a01a4526b5e4d6895f20b8ff",
+    "camera.xml": "838c23732707da59b2ffdba3cb532b28903efc8d0ef126cb918e3317b60390fb",
+    "corrupt-storage.xml": "1ef9dcbf2a9a174ee82787dbdb863f8620d5b16ad927c546c1d299b27089d328",
+    "cpu-abi.txt": "aaf631698ae5160ceb04a97681a14887fdcab47cd6e0f163c87485b3b1340b62",
+    "delete-item.xml": "2330e3afc430b834564d7564cd63737578d969b3f125f9cf80c3a34e45746fd7",
+    "delete-original.xml": "faab2d9365540587de7387672047c3efbdbd7ee6422590f0f7896af9e401c146",
+    "device-model.txt": "e3ec390b4dc3918678a199f68d5e48876f9c4c7110e85856e49acd34ab125eb7",
+    "gallery-after.txt": "2b6eeded2979883d1ae8ad272d9c39e23ec60283320c831edf1b1e6b6e3de247",
+    "gallery-before.txt": "2b6eeded2979883d1ae8ad272d9c39e23ec60283320c831edf1b1e6b6e3de247",
+    "invalid-input.xml": "dd8495ae6ad9214c078355dc927e6f28a408980adc9eb7c50643e4004ed13c0e",
+    "ipv4-counters.txt": "8fea8c22218bd1bd2c0ca98029ac7827d4462f9f7f35081b5cec73842a92c32e",
+    "ipv6-counters.txt": "32480d4faf09b11f06ac74f48a5ab95bc694dc3457f44af3771462604b0aa2ac",
+    "large-text.xml": "d94dc63d924b4cfd80dae27cd0a8bd25398227da72ac7fc41aa8d69d1ec35331",
+    "network-observation.json": "9b28d60940a1a1883a96de3e807986b961930f87d839c37ff418303c9e3877ef",
+    "offline.xml": "569502960bfef3de6046ad5988aa6f9fac245a4a73a73cbfbcf580c0e6cefea7",
+    "online.xml": "82a8ca4cbc5a66d681ce970b07284ef661383be095d9d11ff32447bc95e3091f",
+    "provenance.json": "60d4f76283a5f7b1c180cc5e42ac6791af2ad994a70d700d4698b5cd04dc4c1e",
+    "quality.xml": "d5efe9460ba464b1281dc0837fa0775053e3d19631c22dffdeda27555576cdb9",
+    "reset-restart.xml": "02da459eb39a7f9ef54815086cd10652bdf66700ad1db50474b86424f3d1cebd",
+    "reset.xml": "6f5720601044ebcd1f52b37f9028a28da7e58e65552e23101115c14574951141",
+    "state-corruption.json": "1ffaf37c6d71d13ef9a97c48235399e9fdeb62914dfd0c2a2e2662bfe4618b71",
+    "valid-picker.xml": "4dc83fec170926fe222c6221dedba2d8f50df94f5acf1f57ff6f94ab919847df",
+    "vault-after-delete.json": "730430d89bebc3aeecefb5c296d84b558d5d1fe6c6c897803166b6b8dd9ab979",
+    "vault-background.json": "a922a86bba5a38340fb0384c02ce7e35d3485212902c353aea17e4dbff73cc26",
+    "vault-before-delete.json": "2c39771efffd484d4395ecd02af5981c37e2d77319b5fa2380007fe5c0c0c7b9",
+    "vault-foreground.json": "6f4d911352b32422f9eda9f081b503489421fa68c1c1cd0adb0cdd11f5af34bf",
+    "vault-reset.json": "2a1fe881161c3dbbc1265d78d683969039c546fdba733047eed4a5f5d52fc83d"
+  }
+}

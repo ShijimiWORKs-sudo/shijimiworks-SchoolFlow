@@ -4,7 +4,7 @@
 
 `work/schoolflow-parent-beta` で v0.2.0 / Android build 3 を開発しています。前工程の合成資料専用UIは `DemoApp.tsx` に残し、起動先を保護者向け画面へ変更しました。ML Kit日本語同梱モデル、暗号化された原本・読み取り文章・修正履歴、原文と画像の照合、端末カレンダーの登録・更新・削除確認を実装しています。P0 Web/API/Worker/通常DBの実装は変更していません。
 
-現時点の配布判定、署名APK、通信試験、OS別の未検証条件は [PARENT_BETA_BUILD_REPORT.md](PARENT_BETA_BUILD_REPORT.md) と [PARENT_BETA_TEST_RESULTS.md](PARENT_BETA_TEST_RESULTS.md) を正とします。端末での登録成功を家族・Google・LINE同期成功とは扱いません。本人はAndroidとiPhoneを所有していますが、Google共有カレンダーは未設定です。
+現時点の配布判定、署名APK、通信試験、OS別の未検証条件は [PARENT_BETA_BUILD_REPORT.md](PARENT_BETA_BUILD_REPORT.md) と [PARENT_BETA_TEST_RESULTS.md](PARENT_BETA_TEST_RESULTS.md) を正とします。端末での登録成功を家族・Google・LINE同期成功とは扱いません。AndroidとiPhoneを使う予定ですが、Google共有カレンダーは未設定です。Androidは別のテスターへ依頼するため、機種・OS版は未確認です。
 
 
 

@@ -14,7 +14,7 @@
 | 既存P0結合・E2E | 使い捨てDB/API/独立WorkerとWindows Chromiumの3シナリオ成功 | test-logs/parent-beta/p0-integration.txt |
 | 既存Webの本番ビルド | 成功 | test-logs/parent-beta/web-build.txt |
 | モバイル型検査 | 成功 | test-logs/parent-beta/typecheck.txt |
-| 旧モバイル＋parent純粋ロジック | 87件成功 | test-logs/parent-beta/unit.txt |
+| 旧モバイル＋parent純粋ロジック | 90件成功（Windows）。Linux CIでは89件成功・Windows専用画像再生成1件skip | test-logs/parent-beta/unit.txt |
 | Android/iOS JS出力 | Hermes生成・現在ソース照合成功。native実行ではない | test-logs/parent-beta/metro-export.txt |
 | native境界・APK検証器の故障系 | 19件成功。Android/iOSのソース検査。実APK/実行とは別判定 | tests/parent-native |
 
@@ -32,11 +32,13 @@
 
 ## 外部条件による未確認
 
-本人のAndroid/iPhoneの実機、Google共有カレンダー、端末間同期、LINEへの表示、iPhoneからAndroidへの反映、実学校プリントの精度・所要時間、一般保護者による10〜15分テストは未実施。本人は両端末を所有しているが共有カレンダーは未設定。Apple署名資格は未確認で、署名済みiPhoneアプリの配布は行っていない。
+本人のAndroid/iPhoneの実機、Google共有カレンダー、端末間同期、LINEへの表示、iPhoneからAndroidへの反映、実学校プリントの精度・所要時間、一般保護者による10〜15分テストは未実施。AndroidとiPhoneを使う予定で共有カレンダーは未設定。Androidテストは別の人へ依頼するため機種・OS版は不明（「おそらく最新」は未確認として扱う）。Apple署名資格は未確認で、署名済みiPhoneアプリの配布は行っていない。
 
 機内モード成功はオンライン漏えい防止の証拠としない。OS providerの登録成功はGoogle/家族/LINE同期完了の証拠としない。バックアップXMLの検査は物理端末移行実演と同一視しない。
 
 ## 安全側に残した復旧制限
+
+起動時に暗号保管領域の破損を検出した場合、明示初期化を完了してもnativeの起動失敗状態はプロセス再起動まで保持する。画面の開き直し案内に従い、アプリを終了して再起動するとonboardingへ戻る。自動初期化は行わない。
 
 外部予定の更新が成功した直後に応答が失われた場合、元の署名と現在の予定が異なるため結果不明を維持する。他者の編集を自動採用しない。現行UIはその署名を新基準へ置き換えないため、その後の管理は外部カレンダーで行う。OS登録画面/ICSの結果不明は、本人が外部に保存されていないことを確認した場合のみ未登録へ戻せる。
 
@@ -56,3 +58,23 @@
 `cb1b873` APKのAPI30/36両方で、初回機内モードの実PNG/PDF文字認識、訂正確定・再起動保持、端末カレンダーの登録・更新・削除と独立provider照合が成功した。画像補正の再描画で表示高さが縮み、補正値が画面外へ移動したため品質試験が停止。placeholderの高さを固定し、再描画後に実値を確認する手順へ修正した。
 
 API36は完了した段階のUIDログ監査で本文sentinel/ML Kit初期化失敗0件。API30はlogcatの`--uid`非対応で監視自体が開始できていなかったためFAIL。互換監視方式で再実行する。オンライン送信、一時ファイル・削除・異常入力の後半試験は未到達なので、このrunでは実資料配布を許可しない。証跡は `test-logs/parent-beta/native-partial-48721027358.json`。
+
+## 最終候補の追加検査
+
+`c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88` のbuild run `48722927172` は成功。日本語モデル・ML Kit registrarの実体・権限・バックアップ・署名を検査済み。カレンダーのAPI24互換時刻検証はJVMで3件成功。Windowsの既存回帰run `48722927327` も成功。完成APKでの全16操作フローは実行中であり、配布判定とは区別する。
+
+## 後半試験への進行と公開手順レビュー
+
+run `48726235275` API30は、初回offline・カレンダー登録/更新/削除・画像補正・一時画像回収に続き、破損/暗号化/過大PDF・巨大画像の拒否、ローカルJPEG/PDF取込、撮影/取消、ギャラリー非保存、通常文字サイズのonline OCRが成功した。130%文字サイズでは試験が見出しだけをスクロール先にして本文を画面外に残したため停止。本文自体をスクロール対象に修正した。継続UIDログ監査は3722行、本文sentinel0件。通信counterの最終回収と削除/破損/初期化は未到達のため、このrunは配布許可に用いない。
+
+API36の同runは初回アプリ起動前のADB切断で停止した。端末設定を監視開始前に完了し、20回連続のdevice/root確認を要求するよう修正。監視開始後の接続断を再接続して成功扱いにはしない。
+
+公開前レビューでは、APK digest・実行番号・OS版の照合、JUnitの実testcase件数、workflow種別の照合、配布ディレクトリ全体の許可ファイル検査、Python最適化実行の拒否を追加した。一般公開前にこれらのゲートと実ファイルのダウンロードを検証する。
+
+## 最終形式のAndroid 11実行記録
+
+run `48728917885` attempt 1、test commit `c0dc5f9edc7ace29a2b16fff04070cfa83606b64` のAPI30は全16フロー成功。完成APK SHA256・build run・test commit・実API/ABIの照合も成功。オンラインIPv4/IPv6のapp UID OUTPUTはともに0 packets/0 bytes。ログは857.6秒を連続観測し4378行・本文sentinel0件。原本削除で対象の暗号化object3個を除去、明示初期化後は原本marker/objectとも0。破損時の自動初期化を行わないことも確認した。実証跡は `test-logs/parent-beta/native-api30/`、集計は `native-api30-summary.json`。同runのAPI36は接続切断で失敗し、attempt 2を実行中。両APIの合格が揃うまでは配布しない。
+
+## 両APIの先行全工程試験
+
+run `48728766386`（test `d0588f2`、同じ最終APK `c9442e3`）はAPI30/36とも全16フロー成功。API36の継続ログ監査は1001.0秒・5291行・本文sentinel0件、online app UIDのIPv4/IPv6は0 packets/0 bytes。原本削除・破損保護・明示初期化・再起動も成功した。記録は `test-logs/parent-beta/native-first-full-48728766386.json`。公開ゲート用のrun/API/APK digestをprovenanceへ直接記録する後続形式とは区別して保存する。

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="58.763" timestamp="2026-12-11T06:37:58">
+    <testcase id="Native calendar update with expected original signature" name="Native calendar update with expected original signature" classname="Native calendar update with expected original signature" file="tests/parent-mobile/calendar-update.yaml" time="58.748" timestamp="2026-12-11T06:37:58" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

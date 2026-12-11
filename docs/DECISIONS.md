@@ -46,3 +46,5 @@
 | D-32 | pendingを保存してからnative書込、結果不明の盲目的再送禁止 | OS providerの原子性と端末間同期の限界を明記。外部編集を自動採用/上書きしない |
 | D-33 | iOSクラウドprovider自動取得を確実に避けるまでファイル選択を停止 | cameraと合成sampleは実装。Apple資格がなく署名・実機検証は未完了 |
 | D-34 | APKを64bit Androidのarm64-v8a/x86_64向けにビルド | 32bit専用端末は対象外。対応OS/署名/同梱モデル/通信権限は実APKで照合 |
+| D-35 | 配布APKをsource commitとSHA256で固定し、API30/36の全16フロー、保存/削除/破損、UID連続ログ、online IPv4/IPv6 counterを照合する | 監視中の切断・未到達・欠けたtestcaseは不合格。試験基盤の再実行も記録し、実機/他UID/Google同期の成功へ拡張しない |
+| D-36 | 検証ログをcommit/pushしてからGitHub Pagesのparent-beta配下だけを公開する | APK/PDF/静的HTML/CSS/合成画面の12ファイルを許可。旧ルートデモを保持し、公開URLの全ファイルhashと実ダウンロードを再確認。main mergeなし |
