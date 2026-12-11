@@ -8,7 +8,9 @@ on:
       - package*.json
       - .github/workflows/parent-beta.yml
       - scripts/*parent*
-      - tests/parent*/**
+      - tests/parent/**
+      - tests/parent-calendar/**
+      - tests/parent-native/**
   workflow_dispatch: null
 permissions:
   contents: read
