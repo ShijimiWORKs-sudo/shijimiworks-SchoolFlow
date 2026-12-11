@@ -17,7 +17,6 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.security.MessageDigest
 import java.text.Normalizer
-import java.time.ZoneId
 import java.util.Locale
 
 private class CalendarFailure(code: String) : CodedException(code, code, null)
@@ -165,7 +164,7 @@ class SchoolFlowCalendarModule : Module() {
       startValue.toDouble() != start.toDouble() || endValue.toDouble() != end.toDouble() ||
       start < 946684800000L || end >= 4133980800000L || end <= start || end - start > 366 * DAY)
       throw CalendarFailure("CALENDAR_INVALID_PAYLOAD")
-    try { ZoneId.of(zone) } catch (_: Exception) { throw CalendarFailure("CALENDAR_INVALID_TIME_ZONE") }
+    if (!CalendarTimeZoneIds.supports(zone)) throw CalendarFailure("CALENDAR_INVALID_TIME_ZONE")
     if (allDay && (start % DAY != 0L || end % DAY != 0L || zone != "UTC")) throw CalendarFailure("CALENDAR_INVALID_ALL_DAY")
     val location = if (value["locationApproved"] == true) (value["location"] as? String)?.trim()?.takeIf { it.isNotEmpty() } else null
     val notes = if (value["notesApproved"] == true) (value["notes"] as? String)?.trim()?.takeIf { it.isNotEmpty() } else null

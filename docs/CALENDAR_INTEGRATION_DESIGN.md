@@ -69,6 +69,8 @@ Androidはイベントと付随行をassert queryで比較し、同じ`applyBatc
 
 ローカルExpo Moduleは`apps/mobile/modules/`からautolinkingする。SDK 58の`expo-module-gradle-plugin`とExpoModulesCoreを使用。Android manifestはREAD_CALENDAR、WRITE_CALENDAR、ACTION_INSERTのintent queryだけを追加する。リマインダー／連絡先／インターネット権限を要求しない。
 
+Android最低API24との互換性のため、タイムゾーン検証にはAPI26追加の`java.time.ZoneId`を使用しない。API1から存在する`TimeZone.getAvailableIDs()`の集合に含まれるIDだけを受け入れ、未知IDを暗黙にGMTへ変換しない。現在のUIが渡すIDは`UTC`と`Asia/Tokyo`。端末の古いタイムゾーンデータにないIDは安全側で拒否する。新しいAPIを使うためだけのcore library desugaringは追加しない。[Android ZoneId](https://developer.android.com/reference/java/time/ZoneId.html)、[Android TimeZone](https://developer.android.com/reference/kotlin/java/util/TimeZone)
+
 iOS app.configのInfo.plistへ次を追加する（root担当）：
 
 ```json

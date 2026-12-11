@@ -67,11 +67,12 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$SF_ANDROID_KEYSTORE_PATH"
           chmod 600 "$SF_ANDROID_KEYSTORE_PATH"
           trap 'rm -f "$SF_ANDROID_KEYSTORE_PATH"' EXIT
-          ./gradlew :app:assembleRelease --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4g -Pandroid.enablePngCrunchInReleaseBuilds=false -PreactNativeArchitectures=arm64-v8a,x86_64
+          ./gradlew :schoolflow-calendar:testReleaseUnitTest :app:assembleRelease --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4g -Pandroid.enablePngCrunchInReleaseBuilds=false -PreactNativeArchitectures=arm64-v8a,x86_64
       - name: Collect signed compilation artifact
         run: |-
           mkdir -p .local/parent-build
           cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk .local/parent-build/SchoolFlow-parent-beta.apk
+          cp apps/mobile/modules/schoolflow-calendar/android/build/test-results/testReleaseUnitTest/TEST-jp.shijimiworks.schoolflow.calendar.CalendarTimeZoneIdsTest.xml .local/parent-build/calendar-timezone-junit.xml
           sha256sum .local/parent-build/SchoolFlow-parent-beta.apk > .local/parent-build/SHA256.txt
       - name: Verify release APK privacy model and signature
         run: |
