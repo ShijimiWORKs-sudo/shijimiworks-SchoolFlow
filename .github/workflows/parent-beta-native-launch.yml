@@ -17,6 +17,6 @@ jobs:
     # commit and application-source equivalence before installing the APK.
     uses: ./.github/workflows/parent-beta-tests.yml
     with:
-      build_run_id: "48719796415"
-      source_sha: "cb1b873fd8c0b36bba4f31590a9f559ef899d8bc"
+      build_run_id: "48722927172"
+      source_sha: "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88"
       probe_only: false
