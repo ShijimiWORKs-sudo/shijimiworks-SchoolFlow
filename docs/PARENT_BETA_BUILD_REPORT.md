@@ -1,6 +1,6 @@
 # 保護者向け端末内テスト版 ビルド報告
 
-更新日：2026-12-11（日本時間）。署名付きAndroid APKの全工程試験と公開前ゲートに合格。管理された保護者向けテストへ配布可能と判定した。実機受入、Google家族共有、LINE反映、Apple署名配布は未確認。公開URLの最終確認は末尾に記録する。
+更新日：2026-12-11（日本時間）。署名付きAndroid APKの全工程試験と公開前ゲートに合格。管理された保護者向けテストへ配布可能と判定した。実機受入、Google家族共有、LINE反映、Apple署名配布は未確認。GitHub Pagesへ公開済みで、公開URLの12ファイルとAPK実ダウンロードの一致も確認した。
 
 ## Android成果物
 
@@ -15,7 +15,7 @@
 | 起動 | standalone release。Metro・PC・通常DB/APIは不要 |
 | APK SHA256 | 937aec51e4e7aaf881f8b8117ca4cdd2ad16705bb34de73ec52d50b830626f0b |
 | 署名証明書SHA256 | bea92b17b199504f27f25a1f7772bafbad33acbae24ecb1aa546b0f6a34a869c |
-| 配布先 | [Android配布ページ](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/parent-beta/)（公開後の取得確認を末尾に記録） |
+| 配布先 | [Android配布ページ](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/parent-beta/)（取得・ハッシュ一致を確認済み） |
 
 [完成APK検査](test-logs/parent-beta/apk-verification.json)で、同梱Hermes、2 ABI、6合成試料、日本語モデル5部品、ML Kit registrarのpublic引数なしconstructor実体、通信権限不在、backup/cloud/D2D除外、非公開カメラ、隔離PDF処理、署名を照合した。ダウンロード後のSHA256も一致。実行試験はこのAPKを固定して行い、後続の試験・説明書コミットによるアプリソース差分がないことを確認する。
 
@@ -73,3 +73,15 @@ source cb1b873のrun 48721027358では、両APIで実文字認識とカレンダ
 ## Git・公開順序
 
 検証ログと成果物情報を指定フォルダへ保存し、作業ブランチへcommit/pushした後、検査済みAPKと説明書だけをGitHub Pagesのparent-beta配下へ公開する。既存ルートの合成資料デモは保持する。公開後にダウンロードしたAPKのSHA256を再確認し、その記録もcommit/pushする。新規有料契約、ストア一般公開、mainへのmergeは行わない。
+
+## 公開結果
+
+2026-12-11に [Android配布ページ](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/parent-beta/) を公開した。
+
+1. 最終試験ログと配布ページのローカル検査を保存。
+2. evidence commit `a902e2334762db7570acc97c8e3d6d9e98ae7394` を作業ブランチへcommit/push。
+3. Pages commit `014e064333977ecc3eef094e274371b8af5a3dce` をgh-pagesへpush。
+4. Pagesのbuild完了後、公開4画面の390px表示、APKのブラウザーダウンロード、12ファイル全てのbytes/SHA256一致を確認。
+5. この公開後記録と [publication.json](test-logs/parent-beta/publication.json)・[pages-published.json](test-logs/parent-beta/pages-published.json) を作業ブランチへ追記。
+
+変更した公開ファイルはparent-beta配下の12個だけ。旧ルートの合成資料専用デモを保持し、mainへmergeしていない。実資料テストは、テスターの端末で先にお試し資料の読み取り・保存・削除を確認し、不要な個人情報を隠して行う。家族同期は共有カレンダーを設定し、両端末とLINEで架空の予定を使って別途確認する。

@@ -79,4 +79,4 @@ TRACEABILITY.csvは原本traceability.csvのFR29件、BR36件、NFR25件、AT29�
 
 Google共有カレンダーが未設定のため、PARENT_CALENDAR_SETUP.md の作成・共有・承諾・両端末同期を本人が行う。アカウントのパスワード、実学校資料、児童名を開発者へ渡さない。必要な設定と実機確認だけを残し、実装可能な工程は継続する。
 
-2026-12-11追記：A〜Eの実装、Android署名APK、API30/36の合成資料全16フロー、iOS unsigned arm64 Simulator Release compileは完了。公開に使う最終証跡の照合と配布ページのローカル確認もPASS。公開後の実ファイル照合を最終ビルド報告へ記録する。本人/テスターの実機、Google家族共有、LINE同期、Apple署名配布は未完了として分離する。
+2026-12-11追記：A〜Eの実装、Android署名APK、API30/36の合成資料全16フロー、iOS unsigned arm64 Simulator Release compileは完了。公開に使う最終証跡の照合と配布ページのローカル確認もPASS。公開後の12ファイル・実APKダウンロード照合もPASSとして最終ビルド報告へ記録した。本人/テスターの実機、Google家族共有、LINE同期、Apple署名配布は未完了として分離する。

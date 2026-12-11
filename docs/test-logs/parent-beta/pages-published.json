@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "url": "https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/parent-beta/",
+  "apk_sha256": "937aec51e4e7aaf881f8b8117ca4cdd2ad16705bb34de73ec52d50b830626f0b",
+  "source_commit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
+  "files": [
+    {
+      "file": "calendar.html",
+      "bytes": 9011,
+      "sha256": "50544693d56facb38c57af430c787bbf079b025d3e2b22194828d6bcbc32ba29"
+    },
+    {
+      "file": "guide.html",
+      "bytes": 15785,
+      "sha256": "c4f6a61b66cfde45d7224bfc1bb15838df2e68f1f01d25100f0b40d388bf2fcf"
+    },
+    {
+      "file": "index.html",
+      "bytes": 2851,
+      "sha256": "5d3cf2d19d8ebb6205b394757da10c07facf6cf673f7c3228522fac6d5b37f19"
+    },
+    {
+      "file": "PARENT_TEST_GUIDE.pdf",
+      "bytes": 942384,
+      "sha256": "78c1237bab6e6ade9371a563413ece8e036eac4725561752a8f5e4652bb98559"
+    },
+    {
+      "file": "questionnaire.html",
+      "bytes": 3850,
+      "sha256": "ecbca2a6d6782e84c261b78a4f0d429ecb919c7ef08edf5203976166afc39062"
+    },
+    {
+      "file": "release.json",
+      "bytes": 441,
+      "sha256": "6d18fb13760ff358c9a8c0fb90f3c534a7e854fef73810210a332c07a168ad0e"
+    },
+    {
+      "file": "SchoolFlow-parent-beta.apk",
+      "bytes": 69274138,
+      "sha256": "937aec51e4e7aaf881f8b8117ca4cdd2ad16705bb34de73ec52d50b830626f0b"
+    },
+    {
+      "file": "styles.css",
+      "bytes": 849,
+      "sha256": "4e9dc330e2f5b299f94537ed847a7309436c7430d1cb49e5eae182fd82b7315d"
+    },
+    {
+      "file": "parent-screenshots\\home.png",
+      "bytes": 176216,
+      "sha256": "4fd028ebb8b6249753686cef30b0246441c5fa1931e129b4f9a949b024ebbb35"
+    },
+    {
+      "file": "parent-screenshots\\review.png",
+      "bytes": 227450,
+      "sha256": "f0fd40b94a46490fe52f697089c9a377d9465f34ccd201b2190ad675911a9e1f"
+    },
+    {
+      "file": "parent-screenshots\\scan.png",
+      "bytes": 235901,
+      "sha256": "a0a06a5c559f3db340ef96655a8359f9fb3717af95cfb953a394b68676f289ee"
+    },
+    {
+      "file": "parent-screenshots\\settings.png",
+      "bytes": 237208,
+      "sha256": "8dbd216b311ec2618743db92a5fd7ec17008d634a8dffa5e74de76d137360ff5"
+    }
+  ],
+  "errors": []
+}

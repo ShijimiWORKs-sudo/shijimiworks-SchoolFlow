@@ -92,3 +92,7 @@ run `48728917885` attempt 1、test commit `c0dc5f9edc7ace29a2b16fff04070cfa83606
 ## 両APIの先行全工程試験
 
 run `48728766386`（test `d0588f2`、同じ最終APK `c9442e3`）はAPI30/36とも全16フロー成功。API36の継続ログ監査は1001.0秒・5291行・本文sentinel0件、online app UIDのIPv4/IPv6は0 packets/0 bytes。原本削除・破損保護・明示初期化・再起動も成功した。記録は `test-logs/parent-beta/native-first-full-48728766386.json`。公開ゲート用のrun/API/APK digestをprovenanceへ直接記録する後続形式とは区別して保存する。
+
+## 公開後の取得確認
+
+公開前evidence commit `a902e23`、Pages commit `014e064` の順で反映し、公開URLから4画面と12ファイルを検査した。ブラウザーで取得したAPKのSHA256は固定した最終APKと一致。全ファイルのbytes/hash一致、横はみ出しなし、pageerrorなしを確認。記録は `test-logs/parent-beta/pages-published.json`・`pages-published.png`・`publication.json`。これは物理Androidへのインストール成功を代替するものではない。
