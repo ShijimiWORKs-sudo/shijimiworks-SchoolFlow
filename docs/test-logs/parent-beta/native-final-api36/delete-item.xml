@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="25.527" timestamp="2026-12-11T07:26:07">
+    <testcase id="Explicit local item deletion survives a cold restart" name="Explicit local item deletion survives a cold restart" classname="Explicit local item deletion survives a cold restart" file="tests/parent-mobile/delete-item.yaml" time="25.512" timestamp="2026-12-11T07:26:07" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

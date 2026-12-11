@@ -1,0 +1,13 @@
+{
+  "buildRun": 48722927172,
+  "apkSourceCommit": "c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88",
+  "testCommit": "887e214f5429226407ba3728cbea63b85b7c7a03",
+  "workflowAttempt": 1,
+  "nativeRun": 48733990365,
+  "androidApi": 30,
+  "applicationSourceIdentical": true,
+  "probeOnly": false,
+  "physicalDeviceTested": false,
+  "googleSyncTested": false,
+  "installedApkSha256": "937aec51e4e7aaf881f8b8117ca4cdd2ad16705bb34de73ec52d50b830626f0b"
+}

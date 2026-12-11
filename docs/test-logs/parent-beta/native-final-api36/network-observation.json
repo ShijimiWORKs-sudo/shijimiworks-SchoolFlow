@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "onlineValidated": true,
+  "measurement": "Android app UID OUTPUT counters during synthetic JPEG OCR and large-text repeat",
+  "scopeLimit": "Does not measure other UIDs such as OS calendar sync, Google services or isolated PDF workers. No real documents/accounts used.",
+  "traffic": {
+    "ipv4": {
+      "packets": 0,
+      "bytes": 0
+    },
+    "ipv6": {
+      "packets": 0,
+      "bytes": 0
+    }
+  },
+  "googleSyncTested": false,
+  "physicalDeviceTested": false
+}

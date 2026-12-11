@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="113.332" timestamp="2026-12-11T07:17:39">
+    <testcase id="Bundled tilted dark and small-print recognition with explicit uncertainty" name="Bundled tilted dark and small-print recognition with explicit uncertainty" classname="Bundled tilted dark and small-print recognition with explicit uncertainty" file="tests/parent-mobile/quality.yaml" time="113.269" timestamp="2026-12-11T07:17:40" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="35.246" timestamp="2026-12-11T07:24:02">
+    <testcase id="Online synthetic JPEG recognition while app UID traffic is monitored" name="Online synthetic JPEG recognition while app UID traffic is monitored" classname="Online synthetic JPEG recognition while app UID traffic is monitored" file="tests/parent-mobile/online.yaml" time="35.224" timestamp="2026-12-11T07:24:02" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="30.768" timestamp="2026-12-11T07:25:27">
+    <testcase id="Delete the first original and OCR while retaining its confirmed item" name="Delete the first original and OCR while retaining its confirmed item" classname="Delete the first original and OCR while retaining its confirmed item" file="tests/parent-mobile/delete-original.yaml" time="30.751" timestamp="2026-12-11T07:25:27" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

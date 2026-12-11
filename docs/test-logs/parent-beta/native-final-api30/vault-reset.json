@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "objectCount": 0,
+  "documentCount": 0,
+  "temporaryCounts": {
+    "staging": 0,
+    "previews": 0
+  },
+  "objects": {},
+  "documentGroups": {},
+  "appPrivateFileCount": 6,
+  "privateAreaFileCounts": {
+    "no_backup": 0,
+    "files": 1,
+    "cache": 0,
+    "shared_prefs": 3,
+    "databases": 2,
+    "other": 0
+  },
+  "rawMediaHeaderCount": 0,
+  "plaintextSentinelMatches": 0,
+  "scope": "synthetic app no_backup/files/cache/shared_prefs/databases; assets/native libraries/code_cache/system stores excluded; direct file headers/sentinels and deletion observation, not key extraction or forensic erasure proof"
+}

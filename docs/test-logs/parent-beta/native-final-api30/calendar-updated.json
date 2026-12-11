@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "phase": "updated",
+  "scope": "synthetic LOCAL calendar only",
+  "eventCount": 1,
+  "googleSyncTested": false
+}

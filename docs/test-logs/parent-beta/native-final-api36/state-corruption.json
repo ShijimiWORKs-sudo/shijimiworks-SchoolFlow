@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "originalSha256": "aeda3d714e69b61ad1929de441e3f229c4ab2b0cd289e2b515395597455b687a",
+  "corruptSha256": "9cdb6408cd460e17ed71f962a0854d202017b48e89c05ac9e0ed4cd60651d226",
+  "byteCount": 58900,
+  "rawContentStored": false,
+  "physicalDeviceTested": false,
+  "automaticResetObserved": false,
+  "explicitResetRemovedObjectsAndMarkers": true
+}

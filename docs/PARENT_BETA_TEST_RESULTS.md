@@ -4,7 +4,21 @@
 
 ## 判定の扱い
 
-この文書は実行途中の記録。静的検査と単体試験の成功だけで、実資料テスター配布可能とは判断しない。署名APKと同一ソースによるエミュレータ試験、オンライン通信観測、安全な取込・一時ファイル削除を確認し、最終ビルド報告に配布可否を記録する。
+最終判定：開発者の合成資料試験と公開前ゲートはPASS。Androidの管理された保護者向けテストへ配布可能。本人/テスターの実機、Google家族共有、LINE、iPhone実行の未確認事項は後述のとおり残る。
+
+| 最終確認 | 結果 |
+|---|---|
+| 固定した配布APK | source c9442e3、SHA256 937aec51e4e7aaf881f8b8117ca4cdd2ad16705bb34de73ec52d50b830626f0b |
+| Android 11 / API30 | 全16フロー成功、継続ログ875.1秒・4375行、本文sentinel0 |
+| Android 16 / API36 | 全16フロー成功、継続ログ913.7秒・5301行、本文sentinel0 |
+| online通信 | 両APIのapp UID OUTPUTはIPv4/IPv6とも0 packets/0 bytes。別UIDのOS同期等は観測対象外 |
+| 保存・削除 | 暗号化object、前景previewと背景回収、原本/文章3 object削除、破損時の非破壊停止、明示初期化後0 object/0 markerを確認 |
+| カレンダー | LOCAL providerの登録1件・更新1件・明示削除0件を独立照合。Google/家族/LINE同期の試験ではない |
+| 最終run / test commit | [48733990365](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48733990365) / 887e214f5429226407ba3728cbea63b85b7c7a03 |
+| 公開前ゲート | source/run/API/ABI/APK digest・全testcaseを照合してPASS。人工故障系8試験で17不合格ケースを拒否 |
+| 説明書・配布画面 | PDF7頁を全頁視認、実画面4枚、4リンク。配布4画面の390px表示と12ファイル/実APKダウンロードのローカル照合PASS |
+
+最終証跡は `test-logs/parent-beta/release-gate.json` と `native-final-api30/`・`native-final-api36/`。以下の不合格・部分合格runは修正経緯として残し、最終合格へ置き換えたり未到達工程を成功扱いにしたりしていない。
 
 ## ローカルで確認済み
 
@@ -49,7 +63,7 @@
 
 - Android run 48716333346：`3a7dca82` のrelease APK生成・artifact verifier全検査成功。APK SHA256はbuild報告とverification.jsonで照合。
 - iOS run 48716333372：同コミットのunsigned arm64 Simulator Release compile成功。iOSネイティブ実行、署名、実機試験は未実施。
-- Android native実行試験 run 48717711977：APK source `3a7dca82`、test source `58be30b`、アプリソースの同一性を検証してAPI30/36で実行し、両方で初回OCR失敗。R8がreflectionから利用するML Kit registrarの引数なしconstructorを除去していた。consumer rulesで明示保持し、旧失敗APKを拒否できるDEX実体検査を追加した。修正版の実行成功は別途確認する。
+- Android native実行試験 run 48717711977：APK source `3a7dca82`、test source `58be30b`、アプリソースの同一性を検証してAPI30/36で実行し、両方で初回OCR失敗。R8がreflectionから利用するML Kit registrarの引数なしconstructorを除去していた。consumer rulesで明示保持し、旧失敗APKを拒否できるDEX実体検査を追加した。修正後の実行結果は後続runと冒頭の最終判定に記録した。
 
 追加UIレビューで、削除した確認済み候補を再登録可能に見せる表示、削除済み項目の選択残り、抽出項目なし資料の確認待ち漏れを修正。削除の墓標をUIでも反映し、外部送信・再確定のdomain防止策と一致させた。
 
@@ -57,11 +71,11 @@
 
 `cb1b873` APKのAPI30/36両方で、初回機内モードの実PNG/PDF文字認識、訂正確定・再起動保持、端末カレンダーの登録・更新・削除と独立provider照合が成功した。画像補正の再描画で表示高さが縮み、補正値が画面外へ移動したため品質試験が停止。placeholderの高さを固定し、再描画後に実値を確認する手順へ修正した。
 
-API36は完了した段階のUIDログ監査で本文sentinel/ML Kit初期化失敗0件。API30はlogcatの`--uid`非対応で監視自体が開始できていなかったためFAIL。互換監視方式で再実行する。オンライン送信、一時ファイル・削除・異常入力の後半試験は未到達なので、このrunでは実資料配布を許可しない。証跡は `test-logs/parent-beta/native-partial-48721027358.json`。
+API36は完了した段階のUIDログ監査で本文sentinel/ML Kit初期化失敗0件。API30はlogcatの`--uid`非対応で監視自体が開始できていなかったためFAIL。互換するbinary UID監視方式へ変更し、後続runで確認した。オンライン送信、一時ファイル・削除・異常入力の後半試験は未到達なので、このrunでは実資料配布を許可しない。証跡は `test-logs/parent-beta/native-partial-48721027358.json`。
 
 ## 最終候補の追加検査
 
-`c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88` のbuild run `48722927172` は成功。日本語モデル・ML Kit registrarの実体・権限・バックアップ・署名を検査済み。カレンダーのAPI24互換時刻検証はJVMで3件成功。Windowsの既存回帰run `48722927327` も成功。完成APKでの全16操作フローは実行中であり、配布判定とは区別する。
+`c9442e343b5cb9f8fb858cc5ddaaf71ade38ba88` のbuild run `48722927172` は成功。日本語モデル・ML Kit registrarの実体・権限・バックアップ・署名を検査済み。カレンダーのAPI24互換時刻検証はJVMで3件成功。Windowsの既存回帰run `48722927327` も成功。完成APKでの最終操作フローと配布判定は冒頭に記録した。
 
 ## 後半試験への進行と公開手順レビュー
 
@@ -73,7 +87,7 @@ API36の同runは初回アプリ起動前のADB切断で停止した。端末設
 
 ## 最終形式のAndroid 11実行記録
 
-run `48728917885` attempt 1、test commit `c0dc5f9edc7ace29a2b16fff04070cfa83606b64` のAPI30は全16フロー成功。完成APK SHA256・build run・test commit・実API/ABIの照合も成功。オンラインIPv4/IPv6のapp UID OUTPUTはともに0 packets/0 bytes。ログは857.6秒を連続観測し4378行・本文sentinel0件。原本削除で対象の暗号化object3個を除去、明示初期化後は原本marker/objectとも0。破損時の自動初期化を行わないことも確認した。実証跡は `test-logs/parent-beta/native-api30/`、集計は `native-api30-summary.json`。同runのAPI36は接続切断で失敗し、attempt 2を実行中。両APIの合格が揃うまでは配布しない。
+run `48728917885` attempt 1、test commit `c0dc5f9edc7ace29a2b16fff04070cfa83606b64` のAPI30は全16フロー成功。完成APK SHA256・build run・test commit・実API/ABIの照合も成功。オンラインIPv4/IPv6のapp UID OUTPUTはともに0 packets/0 bytes。ログは857.6秒を連続観測し4378行・本文sentinel0件。原本削除で対象の暗号化object3個を除去、明示初期化後は原本marker/objectとも0。破損時の自動初期化を行わないことも確認した。実証跡は `test-logs/parent-beta/native-api30/`、集計は `native-api30-summary.json`。同runのAPI36はattempt 1で接続切断、attempt 2で画面外の取消ボタンを押す試験の不備により失敗した。取消ボタン自身を表示してから押すよう修正し、同型の7フローも確認した。test `887e214` のrun `48733990365` で両APIを再実行し、冒頭の最終合格記録を得た。
 
 ## 両APIの先行全工程試験
 

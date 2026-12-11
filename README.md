@@ -6,7 +6,7 @@
 
 `work/schoolflow-parent-beta` で、端末内の撮影・画像/PDF取込、日本語ML Kitによる文字認識、端末内解析、暗号化保存、確認済み予定のOSカレンダー登録を実装しています。P0のクラウド経路から独立し、資料を外部OCR/AIへ送信しません。Android v0.2.0 / build 3の署名付きAPKは開発PCなしで起動できます。
 
-[ビルド・配布判定](docs/PARENT_BETA_BUILD_REPORT.md)、[試験結果とログ](docs/PARENT_BETA_TEST_RESULTS.md)、[保護者向け手順書](docs/PARENT_TEST_GUIDE.md)、[共有カレンダーの準備](docs/PARENT_CALENDAR_SETUP.md)、[アンケート](docs/PARENT_TEST_QUESTIONNAIRE.md)を参照してください。実機の機種/OS、Google家族共有、LINE反映は未確認です。iOSは署名なしコンパイル成功、署名済み配布は未実施です。
+[Androidダウンロード](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/parent-beta/) / [ビルド・配布判定](docs/PARENT_BETA_BUILD_REPORT.md)、[試験結果とログ](docs/PARENT_BETA_TEST_RESULTS.md)、[保護者向け手順書](docs/PARENT_TEST_GUIDE.md)、[共有カレンダーの準備](docs/PARENT_CALENDAR_SETUP.md)、[アンケート](docs/PARENT_TEST_QUESTIONNAIRE.md)を参照してください。実機の機種/OS、Google家族共有、LINE反映は未確認です。iOSは署名なしコンパイル成功、署名済み配布は未実施です。
 
 ## 既存P0・合成資料専用の確認版
 

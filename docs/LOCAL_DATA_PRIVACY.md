@@ -47,3 +47,9 @@ Android は実資料表示中に FLAG_SECURE を有効にして screenshot／rec
 - logcat・JavaScript error・解析 SDK に原文やファイル名が記録されないこと。
 
 commit `3a7dca82e7ce9a5b8d97a7d31d6444581bf0b058` の [Android 成果物検査](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48716333346) では禁止通信権限の不在、backup の両経路、非公開 camera／隔離 PDF service、日本語モデル同梱と署名を確認した。これは構造検査であり、端末の backup／移行、ネットワーク実測、削除後の残留確認を代替しない。この一覧の未実施項目は `PARENT_BETA_TEST_RESULTS.md` に残す。合成資料による試験が終わる前に、一般保護者へ実資料テストの安全確認済みとは伝えない。
+
+## 最終Android開発者検証
+
+最終APK source `c9442e3`、native run `48733990365` のAPI30/36で、各16フロー、継続app UIDログ監査、online app UIDのIPv4/IPv6 OUTPUT 0、一時画像回収、暗号化object検査、原本/文章削除、破損時非破壊停止、明示初期化・再起動が成功した。構造検査では完成APKのbackup/cloud/D2D除外を確認。公開ゲートは `test-logs/parent-beta/release-gate.json`。
+
+これに基づき、個人情報を隠し、先に合成試料で動作確認する保護者向け限定テストを許可する。物理端末のbackup/restore/移行、各社Android、iPhone、OSやGoogleサービス等の別UID通信、Google/LINEの実アカウント同期は未確認であり、この開発者ゲートに含めない。端末内の平文一時処理、暗号学的削除と物理消去の違いについては前述の制限を維持する。

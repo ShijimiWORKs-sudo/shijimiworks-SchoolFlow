@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="8.404" timestamp="2026-12-11T07:26:54">
+    <testcase id="Only an explicit reset may discard the corrupted synthetic data" name="Only an explicit reset may discard the corrupted synthetic data" classname="Only an explicit reset may discard the corrupted synthetic data" file="tests/parent-mobile/corrupt-reset.yaml" time="8.39" timestamp="2026-12-11T07:26:54" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

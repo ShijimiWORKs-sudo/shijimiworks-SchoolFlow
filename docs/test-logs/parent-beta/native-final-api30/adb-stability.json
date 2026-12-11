@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "requiredConsecutiveSamples": 20,
+  "observedConsecutiveSamples": 20,
+  "durationSeconds": 19.37,
+  "scope": "After airplane/Wi-Fi/data/font setup and before app launch or log monitoring",
+  "observations": [
+    {
+      "attempt": 1,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 2,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 3,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 4,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 5,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 6,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 7,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 8,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 9,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 10,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 11,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 12,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 13,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 14,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 15,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 16,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 17,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 18,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 19,
+      "result": "device-and-root-confirmed"
+    },
+    {
+      "attempt": 20,
+      "result": "device-and-root-confirmed"
+    }
+  ],
+  "reconnectedDuringMonitoring": false
+}

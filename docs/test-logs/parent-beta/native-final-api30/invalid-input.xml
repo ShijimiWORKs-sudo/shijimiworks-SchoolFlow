@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="88.638" timestamp="2026-12-11T07:20:04">
+    <testcase id="Native PDF parser rejects corrupt encrypted and oversized local documents" name="Native PDF parser rejects corrupt encrypted and oversized local documents" classname="Native PDF parser rejects corrupt encrypted and oversized local documents" file="tests/parent-mobile/invalid-input.yaml" time="88.597" timestamp="2026-12-11T07:20:04" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

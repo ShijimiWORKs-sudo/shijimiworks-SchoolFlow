@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="20.4" timestamp="2026-12-11T07:17:07">
+    <testcase id="Explicit deletion of only the mapped synthetic calendar event" name="Explicit deletion of only the mapped synthetic calendar event" classname="Explicit deletion of only the mapped synthetic calendar event" file="tests/parent-mobile/calendar-delete.yaml" time="20.384" timestamp="2026-12-11T07:17:07" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

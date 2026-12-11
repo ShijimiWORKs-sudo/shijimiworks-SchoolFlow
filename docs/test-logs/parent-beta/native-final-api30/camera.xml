@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="24.637" timestamp="2026-12-11T07:22:55">
+    <testcase id="Emulator synthetic camera uses app-private capture and can be cancelled" name="Emulator synthetic camera uses app-private capture and can be cancelled" classname="Emulator synthetic camera uses app-private capture and can be cancelled" file="tests/parent-mobile/camera.yaml" time="24.623" timestamp="2026-12-11T07:22:55" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

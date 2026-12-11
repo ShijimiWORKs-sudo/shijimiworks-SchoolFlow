@@ -1,6 +1,6 @@
 # 保護者向け端末内テスト版 ビルド報告
 
-更新日：2026-12-11（日本時間）。署名付きAndroid APKは完成。全工程の最終実行試験中で、実資料テスターへの配布はまだ開始していない。
+更新日：2026-12-11（日本時間）。署名付きAndroid APKの全工程試験と公開前ゲートに合格。管理された保護者向けテストへ配布可能と判定した。実機受入、Google家族共有、LINE反映、Apple署名配布は未確認。公開URLの最終確認は末尾に記録する。
 
 ## Android成果物
 
@@ -15,7 +15,7 @@
 | 起動 | standalone release。Metro・PC・通常DB/APIは不要 |
 | APK SHA256 | 937aec51e4e7aaf881f8b8117ca4cdd2ad16705bb34de73ec52d50b830626f0b |
 | 署名証明書SHA256 | bea92b17b199504f27f25a1f7772bafbad33acbae24ecb1aa546b0f6a34a869c |
-| 配布先 | 公開ゲートの合格後、GitHub Pagesのparent-beta配下へ掲載する |
+| 配布先 | [Android配布ページ](https://shijimiworks-sudo.github.io/shijimiworks-SchoolFlow/parent-beta/)（公開後の取得確認を末尾に記録） |
 
 [完成APK検査](test-logs/parent-beta/apk-verification.json)で、同梱Hermes、2 ABI、6合成試料、日本語モデル5部品、ML Kit registrarのpublic引数なしconstructor実体、通信権限不在、backup/cloud/D2D除外、非公開カメラ、隔離PDF処理、署名を照合した。ダウンロード後のSHA256も一致。実行試験はこのAPKを固定して行い、後続の試験・説明書コミットによるアプリソース差分がないことを確認する。
 
@@ -33,7 +33,11 @@ Androidの端末内撮影、JPEG/PNG・PDFの取込、対象ページ選択、�
 
 [開発者試験結果](PARENT_BETA_TEST_RESULTS.md) と `test-logs/parent-beta/` に記録を保存する。Windowsの既存回帰 [run 48722927327](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48722927327) は成功。モバイル純粋ロジック90件、native境界/検証器19件、JVM時刻検証3件も成功した。Linux CIの純粋ロジックは89件成功・Windows専用画像再生成1件skip。
 
-Android API30/36で、初回機内モード、文字認識・訂正保存、カレンダー登録/更新/削除、画像品質、異常入力、ローカルファイル選択、撮影、オンライン通信、文字拡大、削除、破損復旧、初期化を同一APKで検査中。両OSの全16フロー・継続ログ・通信counter・保管領域の検査が揃うまで配布判定を行わない。
+[最終native run 48733990365](https://github.com/ShijimiWORKs-sudo/shijimiworks-SchoolFlow/actions/runs/48733990365)（test commit `887e214f5429226407ba3728cbea63b85b7c7a03`）で、Android API30/36とも全16フロー成功。初回機内モード、文字認識・訂正保存、カレンダー登録/更新/削除、画像品質、異常入力、ローカルファイル選択、撮影、オンライン通信、文字拡大、原本/項目削除、破損保護、明示初期化・再起動を同じ完成APKで実行した。
+
+両APIでonline app UID OUTPUTはIPv4/IPv6とも0 packets/0 bytes。継続ログ監査はAPI30が875.1秒・4375行、API36が913.7秒・5301行で、本文sentinel/ML Kit初期化失敗は0件。OS同期・Googleサービス・隔離PDF worker等の別UID通信をこのcounterの観測結果へ含めない。
+
+[公開ゲート](test-logs/parent-beta/release-gate.json)はAPK SHA256・source/test commit・build/native run・実API/ABI・全testcase・監視/保存/削除の整合性を照合してPASS。実証跡は `test-logs/parent-beta/native-final-api30/` と `native-final-api36/` に保存した。配布ページの4画面は390px幅で横はみ出しなし、実APKダウンロードhash一致、12公開対象ファイルの取得一致を確認した。
 
 本人のAndroid/iPhone実機、Google共有カレンダーの端末間同期、LINE表示、実学校プリントの精度・処理時間、一般保護者の10〜15分テスト、物理端末のbackup/restore/移行は未実施。API24端末とarm64実機での実行も未確認。エミュレータ・設定検査の結果をこれらの成功へ置き換えない。
 
