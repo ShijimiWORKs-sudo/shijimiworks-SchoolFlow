@@ -1,0 +1,87 @@
+name: SchoolFlow parent beta
+on:
+  push:
+    branches:
+      - work/schoolflow-parent-beta
+    paths:
+      - apps/mobile/**
+      - package*.json
+      - .github/workflows/parent-beta.yml
+      - scripts/*parent*
+      - tests/parent*/**
+  workflow_dispatch: null
+permissions:
+  contents: read
+concurrency:
+  group: parent-beta-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  SCHOOLFLOW_MODE: parent-local
+  EXPO_NO_DOTENV: "1"
+  CI: "1"
+jobs:
+  android-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+      - run: npm ci
+      - name: Generate release native project
+        working-directory: apps/mobile
+        env:
+          SCHOOLFLOW_SIGNING: github
+        run: npx expo prebuild --platform android --no-install
+      - name: Build signed standalone APK
+        id: native-build
+        working-directory: apps/mobile/android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SCHOOLFLOW_ANDROID_KEYSTORE }}
+          SF_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.SCHOOLFLOW_ANDROID_PASSWORD }}
+          SF_ANDROID_KEY_ALIAS: ${{ secrets.SCHOOLFLOW_ANDROID_ALIAS }}
+        run: >-
+          test -n "$KEYSTORE_BASE64"
+
+          export SF_ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/schoolflow-preview.p12"
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode >
+          "$SF_ANDROID_KEYSTORE_PATH"
+
+          chmod 600 "$SF_ANDROID_KEYSTORE_PATH"
+
+          trap 'rm -f "$SF_ANDROID_KEYSTORE_PATH"' EXIT
+
+          ./gradlew :app:assembleRelease --no-daemon --max-workers=2
+          -Dorg.gradle.jvmargs=-Xmx4g
+          -Pandroid.enablePngCrunchInReleaseBuilds=false
+           -PreactNativeArchitectures=arm64-v8a,x86_64
+      - name: Collect signed compilation artifact
+        run: >-
+          mkdir -p .local/parent-build
+
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          .local/parent-build/SchoolFlow-parent-beta.apk
+
+          sha256sum .local/parent-build/SchoolFlow-parent-beta.apk >
+          .local/parent-build/SHA256.txt
+      - name: Upload candidate APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SchoolFlow-parent-beta-${{ github.sha }}
+          path: .local/parent-build/
+          if-no-files-found: error
+          retention-days: 30

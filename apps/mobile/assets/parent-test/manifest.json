@@ -1,0 +1,49 @@
+{
+  "syntheticOnly": true,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "text": "お試し用プリント（架空の学校）\n令和9年1月22日（金）授業参観\n午後2時から午後3時まで\n場所：体育館\n参加票は令和9年1月18日までに提出\n持ち物：上履き、筆記用具（当日持参）\n教材費500円は令和9年1月20日までに支払い\n雨天の場合は延期\n実在する学校・児童の情報は含みません。"
+    },
+    {
+      "pageNumber": 2,
+      "text": "お試し用プリント（架空の学校）\n日程変更のお知らせ\n授業参観を変更します\n令和9年1月23日（金）午後2時\n集合時間：午後1時45分\n場所：体育館\n曜日と日付が一致しない確認用の資料です。"
+    },
+    {
+      "pageNumber": 3,
+      "text": "お試し用プリント（架空の学校）\n中止のお知らせ\n令和9年2月5日の遠足は中止です\n次回の日程は未定です。\n原文の確認をしてから予定を変更してください。"
+    }
+  ],
+  "files": [
+    {
+      "name": "parent-notice.png",
+      "bytes": 111731,
+      "sha256": "0d701439a95f626a531f0bece7a37044844ee8b19d981ca7213fdab9e0b02026"
+    },
+    {
+      "name": "parent-notice.jpg",
+      "bytes": 157047,
+      "sha256": "09e9daff3e6b2bda29d00ae7e0094ec652949bdfe08dd4c821d62c3108581e05"
+    },
+    {
+      "name": "parent-notice.pdf",
+      "bytes": 240371,
+      "sha256": "b2b421f89be611dd1afd165be2a05679d1e9d9a370d7414a0d0025ebc35287a9"
+    },
+    {
+      "name": "parent-dark.png",
+      "bytes": 95633,
+      "sha256": "52a7b569f8b6f283e63d738c31c518b7ae361c3d2764a2976ee1625ffce654d5"
+    },
+    {
+      "name": "parent-tilted.png",
+      "bytes": 252969,
+      "sha256": "1e3c17591302e613b642b033999362a606ef328de6a0b43f17c7ec67ba5cff9b"
+    },
+    {
+      "name": "parent-small.png",
+      "bytes": 36840,
+      "sha256": "94bcc3e8f7fa440b271dc3cbe09c636dd212fb1573fc63ca5186e8c3890765ab"
+    }
+  ]
+}

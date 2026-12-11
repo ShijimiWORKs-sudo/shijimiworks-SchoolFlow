@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+  <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+  <application android:allowBackup="false" android:fullBackupContent="@xml/schoolflow_backup_rules" android:dataExtractionRules="@xml/schoolflow_data_extraction_rules" tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules">
+    <activity android:name=".PrivateCaptureActivity" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+    <service android:name=".PdfSandboxService" android:exported="false" android:isolatedProcess="true" android:process=":schoolflow_pdf" />
+  </application>
+</manifest>
