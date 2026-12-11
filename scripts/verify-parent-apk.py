@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import sys
 import zipfile
 
@@ -22,6 +23,11 @@ base.FORBIDDEN_PERMISSIONS = (base.FORBIDDEN_PERMISSIONS - {"android.permission.
 REQUIRED_PERMISSIONS = {"android.permission.CAMERA", "android.permission.READ_CALENDAR", "android.permission.WRITE_CALENDAR"}
 DOMAINS = {"root", "file", "database", "sharedpref", "external", "device_root", "device_file", "device_database", "device_sharedpref"}
 SAMPLE_NAMES = {"parent-notice.png", "parent-notice.jpg", "parent-notice.pdf", "parent-dark.png", "parent-tilted.png", "parent-small.png"}
+MLKIT_REGISTRARS = {
+    "com.google.mlkit.common.internal.CommonComponentRegistrar",
+    "com.google.mlkit.vision.text.internal.TextRegistrar",
+    "com.google.mlkit.vision.common.internal.VisionCommonRegistrar",
+}
 # Official Google Maven text-recognition-japanese:16.0.1 AAR, inspected 2026-12-11.
 # No network is used by this verifier. The hashes prove Japanese model assets are embedded.
 MODEL_HASHES = {
@@ -144,6 +150,107 @@ def verify_models(apk: Path) -> dict:
     return {"bundled_japanese_model": "com.google.mlkit:text-recognition-japanese:16.0.1", "verified_model_components": len(MODEL_HASHES)}
 
 
+def dex_registrar_constructors(data: bytes) -> dict[str, bool]:
+    """Inspect defined DEX methods, not strings/references that survive stripping.
+
+    Only production DEX 035-040 is accepted. DEX 041 containers need a separate
+    parser if the release toolchain eventually adopts that experimental format.
+    Format: https://source.android.com/docs/core/runtime/dex-format
+    """
+    base.require(112 <= len(data) <= 64 * 1024 * 1024, "Invalid DEX size")
+    base.require(data[:4] == b"dex\n" and data[4:8] in {b"035\0", b"037\0", b"038\0", b"039\0", b"040\0"}, "Unsupported DEX format")
+
+    def uint(offset: int) -> int:
+        base.require(0 <= offset <= len(data) - 4, "Invalid DEX offset")
+        return struct.unpack_from("<I", data, offset)[0]
+
+    def table(header: int, width: int) -> tuple[int, int]:
+        size, offset = uint(header), uint(header + 4)
+        base.require(offset <= len(data) and size <= (len(data) - offset) // width, "Invalid DEX table")
+        return size, offset
+
+    def uleb(offset: int) -> tuple[int, int]:
+        value = 0
+        for index in range(5):
+            base.require(0 <= offset < len(data), "Truncated DEX integer")
+            byte = data[offset]
+            offset += 1
+            value |= (byte & 127) << (index * 7)
+            if byte < 128:
+                base.require(value <= 0xffffffff, "Invalid DEX integer")
+                return value, offset
+        raise base.VerificationError("Invalid DEX integer")
+
+    base.require(uint(32) == len(data) and uint(36) == 112 and uint(40) == 0x12345678, "Invalid DEX header")
+    strings_size, strings_off = table(56, 4)
+    types_size, types_off = table(64, 4)
+    protos_size, protos_off = table(72, 12)
+    methods_size, methods_off = table(88, 8)
+    classes_size, classes_off = table(96, 32)
+
+    def string(index: int) -> bytes:
+        base.require(index < strings_size, "Invalid DEX string index")
+        _, offset = uleb(uint(strings_off + index * 4))
+        end = data.find(b"\0", offset)
+        base.require(end >= offset, "Unterminated DEX string")
+        return data[offset:end]
+
+    def type_name(index: int) -> bytes:
+        base.require(index < types_size, "Invalid DEX type index")
+        return string(uint(types_off + index * 4))
+
+    expected = {("L" + name.replace(".", "/") + ";").encode("ascii"): name for name in MLKIT_REGISTRARS}
+    result = {}
+    for index in range(classes_size):
+        offset = classes_off + index * 32
+        class_index = uint(offset)
+        name = expected.get(type_name(class_index))
+        if name is None:
+            continue
+        base.require(name not in result, "Duplicate ML Kit registrar definition")
+        result[name] = False
+        cursor = uint(offset + 24)
+        if cursor == 0:
+            continue
+        sizes = []
+        for _ in range(4):
+            size, cursor = uleb(cursor)
+            sizes.append(size)
+        base.require(sum(sizes) <= len(data), "Invalid DEX class data")
+        for _ in range(sizes[0] + sizes[1]):
+            _, cursor = uleb(cursor)
+            _, cursor = uleb(cursor)
+        method_index = 0
+        for _ in range(sizes[2]):
+            difference, cursor = uleb(cursor)
+            flags, cursor = uleb(cursor)
+            code_offset, cursor = uleb(cursor)
+            method_index += difference
+            base.require(method_index < methods_size, "Invalid DEX method index")
+            owner, prototype, method_name = struct.unpack_from("<HHI", data, methods_off + method_index * 8)
+            base.require(owner == class_index and prototype < protos_size, "Invalid DEX method owner")
+            prototype_offset = protos_off + prototype * 12
+            parameters = uint(prototype_offset + 8)
+            no_arguments = parameters == 0 or uint(parameters) == 0
+            if string(method_name) == b"<init>" and no_arguments and type_name(uint(prototype_offset + 4)) == b"V":
+                # public + constructor, with a defined code body (not merely a method_id).
+                result[name] = uint(offset + 4) & 1 == 1 and flags & 0x10001 == 0x10001 and 0 < code_offset <= len(data) - 16
+    return result
+
+
+def verify_registrars(apk: Path) -> dict:
+    found = {}
+    with zipfile.ZipFile(apk) as archive:
+        for member in archive.namelist():
+            if re.fullmatch(r"classes(?:[2-9][0-9]*)?\.dex", member):
+                current = dex_registrar_constructors(archive.read(member))
+                base.require(not (found.keys() & current.keys()), "Duplicate ML Kit registrars across DEX files")
+                found.update(current)
+    for name in sorted(MLKIT_REGISTRARS):
+        base.require(found.get(name) is True, "ML Kit public no-argument constructor is missing: " + name)
+    return {"verified_mlkit_registrar_constructors": len(found)}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("apk", type=Path)
@@ -160,7 +267,8 @@ def main() -> int:
             report["apk_sha256"] = base.sha256_stream(stream)
         report.update(base.verify_zip(apk))
         report.update(verify_models(apk))
-        report["checks"].append({"name": "hermes_arm64_six_fixtures_and_japanese_model", "status": "PASS"})
+        report.update(verify_registrars(apk))
+        report["checks"].append({"name": "hermes_arm64_six_fixtures_japanese_model_and_registrars", "status": "PASS"})
         aapt, signer = base.sdk_tools()
         dump = lambda *arguments: base.run([str(aapt), "dump", *arguments, str(apk)])
         manifest = base.run([str(aapt), "dump", "xmltree", str(apk), "AndroidManifest.xml"])

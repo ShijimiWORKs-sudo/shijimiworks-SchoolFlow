@@ -16,7 +16,7 @@
 | モバイル型検査 | 成功 | test-logs/parent-beta/typecheck.txt |
 | 旧モバイル＋parent純粋ロジック | 87件成功 | test-logs/parent-beta/unit.txt |
 | Android/iOS JS出力 | Hermes生成・現在ソース照合成功。native実行ではない | test-logs/parent-beta/metro-export.txt |
-| native境界・APK検証器の故障系 | 15件成功。Android/iOSのソース検査。実APK/実行とは別判定 | tests/parent-native |
+| native境界・APK検証器の故障系 | 19件成功。Android/iOSのソース検査。実APK/実行とは別判定 | tests/parent-native |
 
 ## レビューで修正した不具合
 
@@ -41,3 +41,12 @@
 外部予定の更新が成功した直後に応答が失われた場合、元の署名と現在の予定が異なるため結果不明を維持する。他者の編集を自動採用しない。現行UIはその署名を新基準へ置き換えないため、その後の管理は外部カレンダーで行う。OS登録画面/ICSの結果不明は、本人が外部に保存されていないことを確認した場合のみ未登録へ戻せる。
 
 追加レビューでは、別ページ/別行事の中止・変更が他の予定に伝播しないよう範囲を修正し、回帰を追加した。外部受け渡し停止中のアンケート提出も、ボタンと共有直前の保存設定確認で拒否する。画面の表示だけを共有許可として扱わない。
+
+
+## 完成バイナリとコンパイル
+
+- Android run 48716333346：`3a7dca82` のrelease APK生成・artifact verifier全検査成功。APK SHA256はbuild報告とverification.jsonで照合。
+- iOS run 48716333372：同コミットのunsigned arm64 Simulator Release compile成功。iOSネイティブ実行、署名、実機試験は未実施。
+- Android native実行試験 run 48717711977：APK source `3a7dca82`、test source `58be30b`、アプリソースの同一性を検証してAPI30/36で実行し、両方で初回OCR失敗。R8がreflectionから利用するML Kit registrarの引数なしconstructorを除去していた。consumer rulesで明示保持し、旧失敗APKを拒否できるDEX実体検査を追加した。修正版の実行成功は別途確認する。
+
+追加UIレビューで、削除した確認済み候補を再登録可能に見せる表示、削除済み項目の選択残り、抽出項目なし資料の確認待ち漏れを修正。削除の墓標をUIでも反映し、外部送信・再確定のdomain防止策と一致させた。

@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+import struct
 import unittest
 import zipfile
 
@@ -40,6 +41,40 @@ def backup_group(name, depth=0, domains=None):
     for domain in domains if domains is not None else sorted(CHECK.DOMAINS):
         result += indent + '  E: exclude\n' + indent + f'    A: domain="{domain}"\n' + indent + '    A: path="."\n'
     return result
+
+
+def registrar_dex(name, *, defined=True, public=True):
+    """Minimal DEX metadata fixture, not an executable Android program."""
+    def leb(number):
+        out = bytearray()
+        while number >= 128:
+            out.append((number & 127) | 128)
+            number >>= 7
+        out.append(number)
+        return out
+    strings = [b"<init>", ("L" + name.replace(".", "/") + ";").encode("ascii"), b"V"]
+    data = bytearray(192)
+    data[:8] = b"dex\n037\0"
+    struct.pack_into("<II", data, 36, 112, 0x12345678)
+    for header, size, offset in [(56, 3, 112), (64, 2, 124), (72, 1, 132), (88, 1, 144), (96, 1, 152)]:
+        struct.pack_into("<II", data, header, size, offset)
+    for index, value in enumerate(strings):
+        struct.pack_into("<I", data, 112 + index * 4, len(data))
+        data.extend(leb(len(value)) + value + b"\0")
+    struct.pack_into("<II", data, 124, 1, 2)
+    struct.pack_into("<III", data, 132, 2, 1, 0)
+    struct.pack_into("<HHI", data, 144, 0, 0, 0)
+    while len(data) % 4:
+        data.append(0)
+    code_offset = len(data)
+    data.extend(bytes(16))
+    class_data = len(data)
+    data.extend(bytes([0, 0, int(defined), 0]))
+    if defined:
+        data.extend(leb(0) + leb(0x10001 if public else 0x10002) + leb(code_offset))
+    struct.pack_into("<IIIIIIII", data, 152, 0, 1, 0xffffffff, 0, 0xffffffff, 0, class_data, 0)
+    struct.pack_into("<I", data, 32, len(data))
+    return bytes(data)
 
 
 class ParentApkTests(unittest.TestCase):
@@ -106,6 +141,32 @@ class ParentApkTests(unittest.TestCase):
         for invalid, available in [(RESOURCES, members), (resources, members - {"res/C3.xml"}), (resources.replace("xml/schoolflow_data_extraction_rules", "xml/other"), members)]:
             with self.subTest(invalid=invalid), self.assertRaises(CHECK.base.VerificationError):
                 CHECK.xml_resource_paths(invalid, "schoolflow_data_extraction_rules", available)
+
+    def test_dex_requires_a_defined_public_constructor_not_a_string_or_reference(self):
+        name = sorted(CHECK.MLKIT_REGISTRARS)[0]
+        self.assertEqual(CHECK.dex_registrar_constructors(registrar_dex(name)), {name: True})
+        self.assertEqual(CHECK.dex_registrar_constructors(registrar_dex(name, defined=False)), {name: False})
+        self.assertEqual(CHECK.dex_registrar_constructors(registrar_dex(name, public=False)), {name: False})
+
+    def test_registrars_are_required_across_multidex_and_missing_constructor_fails(self):
+        with tempfile.TemporaryDirectory(prefix="sf-registrars-") as directory:
+            apk = Path(directory) / "metadata-only.apk"
+            for broken in [False, True]:
+                with zipfile.ZipFile(apk, "w") as archive:
+                    for index, name in enumerate(sorted(CHECK.MLKIT_REGISTRARS)):
+                        member = "classes" + (str(index + 1) if index else "") + ".dex"
+                        archive.writestr(member, registrar_dex(name, defined=not (broken and index == 1)))
+                if broken:
+                    with self.assertRaisesRegex(CHECK.base.VerificationError, "constructor is missing"):
+                        CHECK.verify_registrars(apk)
+                else:
+                    self.assertEqual(CHECK.verify_registrars(apk)["verified_mlkit_registrar_constructors"], 3)
+
+    def test_malformed_or_unrecognized_dex_is_rejected(self):
+        valid = registrar_dex(sorted(CHECK.MLKIT_REGISTRARS)[0])
+        for invalid in [valid[:100], valid.replace(b"037\0", b"041\0", 1), valid[:60] + b"\xff\xff\xff\xff" + valid[64:]]:
+            with self.subTest(size=len(invalid)), self.assertRaises(CHECK.base.VerificationError):
+                CHECK.dex_registrar_constructors(invalid)
 
 
 if __name__ == "__main__":
