@@ -42,7 +42,7 @@ final class PrivateVault {
     return id
   }
   private func deleteKey(_ id: String) throws {
-    let status = SecItemDelete(query(id)); try requireDevice(status == errSecSuccess || status == errSecItemNotFound, "DELETE_FAILED")
+    let status = SecItemDelete(query(id) as CFDictionary); try requireDevice(status == errSecSuccess || status == errSecItemNotFound, "DELETE_FAILED")
   }
   func get(_ key: String) throws -> Data? {
     let url = try file(key)

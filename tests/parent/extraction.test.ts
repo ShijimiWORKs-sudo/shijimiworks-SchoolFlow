@@ -57,8 +57,30 @@ test('dedicated adjacent time and place lines attach with exact evidence, not ac
 
 test('cancellation, date change and conditional notices do not silently change an external event',()=>{
   const result=extract('運動会の日程変更のお知らせ\n運動会 2027年5月22日\n雨天の場合は延期します\n開催中止が決定しました');
-  assert.ok(result.candidates.every(c=>c.original.changed));assert.ok(result.candidates.every(c=>c.original.cancelled));assert.ok(result.candidates.some(c=>c.issues.some(i=>i.code==='CONDITIONAL')));
-  assert.throws(()=>calendarPayload(result.candidates.find(c=>c.original.date)!.original),/未定|中止/);
+  const event=result.candidates.find(c=>c.original.date)!;assert.equal(event.original.changed,true);assert.equal(event.original.cancelled,false);assert.ok(result.candidates.some(c=>c.issues.some(i=>i.code==='CONDITIONAL')));
+  const cancelled=result.candidates.find(c=>c.original.cancelled)!;assert.ok(cancelled);assert.throws(()=>calendarPayload({...cancelled.original,date:'2027-05-22'}),/中止/);
+});
+
+test('multi-page cancellation and changes do not contaminate unrelated January event or administrative deadlines',()=>{
+  const result=extractSchoolText([{pageNumber:1,text:'令和9年1月22日(金) 授業参観\n参加票は令和9年1月18日までに提出\n教材費500円は令和9年1月20日までに支払い'},{pageNumber:2,text:'日程変更のお知らせ\n授業参観を変更します\n令和9年1月23日(土) 午後2時'},{pageNumber:3,text:'中止のお知らせ\n令和9年2月5日の遠足は中止です\n次回の日程は未定です'}]);
+  const january=result.candidates.find(c=>c.original.date==='2027-01-22')!,changed=result.candidates.find(c=>c.original.date==='2027-01-23')!,cancelled=result.candidates.find(c=>c.original.date==='2027-02-05')!;
+  assert.equal(january.original.cancelled,false);assert.equal(january.original.changed,false);assert.equal(changed.original.changed,true);assert.equal(changed.original.cancelled,false);assert.equal(cancelled.original.cancelled,true);
+  for(const c of result.candidates.filter(c=>['submission','payment'].includes(c.original.category))){assert.equal(c.original.cancelled,false);assert.equal(c.original.changed,false);}
+  assert.equal(result.candidates.find(c=>c.original.title.includes('次回'))!.original.cancelled,false);
+});
+
+test('same-page named status applies only to that event, resets for different event or date, and never to unrelated deadlines',()=>{
+  const result=extract('遠足中止のお知らせ\n日時：2027年2月5日\n参加票の提出期限：2027年2月1日\n授業参観のお知らせ\n日時：2027年2月12日\n運動会の日程変更のお知らせ\n運動会 2027年5月22日\n教材費の支払期限は2027年5月10日\n運動会 2027年10月20日');
+  assert.equal(result.candidates.find(c=>c.original.date==='2027-02-05')!.original.cancelled,true);
+  for(const date of ['2027-02-01','2027-02-12','2027-05-10','2027-10-20']){const c=result.candidates.find(c=>c.original.date===date)!;assert.equal(c.original.cancelled,false,date);assert.equal(c.original.changed,false,date);}
+  assert.equal(result.candidates.find(c=>c.original.date==='2027-05-22')!.original.changed,true);
+  const admin=extract('運動会の提出期限を変更します\n運動会 2027年5月22日');assert.equal(admin.candidates[0].original.changed,true);assert.equal(admin.candidates[1].original.changed,false);
+});
+
+test('unscoped cancellation header asks for review rather than inventing its subject; conditional cancellation stays conditional',()=>{
+  const ambiguous=extract('中止のお知らせ\n授業参観 2027年1月22日');const event=ambiguous.candidates.find(c=>c.original.date)!;assert.equal(event.original.cancelled,false);assert.ok(event.issues.some(i=>i.code==='STATUS_SCOPE_UNCLEAR'));
+  const conditional=extract('遠足 2027年2月5日 雨天の場合は中止します').candidates[0];assert.equal(conditional.original.cancelled,false);assert.ok(conditional.issues.some(i=>i.code==='CONDITIONAL'));
+  assert.equal(extract('遠足 2027年2月5日は中止です').candidates[0].original.cancelled,true);
 });
 
 test('dark/noisy/empty recognition fails honestly, without canned successful candidates',()=>{

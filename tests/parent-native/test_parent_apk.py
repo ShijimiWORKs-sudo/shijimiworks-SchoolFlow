@@ -87,6 +87,26 @@ class ParentApkTests(unittest.TestCase):
         self.assertEqual(set(assets), CHECK.SAMPLE_NAMES)
         self.assertEqual(len(set(assets.values())), 6)
 
+    def test_release_resource_paths_are_resolved_from_named_entries(self):
+        resources = RESOURCES + '''
+      config (default):
+        resource 0x7f120001 jp.shijimiworks.schoolflow.preview:xml/schoolflow_backup_rules: t=0x03 d=0x00000101 (s=0x0008 r=0x00)
+          (string8) "res/A1.xml"
+        resource 0x7f120002 jp.shijimiworks.schoolflow.preview:xml/schoolflow_data_extraction_rules: t=0x03 d=0x00000102 (s=0x0008 r=0x00)
+          (string8) "res/B2.xml"
+        resource 0x7f120003 jp.shijimiworks.schoolflow.preview:xml/unrelated: t=0x03 d=0x00000103 (s=0x0008 r=0x00)
+          (string8) "res/not-backup.xml"
+      config v31:
+        resource 0x7f120002 jp.shijimiworks.schoolflow.preview:xml/schoolflow_data_extraction_rules: t=0x03 d=0x00000104 (s=0x0008 r=0x00)
+          (string8) "res/C3.xml"
+'''
+        members = {"res/A1.xml", "res/B2.xml", "res/C3.xml", "res/not-backup.xml"}
+        self.assertEqual(CHECK.xml_resource_paths(resources, "schoolflow_backup_rules", members), ["res/A1.xml"])
+        self.assertEqual(CHECK.xml_resource_paths(resources, "schoolflow_data_extraction_rules", members), ["res/B2.xml", "res/C3.xml"])
+        for invalid, available in [(RESOURCES, members), (resources, members - {"res/C3.xml"}), (resources.replace("xml/schoolflow_data_extraction_rules", "xml/other"), members)]:
+            with self.subTest(invalid=invalid), self.assertRaises(CHECK.base.VerificationError):
+                CHECK.xml_resource_paths(invalid, "schoolflow_data_extraction_rules", available)
+
 
 if __name__ == "__main__":
     unittest.main()

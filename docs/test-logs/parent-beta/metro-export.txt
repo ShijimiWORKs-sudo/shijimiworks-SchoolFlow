@@ -9,20 +9,14 @@
 Expo Autolinking module resolution enabled
 Starting Metro Bundler
 
-| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (node:25008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 | (Use `node --trace-warnings ...` to show where the warning was created)
-| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-| (Use `node --trace-warnings ...` to show where the warning was created)
-| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-| (Use `node --trace-warnings ...` to show where the warning was created)
-| (node:2456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-| (Use `node --trace-warnings ...` to show where the warning was created)
-Android Bundled 8114ms apps\mobile\index.ts (742 modules)
+Android Bundled 8723ms apps\mobile\index.ts (743 modules)
 Creating asset map
 
 › android bundles (2):
-_expo/static/js/android/index-bc4ac1d7aacd56e92c91869cbbf406ae.hbc (2MB)
-_expo/static/js/android/index-bc4ac1d7aacd56e92c91869cbbf406ae.hbc.map (5.2MB)
+_expo/static/js/android/index-868a2e1c4848661681c785df4713e3b5.hbc (2MB)
+_expo/static/js/android/index-868a2e1c4848661681c785df4713e3b5.hbc.map (5.2MB)
 
 › Files (2):
 assetmap.json (2B)
@@ -36,20 +30,14 @@ Exported: ../../.local/mobile-export/android
 Expo Autolinking module resolution enabled
 Starting Metro Bundler
 
-| (node:11072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (node:15100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 | (Use `node --trace-warnings ...` to show where the warning was created)
-| (node:11072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-| (Use `node --trace-warnings ...` to show where the warning was created)
-| (node:11072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-| (Use `node --trace-warnings ...` to show where the warning was created)
-| (node:11072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-| (Use `node --trace-warnings ...` to show where the warning was created)
-iOS Bundled 8517ms apps\mobile\index.ts (744 modules)
+iOS Bundled 7270ms apps\mobile\index.ts (745 modules)
 Creating asset map
 
 › ios bundles (2):
-_expo/static/js/ios/index-0456f2ee9d7e3853c8684b048717fd7e.hbc (2MB)
-_expo/static/js/ios/index-0456f2ee9d7e3853c8684b048717fd7e.hbc.map (5.2MB)
+_expo/static/js/ios/index-f680cdd35e1bc129f6a6ef13d054969b.hbc (2MB)
+_expo/static/js/ios/index-f680cdd35e1bc129f6a6ef13d054969b.hbc.map (5.2MB)
 
 › Files (2):
 assetmap.json (2B)
@@ -72,8 +60,8 @@ Exported: ../../.local/mobile-export/ios
     99
   ],
   "sourceMaps": 1,
-  "mappedSources": 732,
-  "currentApplicationSources": 22,
+  "mappedSources": 733,
+  "currentApplicationSources": 23,
   "metadataAssets": 0,
   "offlineSampleFiles": 0,
   "nativeAssets": "Not present in Metro metadata; validate bundled OCR model and native synthetic assets in APK/IPA separately",
@@ -95,8 +83,8 @@ Exported: ../../.local/mobile-export/ios
     99
   ],
   "sourceMaps": 1,
-  "mappedSources": 734,
-  "currentApplicationSources": 22,
+  "mappedSources": 735,
+  "currentApplicationSources": 23,
   "metadataAssets": 0,
   "offlineSampleFiles": 0,
   "nativeAssets": "Not present in Metro metadata; validate bundled OCR model and native synthetic assets in APK/IPA separately",

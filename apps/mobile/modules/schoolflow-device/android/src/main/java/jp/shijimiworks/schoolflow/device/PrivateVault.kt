@@ -99,7 +99,8 @@ internal class PrivateVault(context: Context) {
   fun temporary(directory: File, suffix: String) = File(directory, UUID.randomUUID().toString()+suffix)
   fun clearDirectory(directory: File) {
     checkDevice(directory.canonicalFile.parentFile == root.canonicalFile, "INVALID_PATH")
-    directory.listFiles()?.forEach { child ->
+    val children = directory.listFiles() ?: throw DeviceFailure("DELETE_FAILED")
+    children.forEach { child ->
       checkDevice(child.canonicalFile.parentFile == directory.canonicalFile && child.isFile, "INVALID_PATH")
       checkDevice(child.delete() || !child.exists(), "DELETE_FAILED")
     }
@@ -107,7 +108,8 @@ internal class PrivateVault(context: Context) {
   @Synchronized fun cleanup() { clearDirectory(staging); clearDirectory(previews) }
   @Synchronized fun recoverKeys() {
     val referenced = mutableSetOf<String>()
-    objects.listFiles()?.filter { it.name.endsWith(".box") || it.name.endsWith(".box.bak") }?.forEach {
+    val files = objects.listFiles() ?: throw DeviceFailure("VAULT_UNAVAILABLE")
+    files.filter { it.name.endsWith(".box") || it.name.endsWith(".box.bak") }.forEach {
       val file = if(it.name.endsWith(".bak")) File(it.path.removeSuffix(".bak")) else it
       // AtomicFile resolves an interrupted commit before deciding which key to retain.
       // A failed read is not evidence that its key is orphaned. Abort the whole

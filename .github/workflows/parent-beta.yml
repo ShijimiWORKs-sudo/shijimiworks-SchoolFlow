@@ -83,3 +83,11 @@ jobs:
           path: .local/parent-build/
           if-no-files-found: error
           retention-days: 30
+      - name: Keep unverified candidate for failure diagnosis
+        if: failure() && steps.native-build.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SchoolFlow-parent-beta-UNVERIFIED-${{ github.sha }}
+          path: .local/parent-build/
+          if-no-files-found: warn
+          retention-days: 7

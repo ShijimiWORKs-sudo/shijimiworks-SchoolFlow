@@ -5,7 +5,7 @@
 {
   "status": "PASS",
   "issues": [],
-  "sourceFiles": 31,
+  "sourceFiles": 32,
   "bundledAssets": 7,
   "externalModules": [
     "expo",
@@ -20,6 +20,6 @@
     "react-native-safe-area-context",
     "zod"
   ],
-  "uploadFiles": 107,
+  "uploadFiles": 108,
   "meaning": "Static application graph/configuration/source-archive checks only; not a native-build or real-device result."
 }

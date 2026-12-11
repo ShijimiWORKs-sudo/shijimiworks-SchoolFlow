@@ -30,3 +30,5 @@ AndroidとiPhoneは用意済み、共有カレンダーは未設定。[Google共
 [保護者向け手順書](PARENT_TEST_GUIDE.md)、[アンケート](PARENT_TEST_QUESTIONNAIRE.md)、[開発者試験結果](PARENT_BETA_TEST_RESULTS.md)、[個人情報保護](LOCAL_DATA_PRIVACY.md)、[OCR設計](LOCAL_OCR_DESIGN.md)、[カレンダー調査](CALENDAR_INTEGRATION_RESEARCH.md)、[カレンダー設計](CALENDAR_INTEGRATION_DESIGN.md)を参照。実資料・児童名・学校名を開発者へ提出する必要はない。
 
 新規有料契約、ストア一般公開、mainへのmergeは行わない。検証ログを保存した後に作業ブランチへcommit/pushする。
+
+- checkpoint `4651256`：Android run `48714096022` はAPK生成成功後、最適化されたXMLパスを検査器が解決できず停止。モデル・権限等の先行検査は成功したが、総合PASS/配布可能とは扱わない。resource tableから実パスを解決して全設定を検査するよう修正した。iOS run `48714096094` はSwiftのCFDictionary明示変換不足で停止し、型変換を修正した。

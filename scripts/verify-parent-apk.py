@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import importlib.util
 import json
 import os
@@ -113,6 +112,29 @@ def verify_parent_manifest(badging: str, manifest: str, resources: str) -> dict:
     return result
 
 
+def xml_resource_paths(resources: str, name: str, members: set[str]) -> list[str]:
+    """Resolve the named resource's actual ZIP paths after aapt2 path shortening.
+
+    Resource names/IDs stay stable while release optimization can turn
+    res/xml/name.xml into res/Ab.xml. Inspect every configuration of the named
+    resource; never choose another XML merely because it contains exclusions.
+    """
+    paths = set()
+    active = False
+    for line in resources.splitlines():
+        entry = re.match(r"^\s*(spec\s+)?resource\s+0x[a-fA-F0-9]+\s+[^\s:]+:([^\s:]+)(?::|\s|$)", line)
+        if entry:
+            active = not entry.group(1) and entry.group(2) == "xml/" + name
+        elif re.match(r"^\s*(?:resource|spec\s+resource|config|type|Package)\b", line):
+            active = False
+        if active:
+            paths.update(re.findall(r'"(res/[^"\r\n]+)"', line))
+    base.require(paths, "No compiled XML path for resource: " + name)
+    for path in paths:
+        base.require(path in members and path.endswith(".xml") and ".." not in path.split("/"), "Missing or invalid compiled XML path for resource: " + name)
+    return sorted(paths)
+
+
 def verify_models(apk: Path) -> dict:
     with zipfile.ZipFile(apk) as archive:
         for name, digest in MODEL_HASHES.items():
@@ -142,12 +164,20 @@ def main() -> int:
         aapt, signer = base.sdk_tools()
         dump = lambda *arguments: base.run([str(aapt), "dump", *arguments, str(apk)])
         manifest = base.run([str(aapt), "dump", "xmltree", str(apk), "AndroidManifest.xml"])
-        result = verify_parent_manifest(dump("badging"), manifest, dump("resources"))
+        resources = base.run([str(aapt), "dump", "--values", "resources", str(apk)])
+        result = verify_parent_manifest(dump("badging"), manifest, resources)
         base.require(result["manifest_abi"] == report["abi"], "Manifest ABI differs from embedded native libraries")
         report.update(result)
-        legacy = base.run([str(aapt), "dump", "xmltree", str(apk), "res/xml/schoolflow_backup_rules.xml"])
-        modern = base.run([str(aapt), "dump", "xmltree", str(apk), "res/xml/schoolflow_data_extraction_rules.xml"])
-        verify_backup_rules(legacy, modern)
+        with zipfile.ZipFile(apk) as archive:
+            members = set(archive.namelist())
+        legacy_paths = xml_resource_paths(resources, "schoolflow_backup_rules", members)
+        modern_paths = xml_resource_paths(resources, "schoolflow_data_extraction_rules", members)
+        for legacy_path in legacy_paths:
+            legacy = base.run([str(aapt), "dump", "xmltree", str(apk), legacy_path])
+            for modern_path in modern_paths:
+                modern = base.run([str(aapt), "dump", "xmltree", str(apk), modern_path])
+                verify_backup_rules(legacy, modern)
+        report["backup_xml_configurations_verified"] = {"legacy": len(legacy_paths), "modern": len(modern_paths)}
         report["checks"].append({"name": "release_permissions_backup_and_private_components", "status": "PASS"})
         java_home = os.environ.get("JAVA_HOME")
         java = Path(java_home) / "bin" / ("java.exe" if os.name == "nt" else "java") if java_home else None

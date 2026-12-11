@@ -71,15 +71,28 @@ export function extractSchoolText(pages:ParentPage[],options:ExtractionOptions={
   const years=new Set(explicit.map(entry=>entry.year)),contextYear=options.confirmedYear??(years.size===1?[...years][0]:null);
   const headerYear=explicit.find(entry=>entry.year===contextYear)?.line;
   const candidates:ParentCandidate[]=[],globalIssues:ParentIssue[]=[];
-  let contextTitle='',previous:ParentCandidate|null=null,previousSourceIndex=-2;
-  const globalChanged=/変更のお知らせ|日程変更|訂正のお知らせ/.test(joined),globalCancelled=/中止のお知らせ|開催中止|中止決定/.test(joined);
+  let contextTitle='',previous:ParentCandidate|null=null,previousSourceIndex=-2,contextPage=0;
+  let statusEvent='',statusDate:string|null=null,statusChanged=false,statusCancelled=false,statusEvidence:Segment|null=null,unscopedStatus:Segment|null=null;
   const uncertain=pages.some(page=>page.quality==='poor'||page.quality==='uncertain');
   for(const [lineIndex,line] of lines.entries()){
     const text=line.normalized;if(!text)continue;
-    const heading=eventWords.exec(text);if(heading&&!dates(text,null).length)contextTitle=text.replace(/のお知らせ.*$/,'').replace(/^行事名[:：\s]*/,'').slice(0,120);
+    if(contextPage!==line.pageNumber){contextPage=line.pageNumber;contextTitle='';previous=null;previousSourceIndex=-2;statusEvent='';statusDate=null;statusChanged=false;statusCancelled=false;statusEvidence=null;unscopedStatus=null;}
+    const heading=eventWords.exec(text),lineDates=dates(text,contextYear),lineCategory=category(text),conditional=/雨天|場合|ときは|なら|際は/.test(text);
+    const lineChanged=!conditional&&/変更|延期|訂正/.test(text),lineCancelled=!conditional&&/開催中止|中止(?:です|します|となりました|となります|決定|が決定|のお知らせ)/.test(text);
+    const genericStatusHeader=!heading&&/^(?:日程)?(?:変更|訂正|中止)(?:のお知らせ|について|についてのお知らせ)?[。\s]*$/.test(text);
+    if(genericStatusHeader){statusEvent='';statusDate=null;statusChanged=false;statusCancelled=false;statusEvidence=null;unscopedStatus=line;contextTitle='';}
+    if(heading&&lineCategory==='event'){
+      const differentDate=statusDate!==null&&lineDates[0]?.value!==undefined&&lineDates[0].value!==null&&lineDates[0].value!==statusDate;
+      const newPlainHeading=!lineDates.length&&!lineChanged&&!lineCancelled;
+      if(heading[0]!==statusEvent||differentDate||newPlainHeading){statusChanged=false;statusCancelled=false;statusEvidence=null;statusDate=null;}
+      statusEvent=heading[0];
+      if(lineChanged||lineCancelled){statusChanged=lineChanged;statusCancelled=lineCancelled;statusEvidence=line;unscopedStatus=null;}
+      if(lineDates[0]?.value)statusDate=lineDates[0].value;
+      contextTitle=!lineDates.length?text.replace(/のお知らせ.*$/,'').replace(/^行事名[:：\s]*/,'').slice(0,120):heading[0];
+    }
     const location=text.match(/(?:場所|会場)\s*[:：は]?\s*(.+)/)?.[1]?.trim();
     if(location&&previous&&previous.original.category==='event'&&lineIndex===previousSourceIndex+1&&!dates(text,contextYear).length){previous.original.location=location.slice(0,300);previous.evidence.push(evidence(line,'location'));previousSourceIndex=lineIndex;continue;}
-    const parsedDates=dates(text,contextYear),parsedTimes=times(text),baseKind=category(text)??(parsedDates.length&&contextTitle?'event':null),kind=baseKind==='meeting'&&(eventWords.test(text)||parsedTimes.some(time=>time.label==='start'||time.label==='end'))?'event':baseKind;
+    const parsedDates=lineDates,parsedTimes=times(text),baseKind=lineCategory??(parsedDates.length&&contextTitle?'event':null),kind=baseKind==='meeting'&&(eventWords.test(text)||parsedTimes.some(time=>time.label==='start'||time.label==='end'))?'event':baseKind;
     const timeRemainder=text.replace(/(午前|午後)?\s*\d{1,2}(?:時(?:\d{1,2}分?|半)?|:\d{2})/g,'').replace(/開始|終了|開会|解散|時間|時刻|から|まで|[\s:：〜～~—－\-。]/g,'');
     if(previous?.original.category==='event'&&lineIndex===previousSourceIndex+1&&!previous.original.startTime&&!parsedDates.length&&parsedTimes.length&&!timeRemainder){
       previous.original.startTime=parsedTimes[0].time||null;previous.original.endTime=parsedTimes[1]?.time||null;previous.evidence.push(evidence(line,'time'));previousSourceIndex=lineIndex;
@@ -94,7 +107,11 @@ export function extractSchoolText(pages:ParentPage[],options:ExtractionOptions={
     const value=emptyParentValue(kind),issues:ParentIssue[]=[],refs=[evidence(line,'source')];
     value.title=titleFor(text,kind,contextTitle);value.notes=line.text.trim().slice(0,4000);value.location=location?.slice(0,300)??'';
     if(line.text.trim().length>4000)issues.push(issue('LONG_TEXT','長い文章のメモは一部です。全文は原文で確認してください。'));
-    value.changed=globalChanged||/変更|延期|訂正/.test(text);value.cancelled=globalCancelled||/中止(?:します|となりました|決定)/.test(text);
+    const sameEvent=kind==='event'&&!!statusEvent&&!!statusEvidence&&(!!heading||parsedDates.length>0)&&(!statusDate||!parsedDates[0]?.value||statusDate===parsedDates[0].value);
+    value.changed=lineChanged||(sameEvent&&statusChanged);value.cancelled=lineCancelled||(sameEvent&&statusCancelled);
+    if(sameEvent&&statusEvidence!==line)refs.push(evidence(statusEvidence!,'event_status'));
+    if(kind==='event'&&unscopedStatus){issues.push(issue('STATUS_SCOPE_UNCLEAR','変更・中止のお知らせがありますが、この行事が対象かは確認が必要です。自動では中止や変更にしません。'));refs.push(evidence(unscopedStatus,'status_scope'));unscopedStatus=null;}
+    if(sameEvent&&parsedDates[0]?.value)statusDate=parsedDates[0].value;
     if(/雨天|場合|対象者|希望者|該当者|延期/.test(text)){value.conditions=[line.text.trim().slice(0,2000)];issues.push(issue('CONDITIONAL','条件により予定が変わります。原文を確認してください。'));}
     if(value.changed)issues.push(issue('CHANGED','変更のお知らせです。外部カレンダーの既存予定は自動で変更しません。'));
     if(value.cancelled)issues.push(issue('CANCELLED','中止のお知らせです。外部の予定を消すときは別途確認が必要です。'));
