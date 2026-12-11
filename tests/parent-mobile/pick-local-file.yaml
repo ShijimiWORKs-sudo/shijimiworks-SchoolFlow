@@ -2,12 +2,26 @@ appId: jp.shijimiworks.schoolflow.preview
 name: Choose one known synthetic Download file through the system picker
 ---
 - tapOn: {id: pick-document}
-- tapOn:
-    text: Show roots
-    optional: true
+- extendedWaitUntil:
+    visible: {id: ".*documentsui:id/drawer_layout"}
+    timeout: 30000
+# DocumentsUI may reopen with its roots drawer already visible. Toggling it
+# unconditionally can close the drawer and leave the empty Recent directory.
+- runFlow:
+    when:
+      notVisible: {id: ".*documentsui:id/roots_list"}
+    commands:
+      - tapOn: Show roots
+- extendedWaitUntil:
+    visible: {id: ".*documentsui:id/roots_list"}
+    timeout: 30000
 - tapOn:
     text: Downloads
-    optional: true
+    id: android:id/title
+- extendedWaitUntil:
+    notVisible: {id: ".*documentsui:id/roots_list"}
+    timeout: 30000
+- assertVisible: Downloads
 - scrollUntilVisible:
     element: {text: "${FILE_NAME}"}
     direction: DOWN
